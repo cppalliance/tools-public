@@ -240,7 +240,7 @@ A corrupt institution is a kind of undead thing: it wears the face of its stated
 
 ## Planning
 
-Tools for planning and executing software work with agents. The Architect accumulates design into a plan, the Vibe Coder executes it as tested commits, the Foreman does both from one lean plan, and the Debt Collector removes what the work left behind; the Research Desk and What to Steal supply evidence, and the Gleaner recovers the design knowledge spoken in meetings. Everything lives in [planning/](planning/).
+Tools for planning and executing software work with agents. The Architect accumulates design into a plan, the Vibe Coder executes it as tested commits, the Foreman does both from one lean plan, the Debt Collector removes what the work left behind, and Tidy Rust drops numeric size caps and recombines split Rust crates across two verified passes; the Research Desk and What to Steal supply evidence, and the Gleaner recovers the design knowledge spoken in meetings. Everything lives in [planning/](planning/).
 
 **The Architect**\
 _[planning/architect.md](planning/architect.md)_\
@@ -261,6 +261,10 @@ The reapers took the minutes and left the grain lying in the field. The Gleaner 
 **The Research Desk**\
 _[planning/research.md](planning/research.md)_\
 A question unanswered is a plan built on air. Given a knowledge gap, the Research Desk dispatches a scout to read the territory, then foragers fan out across the web in parallel, each chasing a single thread, and deliver a research brief of sourced finding cards. Run it and your plan stands on evidence instead of air, because the brief is not a plan - it is the raw material a real plan needs.
+
+**Tidy Rust**\
+_[planning/tidy-rust.md](planning/tidy-rust.md)_\
+Every shop that measures craftsmanship with a notched stick gets the carpentry its stick rewards - rafters sawn in three and shimmed with spare dowels to pass the inspector's ruler. Given a Rust crate or workspace, Tidy Rust writes a challenger-verified plan to drop numeric size ratchets, recombine split files and types from just below the public API downward, remove borrow-evading clones, and table-drive repetitive tests, then executes that plan across two passes. Run it and you get the same house with half the joints, fewer moving parts, and every test green.
 
 **The Vibe Coder**\
 _[planning/vibe-coder.md](planning/vibe-coder.md)_\
