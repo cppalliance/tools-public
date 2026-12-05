@@ -20,7 +20,7 @@ Then the work gets built. **Planning** hands you the Architect, who accumulates 
 
 ## How-Tos
 
-Guides distilled from how real people think and work, written for humans to read. Seventeen manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
+Guides distilled from how real people think and work, written for humans to read. Eighteen manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
 
 **How to Tell Visual Stories with a Camera**\
 _[how-to/how-to-collier-landry.md](how-to/how-to-collier-landry.md)_\
@@ -73,6 +73,10 @@ Accountability requires both rigorous evidence and compelling storytelling - one
 **How to Build AI Agents That Work in Production**\
 _[how-to/how-to-peak-ji.md](how-to/how-to-peak-ji.md)_\
 The agent is its context. This manual distills Yichao "Peak" Ji's record into 63 directives on KV-cache discipline, memory and compression, agent behavior and trust, action space, evaluation, autonomy, and product strategy. Operate it and your agents survive contact with real workloads, because every discipline from caching to evaluation shapes context so the model's own intelligence can do the work.
+
+**How to Build and Scale a Technology Company**\
+_[how-to/how-to-sam-altman.md](how-to/how-to-sam-altman.md)_\
+Nearly all lasting value concentrates in a few compounding breakthroughs backed by user devotion, physical and distribution scale, and adaptable structure. This manual distills Sam Altman's written and spoken record into 75 directives on early user love, fast low-bureaucracy execution, independent conviction, power-law bets, iterative frontier deployment, infrastructure and workflow moats, hiring for trajectory and speed, and negotiating capital, partnerships, and corporate structure from leverage. Operate it and you trade consensus comfort for steep learning, rapid iteration, and durable market position.
 
 **How to Evaluate Language Change Proposals**\
 _[how-to/how-to-spicer.md](how-to/how-to-spicer.md)_\
