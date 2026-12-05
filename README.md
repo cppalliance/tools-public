@@ -20,7 +20,7 @@ Then the work gets built. **Planning** hands you the Architect, who accumulates 
 
 ## How-Tos
 
-Guides distilled from how real people think and work, written for humans to read. Eighteen manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
+Guides distilled from how real people think and work, written for humans to read. Nineteen manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
 
 **How to Tell Visual Stories with a Camera**\
 _[how-to/how-to-collier-landry.md](how-to/how-to-collier-landry.md)_\
@@ -49,6 +49,10 @@ Build libraries from the allocator up, and treat every public header as a contra
 **How to Build Software with AI Without Cutting Corners**\
 _[how-to/how-to-greg-bildson.md](how-to/how-to-greg-bildson.md)_\
 Speed is cheap and discipline is rare, so spend a little speed to buy durability. This manual distills Greg Bildson's written record into 63 directives on steering AI coding sessions, durable plans and records, design judgment, security and data governance, teams, network health, and business strategy. Operate it and your AI-built software survives, because a decision that is not written down in a durable artifact does not exist.
+
+**How to Build, Scale, and Lead Open Computing Platforms**\
+_[how-to/how-to-jensen-huang.md](how-to/how-to-jensen-huang.md)_\
+Measure everything against what the laws of physics permit, and put full-stack intelligence into everyone's hands. This manual distills Jensen Huang's written and spoken record into 66 directives on physics-bounded engineering, full-stack hardware-software co-design, open-weight foundation models and universal computing access, modular guardrailed agents, flat transparent management, backward-compatible ecosystem partnerships, and candid category creation. Operate it and you push computing cost toward physical limits while shipping open weights, portable inference microservices, and programmable platforms that empower every developer, enterprise, and community to build.
 
 **How to Steer a Standards Proposal to Consensus**\
 _[how-to/how-to-jf-bastien.md](how-to/how-to-jf-bastien.md)_\
