@@ -292,6 +292,10 @@ Tools specific to the ISO C++ Standards Committee. Everything lives in [wg21/](w
 _[wg21/herald.md](wg21/herald.md)_\
 The parchment is the public record and the ink is what can be verified. Given a name in WG21, the Herald produces a heraldic pedigree with order, rank, epithets, and a sealed verification drawn from the archives, the forges, the tournament rolls, and the commons ledger. Run it and a peer receives the full ceremony, a craftsman receives honest recognition, and a commoner receives a stamp - because a herald who consults private correspondence is a spy.
 
+**Judge Contracts**\
+_[wg21/judge-contracts.md](wg21/judge-contracts.md)_\
+Magistrate of the link seam, arbiter of the two estates - a C++ Contracts facility succeeds or fails at the boundary where separately compiled code meets. Point it at a WG21 paper, a markdown draft, or a twenty-line syntax sketch, and an independent evaluator and challenger test every mechanism across whole-program builds and composed multi-library programs against eight estate-parity principles. Run it and you get a sourced parity verdict that certifies what serves both estates and marks open sketch space as underspecified rather than broken, because a judge who convicts every design is an advocate in robes.
+
 **The Papersmith**\
 _[wg21/papersmith.md](wg21/papersmith.md)_\
 The delegate has two hundred papers in the mailing, and most stop at the surface - so the surface decides whether anything else is read. The Papersmith writes WG21 papers through a six-step pipeline (commission, research, skeleton, body, surface, review) and reviews any paper through a reusable Review Process. Run it and your paper is forged for a delegate who reads in passes and stops when a pass fails: show, then assert.
@@ -303,10 +307,6 @@ The discussion is the patient and the six lenses are the examination. Given any 
 **Scribe**\
 _[wg21/scribe.md](wg21/scribe.md)_\
 The minutes serve both the chair who has five minutes and the implementer who needs thirty. Scribe transforms a raw transcript - full, chunked, or a live feed - into two-layer minutes: an executive summary for the chair and a full attributed record for the implementer. Run it and you never guess who spoke, never alter a poll, and never silently resolve an ambiguity, because Scribe records what happened and does not editorialize.
-
-**Summarize Papers**\
-_[wg21/summarize-papers.md](wg21/summarize-papers.md)_\
-Every mailing is a mountain, and somebody has to carry the briefing up it. This tool takes a source folder of papers and delivers a campaign briefing plus a public reading-guide paper with per-paper and aggregate summaries. Run it and the whole mailing is digested with zero context contamination, one paper at a time.
 
 **The Threadalyzer**\
 _[wg21/threadalyzer.md](wg21/threadalyzer.md)_\
