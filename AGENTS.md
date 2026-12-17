@@ -1,8 +1,9 @@
 ## Structure
 
+- Never read, load, or cite files in `retired/`, or let them inform plans or edits; the only action permitted on `retired/` is moving newly retired tools and their paired images into it.
 - Directory entries with a leading slash in `.cursorindexingignore` are exactly the top-level directories not listed in README.md. Every other entry in that file (extension patterns such as `*.png`, and the unanchored `images/`) only excludes binary art from indexing; those entries do not affect the README.
 - When a listed tool is added, moved, or removed, update README.md to reflect the change.
-- `retired/` holds tools removed from the README. It may contain subgroups (for example `retired/wg21/`), each with its own `images/`. Retired tools are not listed in the README.
+- `retired/` holds tools removed from the README and is excluded via `.cursorignore`. It may contain subgroups (for example `retired/wg21/`), each with its own `images/`. Retired tools are not listed in the README.
 
 ## Paired images
 

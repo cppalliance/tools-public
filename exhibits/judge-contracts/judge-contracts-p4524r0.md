@@ -1,133 +1,83 @@
 # Contracts Parity Judgment: P4524R0 + P4324R1 Suite
 
-- **Subject:** Delivering Contracts for C++29 via `constexpr` library Contract Control Objects (`P4524R0` and its ten December 2026 companion papers)
-- **Source:** P4524R0 (2026-12-16) with P4324R1, P4423R1, P4425R1, P4426R1, P4427R1, P4502R0, P4521R0, P4437R0, P4520R0 (2026-12-15), and P4489R0 (2026-11-20)
-- **Input form:** design-paper
-- **Verdict:** **Favors Whole-Program Over Composed** (High confidence - library control objects solve template forwarding, `noexcept` enforcement, virtual subcontracting, and link isolation, while requiring `<contracts>` in freestanding headers)
+## Executive Summary
 
-## Summary
+This report evaluates WG21 P4524R0 ("Library Control Objects Deliver a Compiler-Tested C++29 Contracts Architecture", December 2026) and Ville Voutilainen's ten companion papers anchored by P4324R1 across **whole-program** executables and multi-library **composed** builds. Instead of baking fixed checking modes into the core language, the suite delegates contract evaluation to compile-time library control objects alongside static purity and state proofs, indirect-call contracts, and linker-level symbol guards. In a running GCC prototype, that design lets generic templates forward domain policies directly, keeps narrow `noexcept` interfaces intact, preserves normal overload resolution on predicates, and proves 94 percent of hardened standard-library checks free of side effects and sequential UB.
 
-`P4524R0` and Ville Voutilainen's ten-paper suite move C++ contract evaluation out of fixed core-language rules and into `constexpr` library Contract Control Objects (`P4324R1`). Companion papers add UB-free `conveyor` proofs (`P4423R1`), `symbolic` state checks (`P4425R1`), function-pointer and `virtual` contracts (`P4426R1`, `P4427R1`), `.contract_<hex>` inline clone mangling (`P4502R0`), and hashed COMDAT link guards (`P4521R0`). Evaluated on the texts written today, the design **Favors Whole-Program Over Composed**.
-
-Uniform and multi-subsystem **whole-program** builds configure modes, rollout continuation, throwing unit tests, and direct termination cleanly in ordinary C++ library code. Across **composed** boundaries, dependent `pre<Policy>` forwarding, `noexcept` custom control objects, and opt-in linker isolation resolve key C++26 pain points. Routing every assertion through `<contracts>` makes standalone header-free freestanding code ill-formed. Standard `<contracts>` also ships `noexcept(false)` defaults while leaving per-component override rules as non-proposed Quality of Implementation and formal wording in preparation.
+Across **composed** library boundaries, the public control objects currently shipped in `<contracts>` propagate violation-handler exceptions unless authors write custom non-throwing policy types, while polarized standard controls, non-standardized build configuration, and an unsettled default for unmarked `pre` clauses complicate per-library scoping. Mutually exclusive linker flags also force builds to trade mixed-mode symbol isolation against cross-unit mismatch detection, while freestanding header support and portable cross-compiler violation and guard ABIs await formal C++29 wording. **Verdict: Serves Both Estates With Friction.**
 
 ## Estate-Parity Scorecard
 
-| Principle | Whole-Program (Owns `main()`) | Composed (Multi-Library) | Grade |
-|---|---|---|---|
-| P1. Scoped semantic selection | Per-TU flags, `review_v`, and `config_replaceable` control subsystems cleanly | Custom CCOs protect boundaries; component config rules stay non-standard QoI | **Strained** |
-| P2. Link-order and ODR determinism | Single-config builds link cleanly with predicate-free mangled names | Opt-in clone mangling and COMDAT guards carry mutual-exclusion limits | **Strained** |
-| P3. Non-throwing checks and recovery | Standard CCOs propagate test exceptions; `quick_enforce` and `noexcept` CCOs abort | Default CCOs emit unwind pads; `nounwind` needs custom `noexcept` CCO | **Strained** |
-| P4. `noexcept` and hardened libraries | `noexcept` functions keep checks; `static const` trial rule unstated | `noexcept` CCOs preserve traits; STL checkpoint wording in preparation | **Underspecified** |
-| P5. Header-free and generic syntax | Concise `pre`, `post`, and `contract_assert` attach directly to declarations | Dependent `pre<Policy>` forwards cleanly; every assertion requires `<contracts>` | **Fails** |
-| P6. Side effects, `const`, evaluation count | Ignored predicates still parse and type-check; `conveyor` proves purity | Non-constifying default and clear throws; cross-`.o` single-check rule unstated | **Underspecified** |
-| P7. Call-boundary completeness | Direct, virtual, and declaration-named function-pointer calls work today | Virtual DbC and pointer slots work; coroutines and by-value `post` unstated | **Underspecified** |
-| P8. Evolution and cross-`.o` ABI | Library CCO model gives source-rebuilt binaries clean upgrade path | `P4489R0` guards `pre(x)`, yet `P4324R1` keeps `default_v` and closed `assertion_info` | **Strained** |
+The table below grades each architectural area independently for single-owner executables and multi-library programs.
 
-## Principle-by-Principle Findings
-
-### P1. Scoped Semantic Selection - Strained
-
-Delegating assertion behavior to `constexpr` Contract Control Objects in `P4324R1` provides expressive mode control across builds. Leaving per-component override matching outside the proposed standard creates bounded boilerplate across independent library seams:
-
-- **Whole-program (`Passes`):** An executable owner selects `ignore`, `observe`, `enforce`, or `quick_enforce` per translation unit on `default_v`. Teams also use `review_v` for continuing rollout checks inside `enforce` builds, or write runtime-switched control objects while keeping upstream sources unmodified.
-- **Composed (`Strained`):** Standard `default_v` yields to an outer `.cpp` file's `observe` or `ignore` flag, whereas standard `mandatory_v` sets `config_replaceable` to `false` and blocks `main()` overrides. A third-party header can protect its entry invariants while permitting `main()` replacement by defining a short custom control object. Still, `P4324R1` leaves the per-namespace configuration mechanism as non-proposed Quality of Implementation:
-
-```cpp
-struct lib_enforce_t {
-    static constexpr bool is_ignored(std::contracts::assertion_static_info) noexcept { return false; }
-    static constexpr bool constify(std::contracts::assertion_static_info) noexcept { return true; }
-    static constexpr bool config_replaceable(std::contracts::assertion_static_info) noexcept { return true; }
-    constexpr void operator()(const std::contracts::assertion_context& c) const noexcept {
-        if (!c.check()) std::abort();
-    }
-};
-```
-
-### P2. Link-Order and One-Definition Determinism - Strained
-
-Keeping contract predicates out of mangled function types enables single-configuration **whole-program** builds to compile and link cleanly across predicate edits, lambdas, and `offsetof` expressions.
-
-For **composed** multi-library builds, `P4502R0` and `P4521R0` provide two complementary opt-in mechanisms on stock linkers when `a.cpp` (`enforce`) and `b.cpp` (`ignore`) include a non-inlined `inline` function:
-
-| Mechanism | Link-Seam Behavior | Documented Composed Limitation |
+| Area | Whole-Program (Owns `main()`) | Composed (Multi-Library) |
 |---|---|---|
-| Default compilation (neither flag) | Emits one weak symbol per TU | Linker input order (`a.o b.o` vs. `b.o a.o`) selects one definition |
-| `P4502R0` `-fcontract-variant-mangling=full` | Appends deterministic `.contract_<16-hex>` Merkle clone suffixes while sharing local `static`s and `typeinfo` | Disables `P4521R0` uniform guards (including `mandatory_v`), relaxes `&f` equality, and leaks plain aliases through `extern template` |
-| `P4521R0` `-fcontract-uniform-check=full` | Emits strong 8-byte `__contract_guard` in hashed COMDAT group plus `.init_array` GOT check | Rejects mixed modes rather than coexisting; Apple Mach-O requires linker or LTO support |
+| Scoped mode selection | **Strained** - Configures binary-wide checking modes on default assertions, though per-subsystem rules remain non-standardized QoI and mandatory checks require source edits to elide on hot paths. | **Strained** - Protects library boundaries through mandatory or custom control objects, though default assertions follow outer-unit flags and pairing boundary safety with `main()` overrides takes custom policy types. |
+| Link-order & ODR determinism | **Passes** - Compiles uniform builds cleanly while keeping predicate expressions, lambdas, and `offsetof` out of mangled symbol names. | **Strained** - Isolates mixed-mode clones or rejects ODR drift on ELF and COFF, though mutually exclusive opt-in flags trade function-pointer address equality against default-mode link order and Mach-O gaps. |
+| Non-throwing checks & recovery | **Passes** - Propagates throwing test-handler exceptions through the standard control objects while quick-enforcing and aborting policies terminate immediately. | **Strained** - Enables pre-link `nounwind` codegen and per-DSO handler isolation through custom `noexcept` control objects, though the shipped `<contracts>` policies call a throwing global handler. |
+| `noexcept` & hardened libraries | **Strained** - Keeps narrow `noexcept` functions checked and rejects failed `constexpr` or `constinit` calls, though failed non-`constinit` static constant initializers fall back to runtime startup. | **Strained** - Preserves `noexcept` type queries across builds and isolates hardened STL checks from test handlers, though non-`constinit` static constant failures defer to dynamic startup. |
+| Core syntax & generic forwarding | **Strained** - Attaches `pre`, `post`, and `contract_assert` directly to declarations and statements, though every assertion requires `<contracts>` or `import std;` in scope. | **Underspecified** - Forwards dependent template policy parameters cleanly through `pre<Policy>`, while formal freestanding designation for `<contracts>` remains in preparation. |
+| Side effects, `const`, & check count | **Passes** - Parses and type-checks disabled predicates and compile-time purity rules so inactive assertions stay valid across refactors. | **Strained** - Preserves normal overload resolution on observers and propagates predicate exceptions directly, though opt-in client checks and dual-side `virtual` checks evaluate passing predicates twice unless filtered. |
+| Call-boundary completeness | **Passes** - Checks direct calls on free functions, member functions, and capturing lambdas in the baseline design. | **Strained** - Covers configurable `virtual` overrides and ABI-neutral function pointers, though unwarned pointer copies and type-erased wrappers drop checks silently and `post` requires `const` on by-value parameters. |
+| Evolution & cross-`.o` ABI | **Passes** - Upgrades cleanly across source rebuilds with unchanged class layouts and non-ABI symbol-clone suffixes. | **Underspecified** - Keeps class layouts and function types open while C++29 wording settles cross-compiler handler ABIs, portable guard-symbol hashes, and the permanent meaning of unmarked `pre`. |
 
-Separately, mixing translation units built with and without `-fcontract-symbolic-runtime-checks` in `P4425R1` selects `inline` definitions by link order while diagnostic support remains open.
+## Strengths
 
-### P3. Non-Throwing Terminating Checks and Recovery - Strained
+Replacing fixed core-language checking modes with `constexpr` library control objects lets **whole-program** and **composed** codebases express domain-specific contract policies as ordinary C++ types. In P4324R1, attaching `pre`, `post`, or `contract_assert` queries a compile-time policy object to decide whether a check is elided, whether observed values gain `const` qualification, and how a failed predicate reports diagnostics or terminates. Because the policy slot accepts any `constexpr` class-type expression, generic templates forward dependent policy parameters directly on par with `noexcept` specifications, and elided assertions still parse and type-check their predicates before code generation stops. Keeping contract specifiers outside function types preserves `noexcept` type queries across checked and unchecked builds and rejects failed terminating checks during `constexpr` and `constinit` evaluation. Under the default policy in `<contracts>`, predicates keep ordinary value categories and let exceptions thrown during predicate evaluation propagate directly to the caller, preserving overload resolution on C++20 caching views and mutable observers. In P4520R0, hardened libstdc++ accessors pair `noexcept` declarations with internal `noexcept` enforcing control objects that print diagnostics and abort directly rather than routing bounds failures through a test binary's throwing violation handler.
 
-Routing `default_v`, `review_v`, and `mandatory_v` through `invoke_violation_handler` provides **whole-program** builds with centralized telemetry and throwing negative unit tests. Teams wanting immediate termination select `quick_enforce` or a `noexcept` control object.
+Extending the same compile-time query protocol across static analysis, indirect calls, and object-file symbols backs all four architectural tracks with one running GCC and libstdc++ prototype. In P4423R1 and P4425R1, pure conveyor checks prove 478 of 509 hardened libstdc++ assertions free of side effects and sequential UB across dual AST and GIMPLE passes, while declaration-only symbolic predicates verify protocol states such as open handles at compile time while keeping object sizes and trivial destructibility intact. In P4426R1 and P4427R1, declarator-attached function-pointer contracts check indirect calls while leaving pointer types and struct layouts unchanged, and `virtual` overrides express independent, inherited, or Liskov-weakened preconditions and postconditions while retaining access to private base members. At the link seam, P4502R0 and P4521R0 either isolate mixed-mode `inline` function clones around shared local `static` state or reject cross-unit ODR mismatches on stock ELF and COFF linkers.
 
-In a **composed** library compiled into `caller.o` at `-O2` before `main()` exists, `P4520R0` specifies how standard control objects handle exceptions:
+## Findings
+
+### Shipped `<contracts>` Control Objects Propagate Handler Exceptions and Strip Default Pre-Link `nounwind`
+
+Routing all three public control objects currently shipped in `<contracts>` through a potentially throwing global violation handler forces precompiled callers to emit cold exception-unwinding code under default enforcement. In P4520R0, the standard `default_v`, `review_v`, and `mandatory_v` objects declare potentially throwing call operators that route failed checks through the violation-handler helper:
 
 > "A handler's exception propagates through `default_v`, `review_v`, `mandatory_v` and the symbolic control objects. It deliberately does not propagate through the standard library's hardening control objects, which stay `noexcept` and enforce-only: they are the library's hardening checks, and honouring the contract semantic there would let `ignore` switch off bounds checks and `observe` continue into undefined behavior."
 
-Because `default_v` and `mandatory_v` have `noexcept(false)` call operators, non-`noexcept` `inline` functions using standard control objects emit cold `~Guard()` cleanup landing pads in `caller.o`. Those standard control objects also route violations to one process-wide replaceable handler across shared libraries. Composed library authors can preserve `nounwind` inference and per-DSO handler isolation by writing a custom `noexcept` control object, relying on `-O2` inlining of `assertion_context::check()`.
-
-### P4. `noexcept` Type Integrity and Hardened Libraries - Underspecified
-
-Separating `noexcept` function types from contract evaluation enables narrow-contract functions in both **whole-program** and **composed** builds to stay `noexcept(true)` across enforced and disabled modes. In `P4520R0` and `P4423R1`, `libstdc++` hardening control objects stay `noexcept` and enforce-only while verifying 478 of 509 hardened checks as UB-free `conveyor` assertions.
-
-Two boundary details await formal standard wording (`P4524R0` Section 5):
-
-- **Trial constant initialization:** `P4324R1` runs `constexpr operator()` via `if consteval` so terminating violations become non-constant in manifestly constant-evaluated calls. The papers leave unstated whether `static const` constant-initializability trials reject failed checks at compile time or fall back to dynamic initialization.
-- **Hardened STL reporting:** Standard `<contracts>` wording has yet to specify a public `noexcept` enforcing control object or state whether `noexcept` hardened STL accessors invoke an observable handler checkpoint before aborting.
-
-### P5. Header-Free Core Syntax and Generic Forwarding - Fails
-
-In **whole-program** builds, `pre(pred)`, `post(r: pred)`, and `contract_assert(pred)` read concisely at declaration and statement sites. `P4324R1` also enables **composed** templates to forward dependent policies directly in a single declaration (`template<class Policy> void f(int x) pre<Policy::mode>(x > 0)`).
-
-However, `P4324R1`, `P4437R0`, and `P4489R0` replace core-language evaluation with library types in `<contracts>` for every contract assertion, as `P4437R0` states:
-
-> "The behaviour of `std::contracts::default_v` comes entirely from the library. Without `<contracts>`, a plain assertion is ill-formed, because nothing defines what it means."
-
-Custom control objects likewise take `std::contracts::assertion_static_info` (which embeds `std::source_location`) and `std::contracts::assertion_context` from `<contracts>`, while `-fcontracts-implicit-include` is a non-portable compiler flag. Freestanding, embedded, and low-level headers must include `<contracts>` or `import std;` before declaring either a default or a terminating contract:
+When `caller.cpp` compiles into `caller.o` at `-O2` months before `main()` links, any non-`noexcept` visible `inline` or template function using plain `pre` or `mandatory_v` loses `nounwind` inference, forcing callers with live RAII guards to emit `.eh_frame` or `.xdata` unwind tables:
 
 ```cpp
-// Standalone freestanding TU with only core-language declarations:
-int read_reg(int port) pre(port >= 0) { return port; } // ill-formed: requires <contracts>
+struct Guard { ~Guard() noexcept; };
+inline int read_mandatory(const Table& t, int i)
+    pre<std::contracts::mandatory_v>(i >= 0 && i < 16) { return t.data[i]; }
+inline int read_noexcept(const Table& t, int i)
+    pre<noexcept_enforce_v>(i >= 0 && i < 16) { return t.data[i]; }
 
-template<class Policy>
-void dispatch(int port) pre<Policy::mode>(port >= 0) {} // forwards Policy::mode once <contracts> is included
+int load_shipped(const Table& t, int i) { Guard g; return read_mandatory(t, i); } // emits ~Guard() landing pad
+int load_custom(const Table& t, int i)  { Guard g; return read_noexcept(t, i); }  // infers nounwind; zero unwind code
 ```
 
-### P6. Predicate Side Effects, `const`, and Evaluation Count - Underspecified
+Keeping non-throwing enforcement confined to internal libstdc++ hardening types pushes custom boilerplate onto every **composed** library and creates termination traps when `noexcept` functions use the standard policies. If a library marks a narrow function `noexcept` while keeping plain `pre` or `mandatory_v`, any downstream test binary that installs a throwing violation handler hits the function's `noexcept` boundary and calls `std::terminate` instead of catching the test exception. Preserving both pre-link `nounwind` codegen and DSO-private reporting today requires each library to define its own ten-line non-throwing control object as shown in P4524R0. Shipping a public `noexcept` terminating control object directly in `<contracts>` - and reserving handler-exception propagation for control objects explicitly named for throwing test recovery - gives **composed** libraries zero-unwind enforcement out of the box.
 
-Parsing and type-checking predicates before `is_ignored` stops code generation in `P4324R1` keeps disabled assertions valid across **whole-program** refactors, while `P4423R1` verifies deep `const` and UB freedom on `conveyor` predicates. In **composed** headers, `default_v` sets `constify` to `false` so C++20 views, iterators, and non-`const` observers resolve cleanly. Exceptions thrown inside `check()` propagate directly to the caller unless a control object such as `cxx26_v` catches them.
+### Non-Normative Build Configuration and Polarized Standard Controls Split Component Scoping and Short Syntax
 
-Across separately compiled caller and callee `.o` files that both enforce contracts, the GCC prototype evaluates definition-side checks once by default and runs twice when `-fcontracts-client-check=pre` or two-sided virtual checking is active. Normative wording guaranteeing single evaluation across `.o` boundaries unless repeated checking is requested remains in preparation.
+Polarizing `<contracts>` between an ambient-mutable `default_v` policy and an unreplaceable `mandatory_v` policy prevents libraries and executable owners from combining default boundary safety with explicit `main()` overrides. Under P4324R1, an unadorned `pre` clause resolves to `default_v`, which follows the compiling translation unit's checking mode and permits build-time replacement, whereas `mandatory_v` ignores ambient flags and forbids replacement. Compiling an application source file with checks disabled or set to log-and-continue therefore turns off or continues past preconditions in included third-party headers written with plain `pre`, admitting out-of-bounds inputs into library bodies. Mapping plain `pre` to the continuable default in P4324R1 also conflicts directly with companion P4489R0, which warns that once a standard ships short `pre` syntax with an implementation-defined continuable meaning, tightening it later silently breaks deployed code. Switching a library header to `mandatory_v` closes that ambient-flag hole by locking out `main()`, forcing source edits whenever an executable owner needs to elide checks on a verified hot path.
 
-### P7. Call-Boundary Completeness - Underspecified
+Leaving build-time subsystem configuration outside the normative specification also leaves replaceable custom policies dependent on vendor-specific flags. A library author can write a custom control object that ignores ambient translation-unit flags while setting `config_replaceable` to `true`, yet P4324R1 leaves the JSON `-fcontract-configuration=` mechanism outside the proposal as quality of implementation:
 
-The ten-paper suite covers direct, polymorphic, and indirect pointer boundaries cleanly while leaving coroutine and callee-cleanup postcondition rules open for formal wording:
+> "All of this is quality of implementation, as configuration is in C++26. It is mentioned to show what the model permits, not as part of this proposal."
 
-| Call Boundary | Architectural Coverage | Composed Status |
-|---|---|---|
-| Direct free and member calls | Baseline `P4324R1` evaluation | Works cleanly in both estates |
-| `virtual` plugin hierarchies (`P4427R1`) | Per-CCO `inherited()` and `base_contract<Base>()` via outlined private-access base thunks | Preserves Liskov substitution and private base access |
-| Function pointers and C-ABI vtables (`P4426R1`) | Declaration-site `pre` and `post` on pointers, references, and struct members (`obj.fp(...)`) | Preserves pointer ABI; copies and `std::invoke` rely on `-Wfunction-pointer-contract-mismatch`; `std::function` binder syntax (`pre<>(a, b: ...)`) sketched |
-| Coroutines and by-value `post` parameters | `P4502R0` renames coroutine ramps; `P4426R1` notes `const` parameter rule; `P4425R1` proves by-value class `symbolic` facts statically | Coroutine ramp/body checks and non-trivially destructible by-value `post` parameters on Windows x64 callee-cleanup ABIs unstated |
+On a conforming compiler that implements only the proposed language and library primitives, `main()` relies on vendor-specific flags to target one namespace or swap in an alternate policy for a replaceable control object. Standardizing a minimal per-namespace and per-module configuration seam for `config_replaceable`, shipping a standard boundary-enforcing control object that permits explicit configuration replacement, and adopting P4489R0's explicit angle-bracket specifiers until plain `pre` matures resolve scoping for both estates.
 
-### P8. Evolutionary Permanence and Cross-`.o` ABI - Strained
+### Opt-In Variant Mangling and Uniform COMDAT Guards Force a Mutually Exclusive Linker Choice
 
-Executing `cco.operator()` as ordinary inline library code gives **whole-program** builds a teachable, extensible baseline while keeping compiler-internal facet tables out of `.o` files. `P4489R0` also identifies the forward-compatibility risk of continuable unmarked `pre(x)` and proposes requiring explicit angle-bracket labels first so later tightening stays non-breaking.
+Leaving `inline` symbol isolation and ODR guard checks off by default - and rejecting builds that pass both flags together - forces **composed** programs to trade cross-unit mismatch diagnostics against mixed-mode link determinism. P4502R0 and P4521R0 provide two mutually exclusive linker flags whose trade-offs split across three build configurations:
 
-In **composed** archives linked years apart, three tensions inside the current suite create evolutionary strain:
+| Link Configuration | `default_v` Mixed-Mode `inline` Behavior | `mandatory_v` / ODR Mismatch Handling | Function Address and Target Coverage |
+|---|---|---|---|
+| Default flags | Weak COMDAT symbol chosen by `a.o b.o` vs. `b.o a.o` link order | `mandatory_v` rejects mismatches on ELF and COFF; plain `pre` drift links silently | Single `&f` address; Apple Mach-O awaits linker or LTO support |
+| `-fcontract-variant-mangling=full` in P4502R0 | Emits `.contract_<16-hex>` clones so each unit runs its own mode deterministically | Disables all uniform-semantics guards so mismatched definitions coexist as clones | Cross-mode `&f` equality is unspecified; works across ELF, COFF, and Mach-O |
+| `-fcontract-uniform-check=full` in P4521R0 | Hashes only policy type and predicate AST on non-uniform checks, leaving mode choice to link order | Rejects predicate, policy, and uncontracted drift at link time and `-fPIC` load time | Preserves single `&f` address; Apple Mach-O awaits linker or LTO support |
 
-- **Unmarked `pre(x)` split:** `P4489R0` forbids unlabeled `pre(x)` as a C++26 staging safeguard, whereas `P4324R1` and `P4524R0` Section 4.1 route plain `pre(x)` to `std::contracts::default_v`. Shipping plain `pre(x)` as continuable `default_v` would turn later tightening into a silent behavioral change unless `P4489R0`'s explicit-label rule carries forward until consensus matures.
-- **Closed `assertion_info` and global handler:** Standard `default_v`, `review_v`, and `mandatory_v` call `invoke_violation_handler(const assertion_info&, detection_mode)`, routing to one process-wide replaceable handler with a fixed five-field `assertion_info`. `P4520R0` Section 3.2 leaves general typed metadata extensions out of `contract_violation`.
-- **Prototype cross-`.o` structures:** Non-inlined `assertion_context` layouts in `P4324R1` and the single-mutex cross-TU symbolic runtime table in `P4425R1` reflect one GCC prototype ahead of multi-compiler ABI convergence (`P4524R0` Section 5).
+In a multi-library executable that combines invariant-checked `mandatory_v` headers with subsystem-tuned `default_v` headers, picking either flag leaves one of those two guarantees unprotected. Variant mangling in P4502R0 also emits a plain-symbol alias on explicit template instantiation definitions so unflagged `extern template` callers silently bind to the library's build mode, while mixed translation units using `-fcontract-symbolic-runtime-checks` in P4425R1 share one weak symbol across configurations. Keeping uniform-semantics COMDAT guards active on `mandatory_v` while `-fcontract-variant-mangling` clones non-uniform `inline` functions - paired with Mach-O linker or LTO guard support - delivers deterministic mixed-mode coexistence and link-time ODR rejection in the same build.
 
-## Path to Estate Parity
+## Notes
 
-1. Provide a compiler-synthesized core fallback for default and terminating preconditions when a file omits `<contracts>` so freestanding and low-level headers work independently of standard library headers (High confidence - directly resolves the `P5` failure while preserving library control objects for hosted code).
-2. Add a standard `noexcept` enforcing control object and an overridable boundary-enforcing control object (`config_replaceable` returning `true` while ignoring ambient TU `observe` or `ignore` flags) to `<contracts>`, paired with portable per-namespace configuration rules (High confidence - upgrades `P1` and `P3` from `Strained` to `Passes`).
-3. Permit `P4521R0` `require_uniform_semantics` guards to coexist with per-subsystem `P4502R0` variant mangling, specify a Mach-O LTO or section-check equivalent, and include `-fcontract-symbolic-runtime-checks` in the variant hash (Medium confidence - resolves the mutual-exclusion and platform limits straining `P2`).
-4. Supply formal wording for `static const` constant-initializability trials, hardened STL handler checkpoints, single-evaluation caller and callee `.o` defaults, coroutine ramp and body boundaries, and by-value postcondition parameters on callee-cleanup ABIs (High confidence - completes `P4`, `P6`, and `P7`).
-5. Retain `P4489R0`'s mandatory angle-bracket label rule until unmarked `pre(x)` semantics settle, and add a type-keyed `contract_violation` query plus per-DSO handler scoping before freezing `invoke_violation_handler` across `.o` files (High confidence - removes cross-archive lock-in under `P8`).
+Several smaller day-to-day frictions follow from housing contract semantics in standard library types and declarator wrappers. Because evaluation runs through library control objects, every source file using `pre`, `post`, or `contract_assert` must include `<contracts>` or `import std;`, as documented in P4437R0 and P4489R0. When a terminating check fails inside a static constant initializer, P4324R1 and P4524R0 make the expression non-constant, which causes tentative constant initialization to defer failure to dynamic program startup unless the declaration uses `constinit` or `constexpr`. Passing calls across separately compiled object files run preconditions once by default, whereas turning on client-side precondition checking in P4520R0 or checking both sides of a `virtual` call in P4427R1 evaluates passing predicates twice unless narrowed by caller configuration rules or call-side inspection. For indirect calls in P4426R1, copying a contracted function pointer into a plain pointer, binding a reference, or routing a call through type-erased wrappers such as `std::invoke` drops the declarator contract silently unless an opt-in mismatch warning - left off under `-Wall` and `-Wextra` - is enabled; contracts on callable class types remain unproposed, and by-value parameters read inside `post` still require `const` on public declarations.
 
-*2026-12-16 14:32 - gemini-4-carbon*
+Because P4524R0 and P4437R0 present a pre-wording C++29 design suite, formal ISO/IEC 14882 clauses remain in preparation ahead of independent ports to Clang, MSVC, and EDG. The core `<contracts>` metadata and context structs are already `constexpr` value types built around source locations, awaiting formal freestanding header designation so embedded libraries can include `<contracts>` cleanly. Long-term `.o` link compatibility will also need C++29 ABI rules for the violation-handler entry point, optional typed violation metadata discussed in P4520R0, and a vendor-neutral canonical expression hash to replace internal GCC AST tree codes in P4521R0's guard symbols so `mandatory_v` archives link across compiler versions and vendors. General coroutine ramp, parameter-copy, and suspension boundaries remain open as well, alongside caller-side postcondition lifetimes for non-trivially destructible by-value parameters on callee-cleanup ABIs such as Windows x64 when invoked through contracted function pointers in P4426R1 or `virtual` client wrappers in P4427R1.
+
+Beyond runtime checking, the suite's static-verification companions turn the control-object protocol into a compile-time proof layer while keeping object layouts unchanged. In P4423R1, control objects that enable the conveyor check enforce deep-`const` purity and sequential UB rules across 478 of 509 hardened libstdc++ assertions - 94 percent of the library's checks - allowing 60 internal assertions to move onto public declarations such as vector subscripting for call-site checking across GCC's AST and GIMPLE passes. In P4425R1, declaration-only symbolic predicates verify abstract state transitions such as open-file protocols, value properties, and iterator ownership statically while leaving class sizes and trivial destructibility untouched, supplemented by an opt-in `-fcontract-symbolic-runtime-checks` cross-unit fact table whose mixed-build link diagnostic remains open.
+
+*2026-12-16 20:40 - gemini-4-carbon*

@@ -27,6 +27,14 @@ Earlier runs from the first version of the tool:
 - [briefer/v1/wg21-cpp-standard-eval.md](briefer/v1/wg21-cpp-standard-eval.md) - the WG21 C++ standard
 - [briefer/v1/zcash-eval.md](briefer/v1/zcash-eval.md) - Zcash
 
+## Judge Contracts
+
+Estate-parity judgments on C++ Contracts proposals across whole-program and composed multi-library builds, produced by [wg21/judge-contracts.md](../wg21/judge-contracts.md).
+
+- [judge-contracts/judge-contracts-p2900r14.md](judge-contracts/judge-contracts-p2900r14.md) - WG21 P2900R14 ("Contracts for C++")
+- [judge-contracts/judge-contracts-p2900r14-p4451r2.md](judge-contracts/judge-contracts-p2900r14-p4451r2.md) - WG21 P2900R14 combined with P4451R2 (`std::contracts::controls::enforced`)
+- [judge-contracts/judge-contracts-p4524r0.md](judge-contracts/judge-contracts-p4524r0.md) - WG21 P4524R0 and Ville Voutilainen's C++29 Contract Control Objects suite (P4324R1)
+
 ## The Staker
 
 Stakeholder analysis reports, produced by [analysis/staker.md](../analysis/staker.md).

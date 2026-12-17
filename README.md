@@ -10,9 +10,9 @@ The result is a workshop, not a toolbox. There are rulebooks that make a model w
 
 ---
 
-What follows is arranged by what you want to do, not by what the files are. Start with the **How-Tos** when you want to think like someone better than you at a specific thing - a library designer who ships nothing he cannot defend, a documentarian who has spent twenty years making powerful people answer questions, an agent builder who treats the KV cache as sacred ground. Reach for the **Rulebooks** when you want a model to write C++, Rust, Python, TypeScript, or a WG21 paper the way a maintainer would, with every style question settled by the tool and none left to taste. Open the **Agents** when you want a conversation that accumulates into something: a filing clerk that enforces your own schema, a siege engineer who builds until your goal becomes inevitable, a game theorist who turns your strategic mess into equilibria you can act on. And when you want a verdict rather than a draft, the **Analysis** tools will diagnose an institution, cross-examine a consulting firm, read intercepted communications cold, or score how well your engineers actually drive a model - sourced, tiered, and unafraid to name what they find.
+What follows is arranged by what you want to do, not by what the files are. Start with the **How-Tos** when you want to think like someone better than you at a specific thing - a library designer who ships nothing he cannot defend, a documentarian who has spent twenty years making powerful people answer questions, an agent builder who treats the KV cache as sacred ground. Reach for the **Rulebooks** when you want a model to write C++, Rust, Python, or TypeScript the way a maintainer would, with every style question settled by the tool and none left to taste. Open the **Agents** when you want a conversation that accumulates into something: a filing clerk that enforces your own schema, a siege engineer who builds until your goal becomes inevitable, a game theorist who turns your strategic mess into equilibria you can act on. And when you want a verdict rather than a draft, the **Analysis** tools will diagnose an institution, cross-examine a consulting firm, read intercepted communications cold, or score how well your engineers actually drive a model - sourced, tiered, and unafraid to name what they find.
 
-Then the work gets built. **Planning** hands you the Architect, who accumulates your design into a plan that is enough, the Vibe Coder, who executes it as tested commits, the Foreman, who draws only the declarations and then builds them, and the Debt Collector, who comes for whatever the work left behind. **WG21** is a full committee toolchain: forge a paper that survives a hostile third pass, turn a raw transcript into two-layer minutes, trace a delegate's pedigree from the public record, write the trip report nobody else will write. **Writing** gives you a booksmith, a documentarian who finds the explanation your code already contained, a dramaturg who hears the machine cadence your ear cannot, a lakefront copy editor who fixes your mechanics and leaves your voice alone, and a slide renderer that never drifts. The **Lessons** tell you why any of it works - the fan-out problem, the semantic blur, the design ledger - written from postmortems, not theory. **Exhibits** show the tools' output on real targets, so you can judge the results before you spend a token. Every category was cut from real work under real deadlines, and every tool in it was sharpened until it did the same thing on the tenth run as on the first. Pick the one that matches the problem on your desk.
+Then the work gets built. **Planning** hands you the Architect, who accumulates your design into a plan that is enough, the Vibe Coder, who executes it as tested commits, the Foreman, who draws only the declarations and then builds them, and the Debt Collector, who comes for whatever the work left behind. **WG21** is a full committee toolchain: turn a raw transcript into two-layer minutes, trace a delegate's pedigree from the public record, judge a Contracts design across separate compilation, write the trip report nobody else will write. **Writing** gives you a booksmith, a documentarian who finds the explanation your code already contained, a dramaturg who hears the machine cadence your ear cannot, a lakefront copy editor who fixes your mechanics and leaves your voice alone, and a slide renderer that never drifts. The **Lessons** tell you why any of it works - the fan-out problem, the semantic blur, the design ledger - written from postmortems, not theory. **Exhibits** show the tools' output on real targets, so you can judge the results before you spend a token. Every category was cut from real work under real deadlines, and every tool in it was sharpened until it did the same thing on the tenth run as on the first. Pick the one that matches the problem on your desk.
 
 ---
 
@@ -106,19 +106,11 @@ Every mind leaves a written record, and every record can become a manual. This m
 
 ## Rulebooks
 
-Style and format references to apply to prompts, plans, and reviews. Eighteen rulebooks covering programming languages, compiler maintenance, and writing forms. Everything lives in [rulebooks/](rulebooks/).
+Style and format references to apply to prompts, plans, and reviews. Thirteen rulebooks covering programming languages, compiler maintenance, and writing forms. Everything lives in [rulebooks/](rulebooks/).
 
 **Writing C++**\
 _[rulebooks/cpp-rulebook.md](rulebooks/cpp-rulebook.md)_\
 Welcome to the C++ Workshop, where questions of style are settled by the tool, not by taste. This rulebook equips a model to write, extend, and maintain C++ - project layout, naming, headers, RAII, smart pointers, error handling, modern features, templates, concurrency, testing, tooling, and performance. Load it and every edit comes out idiomatic and safe, with no uninitialized reads left behind for the compiler to silently exploit.
-
-**Writing Paper Abstracts**\
-_[rulebooks/create-abstracts-rulebook.md](rulebooks/create-abstracts-rulebook.md)_\
-A delegate triages your abstract in seconds, not minutes, and most often it is the only part they read. This rulebook writes the abstract for a WG21 paper as one actionable finding stated first, with no manufactured hook. Load it and your abstract survives triage, so the rest of your paper actually gets read.
-
-**Removing AI Smell from a Document**\
-_[rulebooks/deslop-rulebook.md](rulebooks/deslop-rulebook.md)_\
-AI smell is wording that marks a text as model-written and makes the reader work to recover its content. This rulebook rewrites a model-written document one sentence at a time to remove it - phrases that name a thing only to say it is absent, a report that talks about its own rows and sections, coined labels, slogans, missing context, and the common machine tells - while every number, quotation, claim, and link stays as written. Load it and a reader who is new to the work learns from every sentence what happens, who does it, and why it matters.
 
 **Writing Fiction**\
 _[rulebooks/fiction-rulebook.md](rulebooks/fiction-rulebook.md)_\
@@ -144,25 +136,13 @@ The GNU Toolsmiths match GNU style exactly, down to the lowercase message with n
 _[rulebooks/news-rulebook.md](rulebooks/news-rulebook.md)_\
 Accuracy has no close enough, and the lead never gets buried. This rulebook writes or audits a news article, feature, analysis, briefing, or press release for structure, leads, sourcing, style, and objectivity. Load it and you produce copy that editors run and readers finish, because you tried to disprove your own story before anyone else could.
 
-**Writing Technical Papers**\
-_[rulebooks/papers-rulebook.md](rulebooks/papers-rulebook.md)_\
-The delegate reads in passes and stops when a pass fails - and the third pass is hostile. This rulebook drafts a WG21 paper that shows, then asserts, surviving the brutal summary and the hunt for what the paper omits. Load it and your paper earns each next pass instead of widening into drift that reads as marketing.
-
 **Writing Unambiguous Model Instructions**\
 _[rulebooks/prompts-rulebook.md](rulebooks/prompts-rulebook.md)_\
 Write every instruction so that only one reading is possible. This rulebook writes or audits a prompt, plan, tool, or rule file for unambiguous instructions and efficient context management. Load it and your instructions spend the smallest set of high-signal tokens that makes the desired outcome likely, with escape hatches where reality refuses to cooperate.
 
-**Revising Model Prose to Human Standard**\
-_[rulebooks/prose-rulebook.md](rulebooks/prose-rulebook.md)_\
-Generated prose narrates its own structure; human editors cut the narration and keep the content. This rulebook revises model-generated prose so it reads as human-written, in sequential editing passes from structure to wording. Load it and the verdict coinages, the meta-narration, and the pile-of-documents agency all get hunted out of your text.
-
 **Writing Python**\
 _[rulebooks/python-rulebook.md](rulebooks/python-rulebook.md)_\
 Every rule is an imperative, every prohibition names the behavior that replaces it, and every quantity is a number or a range. This rulebook equips a model to write and maintain Python 3.12+ - project layout, packaging, naming, idioms, typing, errors, API design, imports, dependencies, documentation, testing, tooling, performance, concurrency, and anti-patterns. Load it and your Python encodes the modern generation of syntax and tooling, with authority checkable against the PEPs.
-
-**Reading Technical Papers**\
-_[rulebooks/read-papers-rulebook.md](rulebooks/read-papers-rulebook.md)_\
-A disguised reader gap becomes a false defect, and a disguised defect becomes false praise. This rulebook evaluates a paper's quality in three sequential passes, each with exit criteria, from the general idea to the depth a verdict needs. Load it and you virtually re-implement the target before you judge it, so your verdict rests on honest confidence instead of a skim.
 
 **Structuring Reports**\
 _[rulebooks/reports-rulebook.md](rulebooks/reports-rulebook.md)_\
@@ -295,10 +275,6 @@ The parchment is the public record and the ink is what can be verified. Given a 
 **Judge Contracts**\
 _[wg21/judge-contracts.md](wg21/judge-contracts.md)_\
 Magistrate of the link seam, arbiter of the two estates - a C++ Contracts facility succeeds or fails at the boundary where separately compiled code meets. Point it at a WG21 paper, a markdown draft, or a twenty-line syntax sketch, and an independent evaluator and challenger test every mechanism across whole-program builds and composed multi-library programs against eight estate-parity principles. Run it and you get a sourced parity verdict that certifies what serves both estates and marks open sketch space as underspecified rather than broken, because a judge who convicts every design is an advocate in robes.
-
-**The Papersmith**\
-_[wg21/papersmith.md](wg21/papersmith.md)_\
-The delegate has two hundred papers in the mailing, and most stop at the surface - so the surface decides whether anything else is read. The Papersmith writes WG21 papers through a six-step pipeline (commission, research, skeleton, body, surface, review) and reviews any paper through a reusable Review Process. Run it and your paper is forged for a delegate who reads in passes and stops when a pass fails: show, then assert.
 
 **The Room**\
 _[wg21/room.md](wg21/room.md)_\

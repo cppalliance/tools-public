@@ -1,0 +1,2 @@
+# Retired tools: exclude from Cursor indexing, @ mentions, and agent context.
+/retired/

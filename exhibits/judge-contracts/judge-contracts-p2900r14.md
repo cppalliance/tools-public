@@ -1,153 +1,116 @@
 # Contracts Parity Judgment: P2900R14
 
-- **Subject:** Contracts for C++ (`pre`, `post`, `contract_assert`, four evaluation semantics, and `<contracts>` violation handling)
-- **Source:** WG21 P2900R14, "Contracts for C++", 2025-02-13
-- **Input form:** full-specification
-- **Verdict:** **Favors Whole-Program Over Composed** (High confidence - uniform build flags and one replaceable global handler serve **whole-program** binaries while breaking cross-library invariants, linker determinism, and pre-link `nounwind` codegen)
+## Executive Summary
 
-## Summary
+This report evaluates WG21 P2900R14 ("Contracts for C++", February 2025) across single-owner **whole-program** executables and separately compiled **composed** libraries. The proposal attaches `pre` and `post` clauses to function declarations and `contract_assert` statements to function bodies, pairing four compiler-selected checking modes with a link-time replaceable violation handler. Single-owner executables gain header-free interface checks, compile-time validation of disabled predicates and constant expressions, freestanding violation diagnostics, and unchanged function types and symbol mangling.
 
-`P2900R14` provides core-language `pre`, `post`, and `contract_assert` declarations, four implementation-selected evaluation semantics (`ignore`, `observe`, `enforce`, and `quick-enforce`) with `enforce` recommended by default, compile-time checking of manifestly constant-evaluated assertions, and a freestanding `<contracts>` violation handler. Across the eight parity principles, the specification **Favors Whole-Program Over Composed**. It serves uniform executables owned by one team while breaking isolation, symbol determinism, and exception codegen across independently compiled libraries.
-
-In a uniform **whole-program** build, one compiler configuration and one link-time `::handle_contract_violation` govern the executable cleanly. Across **composed** boundaries, an outer translation unit's flag overrides `#include`d third-party headers, and mixed-flag `inline` definitions resolve to one weak symbol by linker input order. Default `enforce` also emits caller unwind tables around non-`noexcept` calls and terminates `noexcept` hardened functions under throwing handlers. Serving both estates requires component-scoped semantics, `noexcept` default enforcement decoupled from opt-in recovery, core policy operands, and versioned C-ABI violation dispatch.
+Across separately compiled **composed** libraries, a caller's translation-unit flags override preconditions in included headers, the declaration grammar rejects policy forwarding and guaranteed-terminating checks, and mixed-mode inline functions resolve to whichever weak symbol the linker sees first. Routing default enforcement through a potentially throwing global handler also forces exception-unwinding tables into precompiled callers, while implicit `const` rules, duplicate cross-object checks, by-value postcondition constraints, and an unversioned handler ABI hinder multi-library evolution. **Verdict: Serves Whole-Program Only - Breaks Composed Libraries.**
 
 ## Estate-Parity Scorecard
 
-| Principle | Whole-Program (Owns `main()`) | Composed (Multi-Library) | Grade |
-|---|---|---|---|
-| P1. Scoped semantic selection | Compiler flags configure binary modes; hot-path scoping uses vendor attributes | Caller TU flag overrides inlined third-party headers into `observe` or `ignore` | **Fails** |
-| P2. Link-order and ODR determinism | Uniform builds link cleanly while preserving unmangled function symbol names | Mixed-flag `inline` functions pick one weak definition by linker order | **Fails** |
-| P3. Non-throwing checks and recovery | Replaceable handler supports telemetry and tests; `quick-enforce` traps directly | Default `enforce` emits caller unwind landing pads around non-`noexcept` calls | **Fails** |
-| P4. `noexcept` and hardened libraries | Active checks preserve `noexcept`; `static const` trials need `constinit` boilerplate | Throwing handlers terminate `noexcept` hardened functions even under `observe` mode | **Fails** |
-| P5. Header-free and generic syntax | Core `pre`, `post`, and `contract_assert` read concisely at declaration sites | Grammar accepts only unadorned predicates; semantic enum lives in `<contracts>` | **Fails** |
-| P6. Side effects, `const`, evaluation count | Ignored predicates remain parsed, type-checked, and odr-used across code evolution | Implicit `const` rejects mutable observers; cross-`.o` checks permit duplicate evaluation | **Fails** |
-| P7. Call-boundary completeness | Direct calls on free, member, lambda, and `main` functions work | By-value postconditions leak `const` and downgrade to `ignore` under callee-cleanup | **Fails** |
-| P8. Evolution and cross-`.o` ABI | Source-rebuilt executables gain a uniform three-construct baseline with default `enforce` | C++ handler linkage, unwind tables, and lax `pre` defaults persist | **Fails** |
+The table below grades each architectural area independently for single-owner executables and multi-library programs.
 
-## Principle-by-Principle Findings
-
-### P1. Scoped Semantic Selection - Fails
-
-`P2900R14` provides four evaluation semantics (`ignore`, `observe`, `enforce`, and `quick-enforce`), recommends `enforce` by default, and permits toolchains to select modes at compile, link, load, or run time while leaving library source files untouched. Section 3.1.3 states the governing design rule under Principle 12:
-
-> "While a contract assertion provides an algorithm to validate correctness, nothing about a contract assertion guarantees any particular runtime behavior associated with that syntactic construct."
-
-- **Whole-program (`Strained`):** One team can switch an entire executable between enforcement, rollout logging, and unchecked release builds via compiler flags. Selective disabling on verified hot paths requires splitting functions into separate translation units or relying on non-standard vendor attributes, since implementations need only provide **whole-program** `ignore` and `enforce` switches.
-- **Composed (`Fails`):** When `app.cpp` compiles under `observe` or `ignore` and `#include`s `third_party.hpp`, Section 3.5.11 specifies that `app.cpp`'s translation-unit configuration governs calls inlined from that header. Invalid arguments pass `third_party.hpp`'s preconditions and enter library bodies written around enforced entry invariants, while `main()` relies on vendor-specific flags for per-library overrides.
-
-### P2. Link-Order and One-Definition Determinism - Fails
-
-`P2900R14` enables clean **whole-program** compilation and linking in uniform builds by keeping contract specifiers outside function types and mangled symbol names. It also diagnoses mismatched contract redeclarations attached to the same named module.
-
-In a **composed** build where `a.cpp` (`enforce`) and `b.cpp` (`ignore`) include the same header with inlining disabled (`-fno-inline`), both translation units emit weak COMDAT definitions under one mangled symbol:
-
-```cpp
-// table.hpp - included by a.cpp (enforce) and b.cpp (ignore) with -fno-inline
-struct Table { const int* data; int n; };
-inline int read_entry(const Table& t, int i)
-    pre(i >= 0 && i < t.n) { return t.data[i]; }
-using ReaderFn = int(*)(const Table&, int);
-inline ReaderFn pin_symbol() { return &read_entry; } // requires one shared address
-```
-
-Standard linkers resolve that single symbol according to object-file input order: linking `a.o b.o` runs `enforce` across the entire program, whereas linking `b.o a.o` runs `ignore` everywhere. Taking `&read_entry` requires one shared function address across translation units. Relinking stale caller `.o` files after an equivalent header edit (`pre(i > 0)` to `pre(i >= 1)`) also renders the program ill-formed, no diagnostic required.
-
-### P3. Non-Throwing Terminating Checks and Recovery - Fails
-
-`P2900R14` permits **whole-program** builds to install a replaceable global `::handle_contract_violation` for centralized telemetry, orderly shutdown, or throwing unit tests, while `quick-enforce` terminates directly without calling the handler. Violation objects also use implementation-managed storage outside replaceable `operator new`.
-
-In a **composed** build, library `.cpp` files compile into `.o` archives months before `main()` links. Under the recommended default `enforce` mode, a replacement handler may throw an exception that propagates out of non-`noexcept` functions. As Section 3.6.6 notes:
-
-> "The compiler, therefore, has to generate the correct instructions for exception handling around every contract assertion, which might lead to overhead on some platforms."
-
-Because `main()` might link a throwing handler later, non-`noexcept` `inline` bodies, templates, LTO units, and C++20 module exports lose `nounwind` inference. Callers holding live RAII guards emit cold cleanup landing pads and unwind tables, while shared objects (`.so`) and Windows DLLs contend over one global `::handle_contract_violation` symbol:
-
-```cpp
-struct Table { const int* data; int n; };
-struct Guard { ~Guard() noexcept; };
-inline int read_entry(const Table& t, int i)
-    pre(i >= 0 && i < t.n) { return t.data[i]; }
-int load(const Table& t, int i) {
-    Guard g;
-    return read_entry(t, i); // emits cold ~Guard() unwind cleanup under enforce
-}
-```
-
-### P4. `noexcept` Type Integrity and Hardened Libraries - Fails
-
-`P2900R14` preserves `noexcept(expr)` values across all evaluation modes, permits active runtime checks on `noexcept` functions, catches exceptions thrown by predicates themselves inside an implicit handler, and rejects violated terminating checks in manifestly constant-evaluated contexts:
-
-```cpp
-struct Table { int data[4]; };
-constexpr int read_entry(const Table& t, int i) noexcept
-    pre(i >= 0 && i < 4) { return t.data[i]; }
-constexpr Table tbl{{10, 20, 30, 40}};
-static_assert(noexcept(read_entry(tbl, 0))); // true in enforce and ignore builds
-static const int sc = read_entry(tbl, -1);   // ignore-trial hits UB, defers to runtime
-```
-
-Three interactions strain **whole-program** initializers and break **composed** library boundaries:
-
-- **`static const` trial evaluation (`Strained` in whole-program, `Fails` in composed):** Constant-initializability trials evaluate assertions under `ignore`. When a violated precondition guards core-constant undefined behavior in the body (`t.data[-1]`), the trial fails and silently defers initialization to runtime unless the variable adds `constexpr` or `constinit`.
-- **Throwing handlers on `noexcept` hardened functions (`Fails` in composed):** Shipping standard libraries mark hardened accessors such as `std::span::operator[]` as `noexcept`. When an executable installs a throwing violation handler, any failed check inside a user `noexcept` function or hardened STL accessor hits the `noexcept` boundary and calls `std::terminate`, even under `observe`.
-- **Narrow-contract `noexcept(false)` trade-off (`Fails` in composed):** Libraries that omit `noexcept` on narrow-contract functions to support downstream throwing-handler tests leave `noexcept(expr)` equal to `false` even in `ignore` release builds, disabling `noexcept`-gated container move paths.
-
-### P5. Header-Free Core Syntax and Generic Forwarding - Fails
-
-`P2900R14` provides concise `pre`, `post`, and `contract_assert` constructs directly at declaration and statement sites without requiring `#include <contracts>`. It also includes `<contracts>` in the freestanding standard library and permits contract termination without runtime library dependencies.
-
-In **composed** freestanding and generic libraries, core syntax accepts only unadorned `pre(expr)`, `post(expr)`, and `contract_assert(expr)` predicates whose checking remains subject to downstream build flags. Freezing the specifier grammar to an optional attribute sequence and `( conditional-expression )` makes dependent template policies (`template<class Policy> void f(int x)`) ill-formed in core syntax. Meanwhile, `std::contracts::evaluation_semantic` sits inside `<contracts>` for vendor-specific attributes.
-
-### P6. Predicate Side Effects, `const`, and Evaluation Count - Fails
-
-`P2900R14` enables **whole-program** builds to keep `ignore` assertions parsed, type-checked, and odr-used as surrounding code evolves. It also matches predicate access control to the enclosing function and catches predicate exceptions inside an implicit handler under `observe` and `enforce`.
-
-Across **composed** interfaces, external variables named inside a contract predicate become `const` lvalues, shifting overload resolution between `const` and mutable observers:
-
-```cpp
-struct View {
-    bool valid() { return true; }        // non-const observer (e.g., caching view)
-    bool valid() const { return false; } // const overload has distinct behavior
-};
-bool check_ref(View& v)
-    pre(v.valid()) // v becomes const View lvalue: selects valid() const (false)
-{
-    return v.valid(); // v stays View lvalue: selects non-const valid() (true)
-}
-```
-
-- **Implicit `const` qualification:** Converting `v` into a `const` lvalue rejects mutable observers on C++20 caching views, iterators, and legacy classes, and selects distinct `const` overloads when both exist. Applying `const_cast` triggers undefined behavior whenever a by-value parameter had to be marked `const` for a postcondition.
-- **Duplicate evaluation across `.o` files:** Because functions export one symbol entry point, the specification permits repeating each predicate evaluation an implementation-defined number of times so separately compiled enforcing callers and callees can both check a passing call.
-
-### P7. Call-Boundary Completeness - Fails
-
-`P2900R14` covers direct and indirect calls immediately while reserving `virtual` and function-pointer grammar for future extensions, yet ships fragile rules for postconditions that inspect by-value parameters:
-
-| Call Boundary | `P2900R14` Rule | Cross-Library Outcome |
+| Area | Whole-Program (Owns `main()`) | Composed (Multi-Library) |
 |---|---|---|
-| Free, member, lambda, and `main` calls | Direct and indirect calls evaluate target contracts | Works in both estates |
-| `virtual` functions and function pointers | Specifiers on declarations and pointer types are ill-formed | Clean syntax and ABI space preserved |
-| Coroutines | Specifiers bind to the ramp function; `co_await` banned in predicates | Ramp preconditions work cleanly |
-| By-value parameter postconditions | Odr-used non-reference parameters require `const` on all declarations | Leaks `const`, breaks coroutines, and downgrades to `ignore` under callee-cleanup |
+| Scoped mode selection | **Strained** - Compiler flags switch the binary across *quick-enforce*, *enforce*, *observe*, and *ignore*, while eliding an inlined hot path inside an enforced translation unit requires vendor-specific selectors. | **Fails** - An outer source file's *ignore* or *observe* flag governs inlined functions from included headers and admits invalid inputs into narrow library bodies. |
+| Link-order & ODR determinism | **Passes** - Uniform single-mode builds link cleanly while keeping predicate expressions out of function types and mangled symbol names. | **Fails** - Mixed-mode non-inlined or address-taken `inline` functions resolve to one weak COMDAT symbol by linker order, and relinking stale `.o` files after contract edits produces an undiagnosed ODR violation. |
+| Non-throwing checks & recovery | **Passes** - One replaceable violation handler supports telemetry and throwing unit tests, while *quick-enforce* terminates directly. | **Fails** - Default *enforce* forces precompiled `.o` files to treat contract checks as potentially throwing, stripping `nounwind` and emitting cold RAII landing pads while sharing one global handler across DSOs. |
+| `noexcept` & hardened libraries | **Strained** - Keeps `noexcept(true)` on checked functions and rejects `constexpr` or `constinit` violations, while violated `static const` initializers fall back to runtime startup unless marked `constinit`. | **Strained** - Preserves `noexcept` queries and catches predicate exceptions, while throwing test handlers trigger `std::terminate` on `noexcept` hardened STL accessors and pressure narrow APIs to omit `noexcept`. |
+| Core syntax & generic forwarding | **Passes** - Contextual `pre` and `post` specifiers and `contract_assert` attach directly to declarations and statements as header-free core syntax. | **Fails** - Designates `<contracts>` freestanding, yet restricts `pre` and `post` to a single predicate expression that rejects guaranteed-terminating checks and template policy forwarding. |
+| Side effects, `const`, & check count | **Passes** - Unchecked *ignore* builds still parse and type-check every predicate so inactive assertions stay valid across refactors. | **Fails** - Implicit `const` shifts overloads and rejects non-`const` C++20 caching views outside SFINAE, while the evaluation rules permit duplicate check execution across caller and callee `.o` files. |
+| Call-boundary completeness | **Passes** - Direct calls on free functions, non-virtual members, constructors, destructors, and lambdas work immediately while keeping closure layout unchanged. | **Fails** - Reserves virtual function grammar cleanly, yet leaks `const` onto all public declarations for by-value postcondition parameters and drops caller checks on Windows x64 callee-cleanup parameters and function pointers. |
+| Evolution & cross-`.o` ABI | **Passes** - Source-rebuilt binaries upgrade cleanly on recompilation while excluding *assume* optimization UB and reserving vendor enumerator ranges. | **Fails** - Precompiled `.o` archives lock in one unversioned C++-mangled handler symbol, an inextensible violation descriptor layout, speculative unwind tables, undiagnosed cross-TU contract mismatches, and caller-overridable `pre` defaults. |
 
-Requiring `const` on every declaration whenever a postcondition inspects a by-value parameter leaks an implementation detail into public headers. That rule also rejects non-`const` deduced template calls (`template<class T> void h(T t) post(t > 0)` called as `h(1)`) and makes coroutine bodies ill-formed. On callee-cleanup ABIs such as Windows x64, the callee destroys non-trivially destructible or move-only by-value parameters (`const std::string`, `const std::unique_ptr<int>`) before returning. Sequencing postconditions before parameter destruction confines those checks to the callee body and silently downgrades an enforcing caller to `ignore` when the callee `.obj` was compiled under `ignore`.
+## Strengths
 
-### P8. Evolutionary Permanence and Cross-`.o` ABI - Fails
+Attaching contextual `pre` and `post` clauses to function, member, and lambda declarations alongside in-body `contract_assert` statements puts interface and state invariants into header-free core C++ syntax. Even when runtime checking is turned off under *ignore*, the compiler parses and type-checks every predicate against surrounding parameters and private members, catching stale assertions during refactors rather than letting them decay behind preprocessor macros. Contract specifiers also keep function types, mangled symbol names, SFINAE substitution, `noexcept` queries, and lambda closure sizes identical to unannotated functions, while reserving declarator placement on virtual functions so future polymorphic contracts have clean syntax and vtable ABI space.
 
-`P2900R14` provides source-rebuilt **whole-program** executables with a three-construct baseline under recommended default `enforce`. It also encapsulates `std::contracts::contract_violation` behind non-virtual member functions so implementations may use an opaque pointer handle, and reserves enumerator values `>= 1000` for extensions.
+Single-owner **whole-program** builds gain a complete operational workflow across development, rollout, and release from one set of source annotations. Toolchains can map checks to *quick-enforce* for immediate traps, *enforce* for logged termination through the violation handler, *observe* for log-and-continue telemetry, and *ignore* for zero-instruction hot paths, while rejecting violated terminating checks at compile time in `constexpr` and `constinit` contexts. Designating `<contracts>` as freestanding and keeping violation storage independent of global heap allocation also makes violation reporting usable in low-level and allocator-restricted environments. At runtime, an implicit handler catches exceptions thrown inside checked predicates before they reach any outer `noexcept` boundary, and observable checkpoints stop compilers from using downstream undefined behavior to elide preceding checks.
 
-Across multi-year **composed** object lifetimes, precompiled `.o` files lock in three source and binary commitments:
+## Findings
 
-- **C++-mangled global handler linkage:** Object files call `::handle_contract_violation(const std::contracts::contract_violation&)` through a mangled C++ symbol. Versioning `contract_violation` later via an inline namespace changes that mangled name, routing violations from older `.o` files to the legacy default handler instead of a newer executable's replacement handler.
-- **Unwind tables and fixed `.o` violation records:** Today's `.o` files bake in `noexcept(false)` call-site unwind tables, platform-fixed destructor virtuality on `contract_violation`, translation-time modes on non-inlined bodies, and the seven C++26 violation properties.
-- **Permissive source default on plain `pre(x)`:** Allowing `ignore`, continuing `observe`, and throwing handlers on unmarked `pre(x)` turns any future tightening of plain `pre(x)` into a breaking change for existing `observe` and test-handler deployments.
+### Ambient Translation-Unit Flags Override Library Preconditions, Split Mixed-Mode Inline Symbols, and Block Policy Forwarding
 
-## Path to Estate Parity
+Delegating evaluation semantics entirely to compiler translation flags while keeping `pre` and `post` unadorned in source leaves **composed** library invariants exposed to caller build settings. When an application source file compiles under *ignore* or *observe* and includes a third-party header, that file's ambient configuration governs every `inline` function and template instantiated from the header. Invalid arguments bypass checks under *ignore* or continue right past a logged violation under *observe* into narrow-contract library bodies written around enforced entry invariants. At the same time, the declaration grammar restricts `pre` and `post` to a bare predicate expression with an optional result binding on `post`, preventing freestanding headers from spelling a guaranteed-terminating boundary check and preventing generic templates from forwarding a dependent policy parameter the way `noexcept` and `explicit` forward boolean conditions.
 
-1. Bind default evaluation semantics at module, namespace, or library-component scope so an outer translation unit's flag leaves `#include`d third-party invariants intact. Provide explicit per-component overrides for `main()`, and separate checked entry thunks from shared bodies so mixed-mode builds stay independent of linker input order (High confidence - isolates library invariants and removes weak-symbol link-order selection across `P1` and `P2`).
-2. Make default enforcing checks `noexcept` at compile time and require explicit subsystem or source opt-in for throwing recovery handlers, while scoping handlers per module or shared library (High confidence - preserves pre-link `nounwind` inference and stops `std::terminate` collisions on `noexcept` hardened functions across `P3` and `P4`).
-3. Add a header-free core policy operand to `pre`, `post`, and `contract_assert` supporting guaranteed termination and dependent `constexpr` forwarding (`template<class Policy>`). Check `static const` initializers under active compile-time enforcement before falling back to runtime initialization (High confidence - enables freestanding terminating checks, generic forwarding, and `static const` compile-time rejection across `P4`, `P5`, and `P8`).
-4. Preserve declared parameter and observer `const`-qualification during predicate overload resolution while diagnosing direct mutation. Define a dual-entry `.o` calling convention (checked boundary entry plus unchecked body entry) so enforcing callers and callees run each passing check once (Medium confidence - restores C++20 view compatibility while requiring coordinated ABI entry conventions for `P6`).
-5. Restrict by-value parameter postconditions on non-trivially destructible types until pre-call snapshot capture keeps `const` local and coroutine bodies valid, and route runtime violations through a version-tagged descriptor and unmangled C-ABI entry point (High confidence - prevents silent callee-cleanup downgrades on Windows x64 and preserves multi-year `.o` handler evolution across `P7` and `P8`).
+Mixing translation-unit modes across separately compiled object files also turns non-inlined `inline` functions and templates into a linker-order hazard on stock toolchains. When `a.cpp` compiles under *enforce* and `b.cpp` compiles under *ignore* while including the same header with inlining disabled or taking the function's address so C++ pointer identity rules out internal-linkage clones, both object files emit weak COMDAT definitions under one mangled symbol:
 
-*2026-12-14 17:52 - gemini-4-carbon*
+```cpp
+// packet.hpp - included by a.cpp (enforce) and b.cpp (ignore) with -fno-inline
+struct Packet { const unsigned char* buf; int len; };
+inline unsigned char header_byte(Packet p, int idx)
+    pre(p.buf != nullptr)
+    pre(idx >= 0 && idx < p.len) { return p.buf[idx]; }
+auto exported_reader() { return &header_byte; } // forces one shared address
+```
+
+P2900R14 acknowledges the resulting behavior on standard linkers:
+
+> "With no linker changes, this function will be effectively random. This option, while perhaps surprising some who are compiling the same function definitions in differently configured TUs, is the most viable option that works with no ABI or linker changes needed."
+
+Stock ELF, COFF, and Mach-O linkers select whichever weak definition arrives first on the command line: linking `a.o b.o` enforces the preconditions across the binary, whereas linking `b.o a.o` silently disables checking inside `a.o` as well. Binding default contract modes at module, namespace, or library-component scope - paired with a policy operand on `pre` and `post` for guaranteed-terminating checks and dependent template forwarding, explicit per-library overrides for `main()`, and mode-distinct caller thunks around one shared body - isolates library boundaries and restores deterministic linking.
+
+### Default Handler-Based Enforcement Strips Pre-Link `nounwind` Inference and Freezes One Unversioned Global Handler
+
+Recommending *enforce* rather than *quick-enforce* as the default build semantic routes runtime violations through the global violation handler, forcing compilers to emit exception-unwinding machinery across precompiled **composed** libraries. Because standard headers leave the violation handler undeclared so `main()` can link a throwing replacement at link time, P2900R14 states the compile-time consequence directly:
+
+> "Another important consequence of this design is that, on platforms that allow a non-noexcept user-defined contract-violation handler to be installed, the compiler has to assume that any contract assertion in the program could throw an exception, since whether or not the contract violation handler is, in fact, noexcept is a link-time decision and is unknowable at compile time."
+
+When a library source file compiles to `caller.o` at `-O2` months before `main()` links, any visible non-`noexcept` inline function, template, LTO unit, or C++20 BMI export containing a checked contract assertion loses `nounwind` inference:
+
+```cpp
+struct Guard { ~Guard() noexcept; };
+unsigned char read_checked(Packet p, int idx) {
+    Guard g;
+    return header_byte(p, idx); // emits cold ~Guard() landing pad in caller.o
+}
+```
+
+Callers holding live RAII guards emit cold cleanup landing pads plus `.eh_frame` or `.xdata` unwind tables into precompiled archives; retaining `nounwind` forces library builds either to disable exceptions across the translation unit with `-fno-exceptions` or to forfeit handler diagnostics with non-default *quick-enforce* flags.
+
+Fixing the violation handler as one global-module, C++-mangled replaceable function named `::handle_contract_violation` also creates DSO contention and locks `.o` archives to an inextensible violation ABI. Independent `.so` and `.dll` shared libraries contend over a single ODR-governed process-wide handler symbol. Placing the violation record in `.rodata` with non-virtual accessors and an implementation-defined virtual destructor blocks a handler compiled years later from portably using `dynamic_cast` to query extended component metadata on platforms that ship a non-polymorphic layout, while moving `contract_violation` into a new inline namespace changes the handler's mangled symbol so newly linked executables miss violations raised by older `.o` files. Making default terminating enforcement `noexcept` at compile time - reserving throwing recovery for explicit subsystem or policy opt-ins - and routing violations through component-scoped C-ABI hooks passed a size-and-version-tagged descriptor preserves `nounwind` optimization, isolates DSOs, and keeps multi-vintage `.o` archives extensible.
+
+### Implicit Predicate `const` Breaks Caching Views and Shifts Overloads, While Single-Entry Checks Duplicate Across `.o` Files
+
+Rewriting expression types inside contract predicates to add shallow `const` breaks legitimate **composed** templates and shifts overload resolution silently. Every external variable, reference parameter, structured binding, and `this` pointer named inside `pre`, `post`, or `contract_assert` becomes `const`-qualified, rejecting third-party classes whose observers omit `const` unless wrapped in `const_cast` and steering mutable-versus-`const` overload pairs onto the `const` overload. Because the compiler instantiates function contract specifiers outside the SFINAE immediate context, C++20 range templates accept caching views such as `std::views::filter` during concept satisfaction and then fail with a hard compilation error once implicit `const` blocks non-`const` iteration:
+
+```cpp
+struct Probe {
+    bool ok() { return true; }
+    bool ok() const { return false; }
+};
+void step(Probe& p) pre(p.ok()); // selects Probe::ok() const -> false
+
+template<std::ranges::input_range R>
+void consume(R&& r)
+    pre(!std::ranges::empty(r)) {} // hard error outside SFINAE on std::views::filter
+```
+
+Compiling each function down to a single symbol entry point also leaves predicate evaluation counts unstable across separately compiled object files. Each assertion in a precondition, postcondition, or consecutive `contract_assert` sequence may run an implementation-defined number of times, with single evaluation treated only as recommended practice. Separately compiled `caller.o` and `callee.o` files built under *enforce* that emit checks at both the call site and the function body evaluate every `pre` and `post` clause twice on each call, whereas compilers can elide predicate evaluation to zero runs even in checking modes when they can prove the boolean result without throwing. Evaluating predicates under ordinary C++ lookup and `const` rules - leaving mutation checks to opt-in purity warnings - and emitting ABI-distinct checked-caller and unchecked-body entry points guarantees consistent overload resolution and single check execution across `.o` boundaries.
+
+### By-Value Postconditions Leak `const` and Lose Caller Checks on Callee-Cleanup ABIs, While Cross-TU Matching Freezes Headers
+
+Supporting postconditions under a single-entry call ABI leaks implementation details onto public declarations and silently drops active caller checks across binary boundaries. Referencing a by-value parameter inside `post` requires every declaration of that function - including forward declarations in public headers that omit `post` - to mark that parameter `const`. That requirement breaks unconstrained template argument deduction for non-`const` call arguments, prevents the function body from moving out of its parameter, and breaks header compatibility when a function is defined out-of-line as a coroutine, since coroutines reject by-value parameters in postconditions. On callee-cleanup ABIs such as Windows x64, a non-trivially destructible by-value parameter passes by caller-allocated memory rather than temporary register copies and is destroyed inside the callee before control returns:
+
+```cpp
+#include <string>
+int register_name(const std::string s) // post odr-use forces const on all headers
+    post(r : r >= static_cast<int>(s.size()));
+
+template<class T>
+void check_pos(T v) post(v > 0); // check_pos(1) deduces int -> ill-formed
+```
+
+Because postconditions must run before parameter destruction, an *enforce*-compiled `caller.obj` on Windows x64 loses access to `s` before `register_name` returns and therefore calls into an *ignore*-compiled `registry.dll` unchecked, just as indirect calls through plain function pointers must preserve single-address equality and enter an *ignore*-compiled callee body directly.
+
+Token-level cross-TU declaration matching and permissive unmarked defaults further lock **composed** libraries against routine maintenance. First declarations of a function in separate translation units must spell ODR-equivalent contract clauses, turning an equivalent upstream header edit from `pre(i > 0)` to `pre(i >= 1)` into an undiagnosed ODR violation whenever precompiled downstream `.o` files relink against an updated archive. P2900R14 also permanently commits plain `pre` clauses to remain overridable by *ignore* and *observe*, forcing any future guaranteed-enforced contract onto a second annotation syntax. Synthesizing caller-side parameter snapshots or wrapper thunks for callee-cleanup and indirect calls, keeping parameter `const` local to definitions, and separating caller-check wrappers from callee bodies decouple public headers and keep precompiled `.o` files valid across upstream contract revisions.
+
+## Notes
+
+Function contracts interact subtly with `noexcept` boundaries and static initialization. Although adding contract clauses preserves `noexcept`, an exception thrown by the violation handler during an interface check acts as if thrown by the function body, invoking `std::terminate` on `noexcept` functions and hardened STL accessors like `std::span::operator[]` even under *observe*. **Composed** libraries that omit `noexcept` on narrow-contract functions so downstream test suites can catch handler exceptions in-process leave `noexcept` false in *ignore* release builds as well. In addition, trial constant evaluation for `static const` variables interprets all contract assertions under *ignore*, so an out-of-contract initializer whose body hits undefined behavior silently falls back to runtime startup initialization unless the variable is marked `constinit`.
+
+Fine-grained hot-path tuning inside a **whole-program** build also depends on toolchain extensions outside the standard specification. P2900R14 recommends only program-wide *enforce* and *ignore* compiler options, leaves *observe*, *quick-enforce*, and mixed-mode translation units optional for implementations, and excludes source-level mode annotations. Because inlined functions inherit the enclosing translation unit's checking mode, a team that wants *enforce* across an application source file while eliding runtime checks on one verified inline hot path from an unmodified header must rely on vendor-specific selector flags or external configuration files.
+
+Coroutines, constructors, and destructors follow specialized lifetime boundaries worth noting when annotating interfaces. Attaching `pre` and `post` to a coroutine binds both clauses to the initial ramp call rather than the resumable body, checking preconditions before coroutine frame allocation and evaluating postconditions when the ramp returns its task or generator handle, potentially before the coroutine finishes or after its state is destroyed. On constructors and destructors, name lookup rejects implicit member references in constructor preconditions and destructor postconditions, preventing predicates from reading class members before construction begins or after destruction completes.
+
+*2026-12-16 20:42 - gemini-4-carbon*

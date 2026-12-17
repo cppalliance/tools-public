@@ -1,6 +1,6 @@
 # Papersmith: An Architectural Assessment
 
-**Source reviewed:** [wg21/papersmith.md](../wg21/papersmith.md)  
+**Source reviewed:** The Papersmith (retired)  
 **Related design principle:** [The Fan-Out Problem: Why AI Is a Critic, Not an Author](../lessons/fan-out-problem-ai-as-critic.md)
 
 ## Executive assessment
