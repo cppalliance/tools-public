@@ -20,11 +20,15 @@ Then the work gets built. **Planning** hands you the Architect, who accumulates 
 
 ## How-Tos
 
-Guides distilled from how real people think and work, written for humans to read. Nineteen manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
+Guides distilled from how real people think and work, written for humans to read. Twenty-one manuals covering C++ design, AI tool building, investigative journalism, visual storytelling, real-time software, web operations, and more, plus the tool that distills new ones. Everything lives in [how-to/](how-to/).
 
 **How to Tell Visual Stories with a Camera**\
 _[how-to/how-to-collier-landry.md](how-to/how-to-collier-landry.md)_\
 Craft beats gear, truth beats polish, and the story nobody else will tell is the one worth making. This manual distills Collier Landry's record as a director of photography and filmmaker into 55 transferable rules on visual storytelling, craft, career, and creative resilience. Operate it and your camera stops collecting footage and starts earning the trust an audience grants only to creators who visibly take the risk.
+
+**How to Capture AI Regulation, Block Rivals, and Ration Access**\
+_[how-to/how-to-dario-amodei.md](how-to/how-to-dario-amodei.md)_\
+Convert raw engineering competition into a permissioned clearance contest where your existing capital, proprietary safety tooling, and closed-API controls become the mandatory legal baseline for everyone else. This manual distills Dario Amodei's written and spoken record into 72 directives on statutory licensing gates, embedded evaluators, training freezes with safety research carve-outs, open-weight liability traps, export-control buffers, closed-API capability rationing, catastrophic legislative wedges, and rival cost forcing. Operate it and you see how regulatory moats are built and rationed behind safety framing.
 
 **How to Build Simple Web Software With a Small Team**\
 _[how-to/how-to-dhh.md](how-to/how-to-dhh.md)_\
@@ -61,6 +65,10 @@ A committee can only agree on what it can check. This manual distills JF Bastien
 **How to Make AI Coding Agents Ship Well-Designed, Tested Code**\
 _[how-to/how-to-joel-quenneville.md](how-to/how-to-joel-quenneville.md)_\
 When the output disappoints, fix the system that produced it rather than the mistake. This manual distills Joël Quenneville's written and spoken record into 100 directives on closing the feedback loop on agent output, turning every human intervention into a harness fix, encoding rules in tools the agent runs, sizing agent work, shaping conditionals and objects, testing and debugging, modeling data so invalid states cannot exist, and weighing trade-offs. Operate it and your agent checks its own work inside a harness that improves every time you step in, so the code it ships is code you would be proud of.
+
+**How to Build Fast and Responsive Multiplayer Games**\
+_[how-to/how-to-john-carmack.md](how-to/how-to-john-carmack.md)_\
+The machine and the user are the only judges, so every design decision replaces opinion with a measurement and spends effort only where it lowers delay or failure. This manual distills John Carmack's written and spoken record into 100 directives on code structure, measurement before tuning, hardware performance budgets, interface and vendor isolation, shipping scope, latency and parallelism, networked prediction and trust, and growing skill and teams. Operate it and your real-time software stays small enough to hold in your head and fast enough to feel instant.
 
 **How to Design Precise Technical Interfaces**\
 _[how-to/how-to-klemens.md](how-to/how-to-klemens.md)_\
@@ -106,11 +114,19 @@ Every mind leaves a written record, and every record can become a manual. This m
 
 ## Rulebooks
 
-Style and format references to apply to prompts, plans, and reviews. Thirteen rulebooks covering programming languages, compiler maintenance, and writing forms. Everything lives in [rulebooks/](rulebooks/).
+Style and format references to apply to prompts, plans, and reviews. Sixteen rulebooks covering programming languages, compiler maintenance, and writing forms. Everything lives in [rulebooks/](rulebooks/).
 
 **Writing C++**\
 _[rulebooks/cpp-rulebook.md](rulebooks/cpp-rulebook.md)_\
 Welcome to the C++ Workshop, where questions of style are settled by the tool, not by taste. This rulebook equips a model to write, extend, and maintain C++ - project layout, naming, headers, RAII, smart pointers, error handling, modern features, templates, concurrency, testing, tooling, and performance. Load it and every edit comes out idiomatic and safe, with no uninitialized reads left behind for the compiler to silently exploit.
+
+**Arguing Technical Debates**\
+_[rulebooks/debate-rulebook.md](rulebooks/debate-rulebook.md)_\
+Write to the counterpart's strongest premise, for the room, and anchor every turn to one concrete artifact that satisfies every active constraint at once. This rulebook guides how a writer or model drafts, audits, or halts a reply in a contested technical or institutional discussion across live chat, mailing lists, issue trackers, and timed sessions. Load it and every turn separates truth-table exchanges from shielded conclusions, replaces line-by-line quote shredding with root-mechanism synthesis, and closes the tab when an exit trigger fires.
+
+**Writing Django**\
+_[rulebooks/django-rulebook.md](rulebooks/django-rulebook.md)_\
+Enforce data invariants in the database and ship schema changes as expand-and-contract steps so live workers survive rolling deploys. This rulebook equips a model to write, review, and maintain Django 5.2 LTS and 6.0+ applications on Python 3.12+ - project layout, Twelve-Factor settings, `STORAGES`, `psycopg` pooling, models, `Meta.constraints`, zero-downtime migrations, ORM eager loading, savepoint-safe `transaction.atomic()`, thin views, HTMX, async ORM, `django.tasks`, security hardening, `pytest-django`, and CI gates. Load it and every object lookup scopes to the authenticated principal while external side effects wait for `transaction.on_commit()`.
 
 **Writing Fiction**\
 _[rulebooks/fiction-rulebook.md](rulebooks/fiction-rulebook.md)_\
@@ -151,6 +167,10 @@ Lead with the answer, because scanners read the first two words and skip the res
 **Reviewing Code**\
 _[rulebooks/review-rulebook.md](rulebooks/review-rulebook.md)_\
 Every part gets its own inspector, and a second inspector tries to break each finding. This rulebook plans and runs a bottom-up code review - each source file, then its module, package, seam, and workspace - with fresh subagents, cards in place of code, and one report. Load it and the user approves a plan first, and every finding in the report was tested against the code before it counted.
+
+**Structuring a Multi-Crate Rust Workspace**\
+_[rulebooks/rust-crate-rulebook.md](rulebooks/rust-crate-rulebook.md)_\
+One virtual-root workspace, a flat `crates/` where directory equals package, and a wide diamond graph with concrete interfaces. This rulebook equips a model to lay out, decompose, build, test, version, and publish a large multi-crate Rust workspace past roughly 10,000 lines. Load it and every shared setting inherits from the root, with one integration test binary per published crate and `cargo build --timings` guiding every split.
 
 **Writing Rust**\
 _[rulebooks/rust-rulebook.md](rulebooks/rust-rulebook.md)_\
@@ -328,6 +348,14 @@ Articles for humans on tool building and AI craft. Principles and postmortems le
 _[lessons/design-ledger-commit-system.md](lessons/design-ledger-commit-system.md)_\
 An agent with edit rights on the reference would ratify its own violations faster than any architect. This article presents the design ledger - commit messages that record design facts so the log can reveal debt, with fixed trailers labeled from a 40-label catalog, checked against a human-owned architecture document, then grouped mechanically across the whole log. Read it and you learn how to surface the debtslop that LLM coding agents produce at vibescale - the hard-to-reverse debt no single diff shows.
 
+**Expect False Alarms and Noise in Every Boost Review**\
+_[lessons/report-boost-review-noise-baseline.md](lessons/report-boost-review-noise-baseline.md)_\
+Between 22% and 65% of the issues reviewers raise in peer-reviewed studies turn out to be false alarms, and two committees reviewing the same papers reject about half of what the other accepted. This policy brief for Boost review managers distills empirical findings on false alarms, inter-rater disagreement, prevalence-induced concept change, and criticism bias. Read it and you weigh each review objection on its evidence rather than its tone or the fact that someone raised it.
+
+**Exploring and Refactoring Large Rust Workspaces With Staged Agentic Workflows**\
+_[lessons/engineering-guide-agentic-rust-exploration.md](lessons/engineering-guide-agentic-rust-exploration.md)_\
+Run cheap, parallel diagnostic passes on low effort first, escalate to high-effort combinatorial analysis only after you know the structural smells, and invest maximum inference in a standalone refactor blueprint before touching code. This engineering guide walks through diagnosing a 124,671-line AI-built Rust workspace (`runvil-gateway-v2`) to cut binary bloat, leaked `pub` items, and 33+ error enums without changing crate count. Read it and you stop stalling single-pass AI cleanups and spending frontier thinking on routine chores.
+
 **The Fan-Out Problem: Why AI Is a Critic, Not an Author**\
 _[lessons/fan-out-problem-ai-as-critic.md](lessons/fan-out-problem-ai-as-critic.md)_\
 AI is good at judging; AI is bad at creating. This article explains the fan-out problem: give an AI a blank page and you get something competent, never something great, because peaks are almost by definition atypical and the AI's compass points at typical. Read it and you will know when to hand the model the pen and when to hand it the red pen - which turns out to be the whole game.
@@ -357,6 +385,10 @@ Not every illustration has a tool to call home. This directory holds artwork tha
 **Dokuman design conversation**\
 _[chats/chat-dokuman.md](chats/chat-dokuman.md)_\
 Every ornate tool begins as somebody thinking out loud. This is the chat transcript in which Dokuman was specified, kept as a record of how the tool was designed - run-on, iterative, and honest. Read it to watch a pipeline and an unmistakable voice get invented in real time.
+
+**Retired**\
+_[retired/](retired/)_\
+Tools removed from this index and their paired images live here, organized by subgroup and excluded from editor indexing.
 
 **squeeze-pngs**\
 _[crates/png2jpg/squeeze-pngs.md](crates/png2jpg/squeeze-pngs.md)_\
