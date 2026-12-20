@@ -8,6 +8,8 @@ description: Reference for a model writing, reviewing, or maintaining Django app
 
 This file equips a model to write, extend, review, and maintain Django applications. Read the non-negotiable rules and the closing restatement first; they bind every edit. Sections run from foundation to operations and are consulted one at a time, so the length of this file stays separate from the active constraint count. Terms hold one meaning throughout: "the project" is the repository root and configuration package, "an app" is one Django application registered in `INSTALLED_APPS`, "a model" is a `django.db.models.Model` subclass, "a queryset" is a lazy `QuerySet` chain, "a view" is a callable taking an `HttpRequest` and returning an `HttpResponse`, "a service" is a plain Python function coordinating domain writes and side effects, and "a task" is an out-of-band background job. Target Django 5.2 LTS and Django 6.0+ (including 6.1) on Python 3.12+.
 
+![The Django Workshop](images/django-rulebook.jpg)
+
 ## Applying these rules to an existing codebase
 
 - Match a settled local convention over the default here when the repository already fixes a choice (layout root, `pytest` versus `django.test.TestCase`, Django REST Framework versus Django Ninja, function-based versus class-based views).
