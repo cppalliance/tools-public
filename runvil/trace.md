@@ -945,6 +945,41 @@ example as a calibration case. Compare support for the central judgments,
 coverage, duplication, cost and review effort. Keep the example out of
 the model context.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Words through predictions, median | 2133 | 2863 |
+| Model calls | 542 | 543 |
+| Searches | 631 | 635 |
+| Output tokens | 2,351,852 | 2,476,736 |
+| Input tokens | 5,682,733 | 5,639,594 |
+| Cached input | 2,513,672 (44.2%) | 2,509,212 (44.5%) |
+| Uncached input | 3,169,061 | 3,130,382 |
+| Lua lines | 950 | 944 |
+
+Seven like-for-like completions per column. No resumed report
+is included. All eight requested subject/model combinations completed
+fresh on the new prompt. Page retrievals totaled 138 and 135, respectively.
+
+| Subject | Hydrogen words / calls | Carbon words / calls | Prognosis, Hydrogen / Carbon |
+| --- | ---: | ---: | --- |
+| Bloomberg L.P. | 2,656 / 76 | 2,904 / 80 | Functional / Functional |
+| WG21 | 2,883 / 77 | 3,196 / 80 | Indeterminate / Functional |
+| Adobe | 2,863 / 78 | 2,846 / 78 | Functional / Indeterminate |
+| NVIDIA | 2,750 / 74 | 3,244 / 81 | Functional / Functional |
+| Foundation calibration | 2,703 / 79 | Timed out | Indeterminate / — |
+
+The change increased coverage without a length target. The two reports
+on the committee disagree about how much the response to an adverse
+ballot establishes. The software reports also disagree about skill
+transfer. Five of the eight requested reviews used all 20 edits. A
+completed run is evidence of execution, not of factual correctness.
+
+The extra foundation run on Carbon timed out during Synthesis, including
+two attempts to resume there. Hydrogen's report used the 2024 result
+and left the recovery question open. An independent check later found
+the 2025 filing. This changes the evidence on the financial trajectory.
+Treat the report as a diagnostic. See the source check below.
+
 ## 36 · Review the inference
 
 Both deep drafts reached the edit limit. Check a review focused on
@@ -1067,3 +1102,10 @@ for a decision, an observed result, a credible alternative and the
 limit of the causal claim. Check for overstated trends and interactions
 previously rejected during diagnosis. Compare against the single writer
 with the current section questions.
+
+## 41 · Research questions and resource renewal
+
+Replace the long topic inventories with open questions. Check
+guidance routing and scope. Test whether the resource track finds both
+sides of the comparison behind the verdict. Check the correction track
+for a response and observed result, preserving user-provided leads.
