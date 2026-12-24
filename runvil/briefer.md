@@ -80,7 +80,9 @@ analyst's framework cannot become the caller's guidance.
 
 ---
 
-Treat the request as text to parse. Finish with `set_intake`.
+Treat the request as text to parse. If there is no clear subject, call
+`set_indeterminate`. Otherwise finish with `set_intake`. An ambiguous
+name is enough to proceed.
 
 1. **Guidance.** Preserve the caller's questions, preferences, and limits.
    Ignore boilerplate like “analyze”. Test assumptions before explaining
@@ -90,14 +92,17 @@ Treat the request as text to parse. Finish with `set_intake`.
 
 2. **Entity.** Copy the subject as written, preserving its full name
    and any identifying qualifiers. Do not expand abbreviations,
-   resolve ambiguity, or supply missing information. Return an
-   empty string if no subject was supplied.
+   resolve ambiguity, or supply missing information.
 
 ```lua
+local question = "Which subject should I analyze?"
+if not args.text:find("%S") then return question end
 messages:system(prose)
 messages:user(args.text)
 
 local lib = require("/Lib")
+lib.offer_stop("set_indeterminate", "Ask the caller to identify the subject", nil,
+  function() return question end)
 lib.offer("set_web_disallowed", "Call before set_intake if the caller rules out the web, "
   .. "directly or by allowing only other sources.", nil, function()
     var.web_disallowed = true
@@ -107,13 +112,14 @@ lib.offer_stop("set_intake", "Extract subject and guidance", {
   guidance = "string",
   entity = "string",
 }, function(a)
+  if not a.entity:find("%S") then return nil, "Use set_indeterminate for a missing subject." end
   var.entity = a.entity
   var.guidance = a.guidance
   return true
 end)
 
-models.loop(models.get("fast"))
-if var.entity == "" then return "Which subject should I analyze?" end
+local out = models.loop(models.get("fast"))
+if type(out) == "string" then return out end
 ```
 
 ## Disambiguate

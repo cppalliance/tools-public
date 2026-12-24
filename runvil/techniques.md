@@ -373,3 +373,16 @@ how many outcomes the model names.
 One regression remains visible in the trials. “Give me a comprehensive analysis”
 correctly triggered a request for a subject, but the model dropped “comprehensive”.
 The current run ends there, so the preference does not reach a later stage.
+
+## Give a missing subject its own exit
+
+Prepare now offers two ways to finish. `set_intake` records a subject and guidance.
+`set_indeterminate()` asks the caller which subject to analyze. This lets a model
+report missing context without inventing a name or constructing a partial record.
+An ambiguous name still gives Disambiguate something to investigate.
+
+In 12 live trials, six requests stopped for clarification and six continued. “Analyze
+its succession risk” stopped. “Mercury” continued even after we removed that example
+from the model's instructions. An empty message caused a provider rejection during
+testing, so Lua handles blank input directly. Empty and whitespace-only inputs both
+returned the same question in offline tests with zero model calls.
