@@ -726,3 +726,71 @@ left an ambiguous name unresolved and opened a leading question.
 ## 30 · Matched deep reports
 
 Start fresh reports on four subjects with the same prompt, request and roles on each model. Compare effective depth, completed evidence, public source support and timeouts. Limit overlap between search bursts while keeping analysis parallel.
+
+## 31 · Questions for the writer
+
+Give each section a set of questions. Use only the evidence that
+answers them. Compare two writers on a fixed record, checking the
+development of the argument, competing explanations, attribution and
+scope. Check the same questions on a sparse record. Remove the word
+target and keep quick briefs selective.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Dedicated answers on outside constraints | 0/2 | 2/2 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 31,218 | 35,466 |
+| Input tokens | 21,048 | 21,288 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 21,048 | 21,288 |
+| Lua lines | 41 | 28 |
+
+Two single-call drafts per column. Cache reuse within a draft is N/A.
+The same Bloomberg record, including the same verdict, went to each
+model. Counts below include body headings and exclude generated forecasts.
+
+| Writer | Original words | Questions | Distinct sources before → after |
+| --- | ---: | ---: | ---: |
+| Hydrogen | 1,997 | 2,878 | 55 → 56 |
+| Carbon | 2,306 | 2,930 | 55 → 54 |
+
+The [older example](../exhibits/briefer/briefer-python-software-foundation.md)
+devotes roughly 1,160 words to explaining structural mechanisms. Its
+recovered quick counterpart devotes 68. Borrow the practice of explaining
+an event and what it implies. Treat its conclusions as unverified.
+
+The old outline suppressed external exposure when no standalone flag
+remained. Both writers now explained an exchange's change in licensing
+terms and who bore the new charges. The structural discussion itself
+shrank on one model and grew on the other. Length alone cannot tell
+whether the argument improved. The models still took some expectations
+as facts. Both also included a speculative regulatory change in a thin
+case to fill a required section. Follow up below.
+
+Keep the questions. Removed the quick word target and abandoned the
+planned numeric length arm. The measured change includes the outline,
+section selection and editorial instructions together.
+
+## 32 · One writer or a writer per section?
+
+Test context pressure and duplication on identical evidence, questions,
+verdict and forecasts. Give parallel writers the whole record and outline
+with their assignment last. Count repeated source uses before removing
+duplicate links. Judge both drafts and reviewed texts for repeated claims,
+missed material, attribution and unsupported inferences. Record the cost
+of writing and reviewing separately.
+
+## 33 · A question can go unanswered
+
+Test whether letting the writer omit an empty topic removes speculation
+and repeated lists of missing data. Keep the main assessment, forecasts
+and heading checks intact. Try a short record with five facts and a
+deep record with evidence for all topics.
+
+## 34 · What does the cited rule say?
+
+Test whether preserving the substance of a domain citation keeps a
+reported expectation from becoming an unconditional requirement. Check
+the verdict, body and review on the same evidence. Use a narrow case
+where a rule and a speaker's interpretation differ.

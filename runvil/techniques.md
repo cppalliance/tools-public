@@ -707,3 +707,15 @@ A request for a deep public-source report can contain no special
 question. An extractor may discard the entire instruction as boilerplate.
 Name depth and source limits in the intake. Check the actual plan in the
 research workers before treating two model runs as matched.
+
+## Give each section questions it can answer
+
+Describe what the reader should understand. Several related questions
+can belong together. Ask the writer to use only evidence that answers
+them. Put an example where it explains the most. Let the importance of
+the question and the available evidence determine how much space it gets.
+
+A diagnostic flag is a poor gate for explanatory prose. Evidence of a
+working arrangement can answer a question even when no failure survives
+review. Try both a rich record and a thin one. Watch for sections that
+list unknowns simply because a heading was required.

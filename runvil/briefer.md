@@ -1249,8 +1249,8 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-A source seen during research may support a discarded claim. Give
-the writer keys only for sources in the record that reaches this step.
+A test that finds no problem can still explain how the subject works.
+Choose evidence by the questions each section asks.
 
 ---
 
@@ -1258,21 +1258,8 @@ the writer keys only for sources in the record that reaches this step.
 rules = prompt.section("Editorial Rules")
 local lib = require("/Lib")
 local sections, names = {}, {}
-local used, include = {}, {["Institutional Health"]=var.identity.is_institution,
-  ["Economic Position"]=false, ["External Exposure"]=false}
-for _, c in ipairs(var.compounds) do
-  for _, id in ipairs(c.finding_ids) do used[id] = true end
-end
-for _, f in ipairs(var.findings) do
-  if not used[f.id] then
-    if f.cluster == "External Exposure" then include["External Exposure"]=true end
-    if f.cluster == "Market Structure" or f.cluster == "Sustainability" then
-      include["Economic Position"]=true
-    end
-  end
-end
 for _, s in ipairs(lib.parse_list(prompt.section("Sections","list").items)) do
-  if include[s.name] ~= false then
+  if s.name ~= "Institutional Health" or var.identity.is_institution then
     names[#names+1] = s.name
     sections[#sections+1] = "- **"..s.name.."** - "..s.scope
   end
@@ -1283,10 +1270,13 @@ packet = store.read("evidence.md")
 
 Write only the body in Markdown. Use these exact level-two headings in
 order. The title, verdict, predictions and audit are supplied separately.
-For a quick brief aim for 400 words divided among the sections. Give the
-caller's question the most space. Let the verdict govern the reading
-of the findings, including what remains unknown. Cut incidental facts
-before compressing several claims into a sentence.
+Use only evidence that answers the questions in each section. Let the
+evidence determine how far to develop each answer. Give the caller's
+question priority. For a quick brief, keep the decisive observations.
+
+Show how the facts lead to each important conclusion. Where another
+reading fits, explain what decides between them or what is still missing.
+Skip unanswered questions unless the gap affects the judgment.
 
 {{ outline }}
 
@@ -1334,7 +1324,8 @@ American English. Answer the caller's question early. Make clear who did
 what, when, and what changed. Keep the scope of each figure and distinguish
 the subject from its partners. Give conflicting accounts room when both fit.
 Describe what the record lacks without claiming a document does not
-exist. Keep a customary route distinct from a required step. Attribute each
+exist. Attribute expectations to whoever expressed them. Establish obligations
+from the rules that apply. Attribute each
 result to the activity measured. Put the period next to the claim.
 
 Place each detail once. Link a few words like [the vote][S3] using
@@ -1348,13 +1339,13 @@ Use plain hyphens. Prefer a short explanation of a gap to filler.
 
 ### Sections
 
-- **Executive Summary** - Explain the main mechanism, the strongest counterweight and the answer to the caller's question.
-- **The Subject** - Describe what the subject delivers, how it is governed, its scale and where its resources come from.
-- **The Landscape** - Show how peers, dependencies and changes in the field affect the subject.
-- **Structural Assessment** - Give each supported interaction its own level-three heading. Explain any domain findings. Include a documented parallel only where it clarifies the mechanism. Discuss interests only when supplied. If findings stand alone, say what link is unproven.
-- **Institutional Health** - State the prognosis. Assess effective authority, succession, transfer of craft, self-correction and legitimacy.
-- **Economic Position** - Cover market structure and sustainability findings outside the interactions.
-- **External Exposure** - Cover remaining external dependencies, access constraints and political risks.
+- **Executive Summary** - What is the answer? Which observation carries the most weight? What most seriously qualifies it?
+- **The Subject** - What does the subject actually deliver, to whom and at what scale? Who controls the decisions that shape that work? How did the present arrangement arise?
+- **The Landscape** - What alternatives do users have? Where do peers or partners matter? What has changed in the surrounding field?
+- **Structural Assessment** - Which findings explain how the subject works? Where do they reinforce or limit each other? What happened in practice, and how far does it support that explanation? Give each distinct mechanism a descriptive subheading.
+- **Institutional Health** - What does the prognosis rest on? Who has exercised authority when it mattered? How do successors learn the work? What happened when practitioners tried to correct a failure or regain trust?
+- **Economic Position** - Who supplies the resources and who benefits? What sets the cost of sustaining the work? What do comparable periods tell us about the balance between consumption and renewal?
+- **External Exposure** - Who outside the subject can change the terms of access to something it needs? When has that power been used? What alternatives or protections have held up in practice?
 
 ## Review
 
