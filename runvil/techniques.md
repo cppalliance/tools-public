@@ -766,3 +766,13 @@ within its own limits. Stagger the research starts while overlapping
 analysis. Count successful lookups separately from failed attempts. Keep
 model response timeouts separate too. If a retry reuses a journal,
 identify the first live step and exclude it from fresh-run timings.
+
+## Change one fact that should change a decision
+
+Give a team a training program, then add evidence that newcomers did
+the work independently. Hold its leadership and output fixed. Ask what
+work changed hands. A useful test checks that the verdict changes when
+the missing evidence arrives and stays put on an unrelated control.
+
+When the same evidence is missing across reports, inspect the research
+question. A better decision rule can reveal a weak search.

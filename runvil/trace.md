@@ -985,6 +985,38 @@ constant. Vary evidence of newly learned work and renewal, then test
 an actual sustained decline. Check the effects on real decisions as
 well as the synthetic cases.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unambiguous controls classified correctly | 4/6 | 6/6 |
+| Model calls | 6 | 6 |
+| Searches | 0 | 0 |
+| Output tokens | 21,701 | 44,578 |
+| Input tokens | 7,043 | 7,122 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 7,043 | 7,122 |
+| Lua lines | 26 | 26 |
+
+Six single-call decisions per arm, so within-decision cache reuse is
+N/A. A team grew, kept its original members and offered training. Both
+models originally chose `Functional`. One even said the original mechanics
+trained the newcomers. The record never established that. Both now chose
+`Indeterminate`. When the newcomers independently rebuilt equipment,
+passed inspection and taught the next cohort, both chose `Functional`.
+Both retained `Degrading` for sustained capacity losses with exhausted
+reserves and rising unfilled orders.
+
+Two question sets fixed the transfer error. Keep the one that also asks
+what continued delivery consumed. In an additional case with rising sales,
+workforce growth and no expense data, Carbon withheld a judgment while
+Hydrogen treated staffing and skill renewal as sufficient. This case tests
+the boundary of the framework. Do not equate sales growth with a surplus.
+The original Carbon comparison for this case timed out twice. Excluded
+the case from both columns.
+
+Applied to the four existing Hydrogen records, asking about learned work
+left three prognoses unresolved. An inconclusive answer can be accurate,
+but a repeated gap is a reason to inspect what the researchers sought.
+
 ## 38 · Look for the work itself
 
 Measure whether a researcher assigned to people and practice can find

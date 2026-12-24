@@ -1153,8 +1153,8 @@ return json.encode(kept)
 
 ## Synthesis
 
-Several interpretations may rest on one observation. Pass along what
-a source says so the writer can check where the inference begins.
+Output can grow while the same people still do all the skilled work.
+Look for the evidence behind each part of the judgment.
 
 ---
 
@@ -1241,7 +1241,7 @@ A gap in the record leaves that part open.
 2. `Cargo Cult` - The ceremony persists while its promised function or underlying understanding has demonstrably disappeared.
 3. `Abandoned` - An institution that once worked now decays on inherited routines. Evidence from the last three years shows a failure to adapt to new conditions.
 4. `Degrading` - Practitioners still maintain the core function, but observed losses of capability, resources or legitimacy outpace renewal. Show that the imbalance persists beyond an isolated setback.
-5. `Functional` - A decision maker has demonstrated effective control, practitioners pass on their craft and renewal sustains output faster than resources are consumed.
+5. `Functional` - Who exercised effective control? What skilled work did newer practitioners take over? What did continued delivery consume, and how did renewal more than cover it? Answer all three from observed results.
 6. `Indeterminate` - The evidence cannot establish a prognosis. Name the decisive missing observation.
 
 ### Market Verdict
