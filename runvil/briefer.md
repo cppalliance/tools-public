@@ -1171,7 +1171,8 @@ coverage, options = lib.coverage(var)
 local index = json.array()
 for i, f in ipairs(var.findings) do
   index[i] = {id=f.id, test=f.name, kind=f.kind, evidence=f.evidence_ids, alternative=f.benign,
-    confidence=f.confidence, new_observation=f.direction_fact}
+    confidence=f.confidence, new_observation=f.direction_fact,
+    domain_source=var.diagnostics[f.id].source_url}
 end
 var.signals = index
 guide = prompt.section(var.identity.is_institution and "Institutional Verdict" or "Market Verdict")
@@ -1254,8 +1255,8 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-Give the writer one view of the record. Each fact should appear where
-it does the most explanatory work.
+A source seen during research may support a discarded claim. Give
+the writer keys only for sources in the record that reaches this step.
 
 ---
 
@@ -1315,7 +1316,8 @@ messages:system(prose)
 
 ```lua
 local lib = require("/Lib")
-local record = lib.references(prose, var.known_urls)
+local record, links = lib.references(prose, var.known_urls)
+var.links = links
 store.write("record.md", record)
 messages:user(record)
 models.loop(models.get("creative"))
@@ -1755,13 +1757,17 @@ function M.render_audit(v)
 end
 
 function M.references(record, known)
-  local labels = {}
+  local labels, visible = {}, {}
   for i, u in ipairs(known) do labels[u] = "S"..i end
-  return (record:gsub("https?://[^%s]+", function(token)
+  local tagged = record:gsub('https?://[^%s"<>]+', function(token)
     local u = token
     while #u > 0 and not labels[u] and u:match("[%p]$") do u = u:sub(1,-2) end
-    if labels[u] then return labels[u].." "..token end
-  end))
+    if labels[u] then
+      visible[labels[u]] = u
+      return labels[u].." "..token
+    end
+  end)
+  return tagged, visible
 end
 
 function M.finish(v, draft, edits, date, model)
@@ -1786,7 +1792,7 @@ function M.finish(v, draft, edits, date, model)
   end
   local used, problem = {}, nil
   local body = draft:gsub("%[([^%[%]\n]+)%]%[S(%d+)%]", function(label, n)
-    local url = v.known_urls[tonumber(n)]
+    local url = v.links["S"..n]
     if not url then problem = "Unknown source S"..n
     elseif used[url] then problem = "Duplicate source S"..n
     else
@@ -1798,7 +1804,7 @@ function M.finish(v, draft, edits, date, model)
   if body:find("%[[SsEe]%d*%]") or body:find("][",1,true) then
     return nil, "Check unresolved references. Use [words][S3]."
   end
-  if #v.known_urls > 0 and not next(used) then return nil, "Cite the supporting sources" end
+  if next(v.links) and not next(used) then return nil, "Cite the supporting sources" end
   return table.concat({
     M.render_frontmatter(v, date, model, verdict), "# Briefer: "..v.entity,
     body, M.render_audit(v),

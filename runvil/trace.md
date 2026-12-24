@@ -501,3 +501,27 @@ edits, repeats, parenthesized URLs and metadata agreement passed again.
 ## 22 · Visible sources
 
 Test whether URLs in structured evidence receive keys. Narrow accepted citations to the record the writer can read.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Visible source labels | 27 | 29 |
+| Model calls | 3 | 4 |
+| Searches | 0 | 0 |
+| Output tokens | 45,655 | 37,539 |
+| Input tokens | 25,629 | 40,005 |
+| Cached input | 0 (0.0%) | 9,190 (23.0%) |
+| Uncached input | 25,629 | 30,815 |
+| Lua lines | 944 | 950 |
+
+A URL next to another field in a structured list lost its label.
+Stopping at the closing quote fixed the offline case. A second case
+showed that a discarded source could still be selected by guessing its
+number. The renderer now accepts only keys it actually presented.
+Surviving domain tests bring their source forward. The replay added
+two visible labels. All 16 rendered links were unique and present.
+Both verdicts were Indeterminate. Review did introduce an overstatement
+in the summary, which needs a separate test.
+
+## 23 · Review scope
+
+Prevent a reviewer from introducing a broader claim while correcting an accurate passage. Replay the identical draft and inspect what changed.

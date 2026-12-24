@@ -660,3 +660,10 @@ represent one source of evidence.
 A draft can pass every source check and still acquire a bad link in
 review. Try a lowercase marker, an incomplete one and a reference to a
 known URL that the writer never saw. Validate the final rendered result.
+
+## Verify the record at both ends
+
+A source can be collected, kept and still disappear when a structured
+field becomes text. Check which source keys the writer actually receives
+and resolve against that same set. An earlier discovery list may include
+items deliberately dropped from the final evidence.
