@@ -495,3 +495,30 @@ with an ambiguous name to make sure a genuine identifying clue still helps.
 Never name a specific company or organization in a prompt comment. Explain the
 general failure the design prevents. Keep the named case in the experiment record
 so another editor can reproduce it.
+
+## Read prefix reuse alongside uncached input
+
+Reduce the work needed to identify a subject while preserving the decision to
+confirm a match or ask for clarification. These totals come from the same six live
+Disambiguate cases on `gemini/gemini-4-hydrogen`, before and after the revision.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Correct decisions / cases | 6/6 | 6/6 |
+| Model inferences | 22 | 14 |
+| Searches executed | 32 | 7 |
+| Output tokens | 15,653 | 3,229 |
+| Input tokens | 189,650 | 23,035 |
+| Reported cached input tokens | 104,290 | 0 |
+| Reported KV-cache reuse | 55.0% | 0.0% |
+| Uncached input tokens | 85,360 | 23,035 |
+| Lua lines in the section | 34 | 22 |
+
+The revision processed 73% fewer uncached input tokens despite losing the reported
+cache hits. These were live comparisons of whole versions. They do not isolate the
+effect of message order or explain why the provider reported zero hits.
+
+To test that separately, keep the common prefix fixed and vary only the worker's
+assignment. Inspect the rendered requests, then compare cached and uncached tokens
+on fresh calls. A matching prefix shows an opportunity for reuse. Only usage data
+can tell us how much reuse the provider reported.

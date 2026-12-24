@@ -46,9 +46,53 @@ total file lines. Record the absolute count too. Moving code to a library or add
 commentary can improve the ratio without simplifying the work. Judge each safeguard
 by the failure it prevents.
 
+## Open every section review with the optimization target
+
+Name the outcome to improve and the behavior that must survive. For example,
+“Reduce lookups and output tokens while identifying the same editions and still
+asking for clarification when a revision is missing.”
+
+Follow the target immediately with this table. Use the same cases and model settings
+in both columns. State the number of cases and whether the figures are totals or
+per-case averages. Mark unknowns as “unmeasured” and label estimates. Replace the
+first row with the decision or quality measure that matters for this stage.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Correct decisions / cases | — | — |
+| Model inferences | — | — |
+| Searches executed | — | — |
+| Output tokens | — | — |
+| Input tokens | — | — |
+| KV-cache reuse, reported cached input / total input | — | — |
+| Uncached input tokens | — | — |
+| Lua lines | — | — |
+
+All else equal, prefer fewer inferences, searches, and output tokens, and more reuse
+of the shared prefix. Include retries and parallel workers. Count searches that reached
+the provider, including empty results. Record blocked attempts separately if they
+explain extra model calls. Keep replayed work out of live measurements.
+
+### Design and measure the shared prefix
+
+Put stable instructions and common evidence before the details that vary by case or
+worker. Keep shared tool definitions in a consistent order. Compare the rendered
+requests and find the first difference. An early timestamp, identifier, or item can
+break an otherwise identical prefix. Keep irrelevant material out of the context.
+
+Check the provider's reported cached tokens in Runvil's usage data. Divide the sum
+of cached input tokens by the sum of input tokens across the cases. Report uncached
+input alongside the percentage. A shorter prompt can have a lower hit rate and still
+require less work. Never add padding to raise the percentage.
+
+To test prefix reuse, compare a first call with fresh calls that vary the final input.
+Keep the model, tools, and shared context fixed. Separate first-call and repeat results
+when possible. If cache usage is unavailable, report how much of the prefix matches
+and leave actual reuse unmeasured.
+
 ## Examine one stage
 
-Start with a sentence you can complete without naming a model or tool.
+Describe its purpose without naming a model or tool.
 
 > Given ___, this stage must decide ___ so that ___ can ___.
 
