@@ -297,3 +297,26 @@ descriptive control when testing a rule that expands “how” into “why”.
 All 170 runs ended at intake or at the boundary before Disambiguate. At the next stage,
 compare actual search terms under opposite premises. Test the effect of adding Principles
 separately for each stage, using its own success criteria.
+
+## Preserve constraints and emphasis when reframing a question
+
+Guidance can govern how research is conducted, what it should emphasize, and how to
+present it. Reframe assumptions about the answer. Keep the caller's permissions,
+prohibitions, and priorities intact.
+
+| Guidance | What it changes |
+| --- | --- |
+| Use only the WG21 and filings MCP servers. | Limits which servers may be used. Preserve the names and the word “only”. |
+| Do not use local files. | Rules out one source. It leaves other permitted sources available. |
+| Use only web sources. | Restricts evidence to the web. |
+| Do not use the web. | Applies from the first lookup, including identity checks. |
+| Investigate Bloomberg, with emphasis on its WG21 activity. | Keeps Bloomberg as the subject and gives WG21 extra attention without limiting the whole report to it. |
+
+Prepare preserved the five instructions above in separate Bloomberg trials and a sixth
+that combined WG21 emphasis, one permitted MCP server, and bans on web and local files.
+Each ran once on `gemini/gemini-4-hydrogen` and stopped before Disambiguate.
+
+**Recording a restriction and enforcing it are separate tests.** Disambiguate currently
+requires a web search before Plan runs. A no-web request exposes that conflict even
+when intake is perfect. Check the actual tools offered and called from the first lookup
+onward. If no permitted source can answer the question, say what is missing.
