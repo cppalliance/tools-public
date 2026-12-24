@@ -679,3 +679,7 @@ whole block would leave 560 lines of orchestration. The retained checks
 protect source identity, batch alignment, conditional branches, and the
 agreement between report and audit. Neither replay nor a valid source
 URL can establish that every claim is true.
+
+## 28 · Fresh runs and recovery
+
+Recover the original reports and distinguish a completed path, a replay and a fresh run. Check whether identical requests give both models the same research budget.
