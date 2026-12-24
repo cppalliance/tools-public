@@ -644,3 +644,38 @@ alone cannot take credit.
 The retained report has 16 distinct links. All appeared with a source
 key in the writer's record. Checks of stored and returned text, headings,
 metadata, IDs, row totals, empty branches and malformed references passed.
+
+**Closing measurements**
+
+This comparison covers Plan through Classify. Both runs used the
+quick maintainer question. Intake was fixed in the original case. Actual
+search hits varied, so this measures cost and coverage, without claiming
+identical recall.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Page fetches | 56 | 9 |
+| Model calls | 88 | 30 |
+| Searches | 45 | 16 |
+| Output tokens | 199,256 | 63,495 |
+| Input tokens | 1,404,282 | 107,959 |
+| Cached input | 876,336 (62.4%) | 29,275 (27.1%) |
+| Uncached input | 527,946 | 78,684 |
+| Lua lines | 585 | 150 |
+
+The complete retained path used 60 model calls, 24 searches and
+12 page fetches across the journal and its replays. Its 301,092 output
+tokens included 272,208 reasoning tokens. The final review comparison
+reused 58 calls and ran the last two live. The journal recorded 37
+evidence rows, 45 core and five domain decisions, ten challenges
+and eight surviving findings. Separate
+tests for a missing subject and a web prohibition stopped before lookup.
+Quick mode received the integrated test. Normal and deep did not.
+
+Lua fell from 2,158 to 950 lines, a 56.0% reduction. The complete
+prompt now has 2,213 lines and 42.9% Lua. The 10–15% goal remains
+unmet. The shared library accounts for 390 lines. Even removing that
+whole block would leave 560 lines of orchestration. The retained checks
+protect source identity, batch alignment, conditional branches, and the
+agreement between report and audit. Neither replay nor a valid source
+URL can establish that every claim is true.
