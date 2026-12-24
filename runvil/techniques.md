@@ -616,3 +616,9 @@ Ask for line numbers and replacements against one view. Validate the
 whole batch in memory. Generate fixed metadata, audit counts and links
 only after the final edit passes. Test a late failure so earlier edits
 cannot leak into the next attempt.
+
+### Read the implication
+
+A true number can convey a false claim when it moves from a program to
+the whole institution. Keep the activity, population and period next to
+the number. Check that the summary still names them after compression.

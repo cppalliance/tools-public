@@ -353,3 +353,27 @@ not establish that every claim under a long link is supported.
 ## 16 · Final report fidelity
 
 Check what the report implies beyond its literal claims. Keep links short, distinguish possible paths from prerequisites and avoid turning missing data into universal claims.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Distinct links | 23 | 19 |
+| Model calls | 2 | 3 |
+| Searches | 0 | 0 |
+| Output tokens | 24,403 | 32,830 |
+| Input tokens | 20,006 | 42,719 |
+| Cached input | 0 (0.0%) | 11,428 (26.8%) |
+| Uncached input | 20,006 | 31,291 |
+| Lua lines | 55 | 56 |
+
+The integrated quick case used a fresh request through research, then
+replayed 56 calls up to synthesis and ran the last four live. Review corrected
+the scale of the loss. The draft attributed multiyear losses to the whole
+institution. The final verdict separated the single 2024 deficit from three
+years of conference losses. All 45 core outcomes reconciled, 19 links were
+unique and metadata matched the verdict. The report changed packets between
+columns. The new review made one page fetch. Its two extra requests hit the
+cap. The new synthesis also repeated all three verdict boundary cases.
+
+## 17 · Shared state and helpers
+
+Remove duplicate source lists and formatting code while keeping replayed inputs and report fields stable.
