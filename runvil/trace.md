@@ -902,3 +902,43 @@ launch order. Retest all four subjects. Add the foundation from the older
 example as a calibration case. Compare support for the central judgments,
 coverage, duplication, cost and review effort. Keep the example out of
 the model context.
+
+## 36 · Review the inference
+
+Both deep drafts reached the edit limit. Check a review focused on
+support against the same drafts. Look for overstatement of obligations,
+unlike measures, missed qualifications and corrections that introduce
+errors. Count style edits, source errors and retries.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Editors qualifying every disputed deadline | 0/2 | 0/2 |
+| Model calls | 4 | 4 |
+| Searches | 2 | 2 |
+| Output tokens | 57,099 | 68,842 |
+| Input tokens | 76,965 | 90,377 |
+| Cached input | 37,723 (49.0%) | 43,079 (47.7%) |
+| Uncached input | 39,242 | 47,298 |
+| Lua lines | 14 | 15 |
+
+The table compares the cheaper challenger with the retained reviewer
+on two fixed deep drafts. One version isolated source-formatting rules
+and let the editor choose how many lines to change. It used six calls,
+62,833 output tokens and 35 edits. The cheaper version asked the editor
+to trace the parts of each sentence. It made 28 edits against the
+original 40, preserving the distinction between user estimates and seat
+counts. Neither reliably kept the speaker attached to the disputed
+deadline. One edit actually made the requirement more definite.
+
+All three versions returned both deep reports and the five-observation
+controls. The cheaper review still needed a retry on the short Carbon
+draft. Retain the original for now. Check the quality of the supporting
+facts before changing more editorial instructions.
+
+## 37 · Evidence of skill transfer
+
+Several fresh reports used workforce size or retention to support
+a verdict that requires transfer of craft. Hold control and output
+constant. Vary evidence of newly learned work and renewal, then test
+an actual sustained decline. Check the effects on real decisions as
+well as the synthetic cases.

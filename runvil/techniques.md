@@ -749,3 +749,11 @@ another in the right one. Hold the distracting number fixed, move the
 relevant number across the threshold and check that the result changes.
 Repeat with an unfinished period. A partial extract may still leave an
 exception or condition unresolved.
+
+## Read the replacement in context
+
+Reduced editing can signal a cleaner draft or a missed error. Hold
+the draft fixed, including its summary and forecasts. Inspect the
+replacement and the next sentence together. A sentence may correctly
+attribute a claim while the next sentence relies on it as established
+fact. The change count cannot distinguish these outcomes.
