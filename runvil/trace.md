@@ -61,3 +61,26 @@ establish equal recall. Normal and deep modes retain their larger search budgets
 ## 03 · Evidence
 
 Reconcile the whole record once. Keep sources attached without asking a model to retype URLs or imposing a word quota on a fact.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Retained bullets | 49 | 48 |
+| Model calls | 35 | 3 |
+| Searches | 19 | 2 |
+| Output tokens | 122,437 | 20,499 |
+| Input tokens | 561,191 | 41,255 |
+| Cached input | 297,194 (53.0%) | 21,800 (52.8%) |
+| Uncached input | 263,997 | 19,455 |
+| Lua lines | 468 | 86 |
+
+The previous pipeline converted structured facts to text, parsed them back,
+then asked separate editors to reconcile overlaps. One editor now cites numbered
+observations and can add verified supplements. Lua restores URLs, assigns contiguous
+IDs and keeps only cited sources. The 48 bullets used only observed URLs. The old
+and new scouts gathered different live observations, so the count is a coverage
+check, not a precision score. This round used the 60-observation run. The line
+counts include Classify, which was unchanged. The calls exclude Classify.
+
+## 04 · Classify
+
+Keep market form and operating mechanism distinct. Allow missing evidence and keep the shared dossier small.
