@@ -776,3 +776,11 @@ the missing evidence arrives and stays put on an unrelated control.
 
 When the same evidence is missing across reports, inspect the research
 question. A better decision rule can reveal a weak search.
+
+## Follow a program to an outcome
+
+A role description can tell a researcher what the institution intended.
+Ask who later performed the work and what they delivered. Distinguish
+an offer of training, evidence of participation, an independent result
+and a learner who can now teach others. They answer different questions.
+Check which useful facts the narrower assignment displaces.

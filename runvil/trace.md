@@ -1024,3 +1024,46 @@ an actual handoff. Compare the current topic inventory with questions
 about work delivered by newcomers. Hold the other tracks out of this
 test. Check that the change still leaves room for evidence about staffing
 and reporting.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Records mentioning a pathway for newcomers | 1/4 | 4/4 |
+| Model calls | 20 | 21 |
+| Searches | 40 | 40 |
+| Output tokens | 45,267 | 40,671 |
+| Input tokens | 233,615 | 218,116 |
+| Cached input | 147,286 (63.0%) | 137,613 (63.1%) |
+| Uncached input | 86,329 | 80,503 |
+| Lua lines | 122 | 122 |
+
+These are four pairs of isolated people-and-practice searches on
+Hydrogen. Order alternated. Both versions used eight page fetches and
+returned 32 observations. The links and facts came from fresh lookups.
+
+The questions found an intern project later used by engineers, work
+with researchers and a move from apprenticeship into an engineering role.
+They also found a proposal to examine newcomers' experience. That last
+item shows attention to the issue, not that anyone mastered the work.
+The older search found a good account of graduate training on one subject.
+The newer treatment covered escalation, departures and internal review
+but sometimes traded away stronger sources on staffing. Keep the focus
+on work and check the effect on final reports.
+
+A further verdict variant emphasized replacing the same resource. One
+model again mistook the training program for evidence of mastery and a
+separate response timed out. Retain the questions from round 37.
+
+## 39 · Whole reports on skill transfer
+
+Run fresh deep reports on all subjects with the research and verdict
+questions together. Check whether evidence of practice reaches the body
+and whether the verdict matches it. Limit concurrent Carbon runs to two
+after provider timeouts. Keep up to four reports in progress.
+
+## 40 · How far does an episode take us?
+
+Test a more concrete structural question on the same records. Look
+for a decision, an observed result, a credible alternative and the
+limit of the causal claim. Check for overstated trends and interactions
+previously rejected during diagnosis. Compare against the single writer
+with the current section questions.
