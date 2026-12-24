@@ -571,3 +571,28 @@ An available number can still be the wrong measure.
 ## 25 · Comparison validity
 
 Test a simpler question about what each quantity measures. Keep the improvements to discretion, bounds and program scope.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Compared unlike quantities | Yes | Still yes |
+| Model calls | 2 | 2 |
+| Searches | 1 | 0 |
+| Output tokens | 23,195 | 17,101 |
+| Input tokens | 31,640 | 24,624 |
+| Cached input | 9,248 (29.2%) | 9,246 (37.5%) |
+| Uncached input | 22,392 | 15,378 |
+| Lua lines | 15 | 15 |
+
+The more general instruction retained the corrected lower bound,
+discretion and activity scope. It used fewer tokens and one fewer search.
+A controlled example correctly distinguished an insured valuation from
+replacement cost, and net assets from cash. It also expanded a correct
+sentence with a supported extra date. On the full draft, the model still
+concluded that possible charges would exceed assets. The record supported
+millions in avoided charges, without a lower bound that establishes that
+comparison. The same inference appeared in both the draft and the synthesis
+supplied to review. Test removing that repetition next.
+
+## 26 · Independent review
+
+Remove the writer’s synthesis from the review context. Compare the same draft first, then run writing and review together from the same diagnosis.

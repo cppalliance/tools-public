@@ -680,3 +680,10 @@ Retain the exact strength of the observation. An option can become an
 obligation, a lower bound can become an estimate, and separate events
 can become a causal story. Include a true sentence in the fixture and
 check that it survives unchanged.
+
+## Test the comparison independently of the numbers
+
+Two well-sourced figures can still produce a false comparison. Check
+that they measure the quantities the statement requires and that the
+available ranges establish the claimed order. If only the direction
+is supported, leave the size open.
