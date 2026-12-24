@@ -320,3 +320,19 @@ Each ran once on `gemini/gemini-4-hydrogen` and stopped before Disambiguate.
 requires a web search before Plan runs. A no-web request exposes that conflict even
 when intake is perfect. Check the actual tools offered and called from the first lookup
 onward. If no permitted source can answer the question, say what is missing.
+
+## Describe the job in prose and offer the tools in Lua
+
+In Disambiguate, “Use the available tools to verify the subject” replaced a requirement
+to run one or two web searches. Lua still offers `web/search` on every run. The model
+can now say that the available sources cannot establish a match.
+
+A live Bloomberg L.P. trial used two searches and confirmed the subject. In separate
+tests we replaced search with a stand-in that returned no matches. The model skipped it
+when the caller prohibited the web and when the caller allowed only an unavailable MCP
+server. With web-only guidance it tried four times. The test exposed two distinct
+decisions for Lua to handle as the tool set grows: which tools are available and how
+much work they may perform.
+
+The two skipped searches show model behavior. As long as Lua offers the tool, a prompt
+alone cannot guarantee that the model will leave it unused.
