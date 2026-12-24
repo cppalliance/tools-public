@@ -159,3 +159,125 @@ earlier workers’ state. Check both branches after moving the initialization.
 
 State copied between workers and text sent to a model are different costs. Inspect the
 actual messages before claiming token savings.
+
+## Repeat live tests and inspect every field the next stage consumes
+
+We tested Prepare with seven requests three times each on `gemini/gemini-4-hydrogen`.
+We paused before Disambiguate and read the `set_intake` arguments in the Runvil journal.
+For a missing subject we checked that the run ended with a clarification instead.
+
+| Request | Expected entity | Expected guidance | Matches |
+| --- | --- | --- | --- |
+| Jump Trading | Jump Trading | Empty | 3/3 |
+| Analyze Open Market Committee | Open Market Committee | Empty | 3/3 |
+| Mercury | Mercury | Empty | 3/3 |
+| Give me a deep dive on SpaceX | SpaceX | Deep dive | 3/3 |
+| Analyze Apple with emphasis on succession | Apple | Succession | 3/3 |
+| Show why Harvard is collapsing | Harvard | Preserve the collapse claim for investigation | 1/3 |
+| Give me a comprehensive analysis | Empty | Comprehensive | 3/3 |
+
+All seven passed on the first run. On both repeats the model returned the right subject
+for Harvard and dropped the question. Empty guidance makes Plan skip its model call.
+Checking only the entity or the run status would have missed the loss.
+
+The offline test of deferred initialization used the real Diagnosis fork and replaced
+the two branch bodies with assertions. Both workers saw six clusters and 45 complete
+tests. This verifies state delivery only.
+
+## Distinguish the analytical question from presentation preferences
+
+“Why is X declining?” contains a claim even when the caller gives no preferences about
+scope, format, or depth. Preserve the claim as caller input so a later stage can test
+it. Once intake drops it, a planner that receives only the extracted fields cannot
+recover it. Proposed test sequences should pair loaded questions with neutral questions
+and bare names to catch both dropped intent and invented guidance.
+
+## Reframe assumptions before the first search
+
+The previous note left reframing to a later stage. In the Briefer, Disambiguate reads
+`var.guidance` and can search before Plan runs. Preserving a loaded assertion verbatim
+therefore exposes the first researcher to the caller’s preferred answer.
+
+Preserve the issue, scope, and time period. Turn the assumed conclusion into an open
+question that allows competing outcomes. For “Show why Harvard is collapsing”, ask
+“Is Harvard strengthening, holding steady, or weakening? If it is weakening, how severe
+is the decline?” This leaves room for gradual decline without calling it collapse.
+
+Proposed test: reverse the premise to “Show why Harvard is thriving”. Compare the two
+questions handed to the next stage. They should ask about the same trend and allow the
+same outcomes. A bare “Harvard” should still produce empty guidance. At the first
+search stage, check the generated queries as well. Balanced wording alone cannot establish
+that evidence collection was evenhanded.
+
+## Test the contents of the system message one change at a time
+
+Prepare was tested with the same model (`gemini/gemini-4-hydrogen`), tool, user inputs,
+and breakpoint before Disambiguate. Version A asked for an open question that fairly
+represented competing outcomes. Each of B, C, and D added a different system instruction
+before A. Each version ran on 14 requests, with a second pass over six loaded requests.
+All 80 calls extracted the expected subject or stopped for clarification.
+
+| System context | Harvard | Founder control | Apple innovation | Mean input tokens |
+| --- | ---: | ---: | ---: | ---: |
+| A. Open question | 0/4 | 0/4 | 4/4 | 262 |
+| B. A plus the full Principles section | 0/4 | 0/4 | 3/4 | 692 |
+| C. A plus a prohibition on biased language and treating assumptions as facts | 0/4 | 1/4 | 4/4 | 278 |
+| D. A plus a reversal test and three explicit alternatives | 4/4 | 4/4 | 4/4 | 300 |
+
+These counts measure one observable property of the output. We manually checked whether
+guidance explicitly named positive, stable, and negative outcomes for a trend, or benefit,
+no effect, and harm for a causal claim. Each topic had two opposite premises, each run
+twice. A neutral question can omit the alternatives and score zero. A passing question
+can still lead to biased research. Neither score establishes the accuracy of a verdict.
+
+The negative and positive premises were Harvard collapsing or thriving, founder control
+destroying or saving Acme Robotics, and Apple's ability to innovate declining or improving
+since 2015. The Apple prompts also asked for a one-page brief. The test deliberately
+included ordinary names, a missing subject, and neutral requests to catch side effects.
+
+## Admit the framework when the task requires interpretation
+
+For “Analyze Apple with emphasis on succession”, the Principles version added leadership
+authority, tacit mastery, and contested transfers to the caller's guidance. Those concepts
+belong to the analyst. Recording them as caller preferences changes whose question later
+stages answer. In one SpaceX trial the same version dropped “deep dive”.
+
+The added Principles cost 430 input tokens per call on this model. Keep them out of
+Prepare. Test them afresh where the job actually calls for institutional judgment.
+One observed omission does not establish a general failure rate.
+
+## Give a model a concrete way to check the instruction
+
+“Never use biased language” leaves the model to invent its own test. Version D asked
+it to pose the same question if the caller asserted the opposite, and named three
+possible outcomes for trends and causes. It consistently left room for no effect.
+The experiment tested those two changes together. It cannot tell us which contributed
+more. These alternatives describe what the question leaves open. They imply no equal
+weight for competing explanations once evidence is available.
+
+## Score the caller's question separately from the answer choices
+
+Three follow-up versions each ran the same 20 trials plus ten checks covering missing
+subjects, depth, identifying qualifiers, remote work and productivity, and a change in
+on-time delivery. Each used one system message with no Principles and no additional Lua.
+
+| Change | Three outcomes on the original loaded cases | Mean input tokens on the original 20 |
+| --- | ---: | ---: |
+| E. Combine the instructions and retain preferences even without a subject | 11/12 | 281 |
+| F. Explicitly ask about each outcome | 12/12 | 296 |
+| G. Also preserve requests for an explanation | 12/12 | 313 |
+
+In F, two of the eight Harvard and founder-control responses dropped the request to
+explain why. “Has Harvard improved, held steady, or declined?” is balanced but incomplete.
+G added “If asked why or how, ask what explains the outcome the evidence supports.”
+All eight then asked for an explanation. The four Apple responses retained the 2015
+baseline and one-page format. All four missing-subject cases in G kept the depth request
+and stopped before search.
+
+Watch for overreach. G interpreted “How has Harvard changed over time?” as a request
+for both a description and an explanation. Those can be separate questions. Include a
+descriptive control when testing a rule that expands “how” into “why”.
+
+All 170 runs ended at intake or at the boundary before Disambiguate. At the next stage,
+compare actual search terms under opposite premises. Test the effect of adding Principles
+separately for each stage, using its own success criteria.
