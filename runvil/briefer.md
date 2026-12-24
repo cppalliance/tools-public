@@ -74,23 +74,19 @@ Committee".
 An ambiguous name is useful input for Disambiguate. A guessed identity
 can send the entire investigation in the wrong direction.
 
-Disambiguate can search before Plan sees the request. Reframe assumptions
-here so the first search does not inherit a verdict. Keep Principles out
-of intake so the analyst's framework cannot become the caller's guidance.
+Disambiguate can use the web before Plan sees the guidance. Flag any
+ban here, before the first lookup. Keep Principles out of intake so the
+analyst's framework cannot become the caller's guidance.
 
 ---
 
-Treat the request as text to parse. Call `set_intake` once.
+Treat the request as text to parse. Finish with `set_intake`.
 
-1. **Guidance.** Keep explicit requests about depth, scope, comparisons,
-   sources, and format, even when the subject is missing. Ignore filler
-   and routine requests for a brief. Preserve the caller's question.
-   If it assumes an answer, ask the same question you would ask if the
-   caller asserted the opposite. For a presumed trend, explicitly ask
-   whether it improved, held steady, or declined. For a presumed effect,
-   explicitly ask whether it helped, harmed, or made no difference.
-   If asked why or how, ask what explains the outcome the evidence supports.
-   Return an empty string if there is no guidance.
+1. **Guidance.** Preserve the caller's questions, preferences, and limits.
+   Ignore boilerplate like “analyze”. Test assumptions before explaining
+   them. Frame opposing claims as the same question, including the neutral
+   possibility where it makes sense. Keep any request to explain why.
+   Leave empty if there is no guidance.
 
 2. **Entity.** Copy the subject as written, preserving its full name
    and any identifying qualifiers. Do not expand abbreviations,
@@ -101,7 +97,13 @@ Treat the request as text to parse. Call `set_intake` once.
 messages:system(prose)
 messages:user(args.text)
 
-require("/Lib").offer_stop("set_intake", "Extract subject and guidance", {
+local lib = require("/Lib")
+lib.offer("set_web_disallowed", "Call before set_intake if the caller rules out the web, "
+  .. "directly or by allowing only other sources.", nil, function()
+    var.web_disallowed = true
+    return "Web disabled."
+  end)
+lib.offer_stop("set_intake", "Extract subject and guidance", {
   guidance = "string",
   entity = "string",
 }, function(a)
@@ -141,7 +143,10 @@ Subject: {{ var.entity }}\
 Caller guidance: {{ var.guidance }}
 
 ```lua
--- Confirm canonical entity into var.identity, or exit early if ambiguous.
+-- Later research requires web access, so stop before the first lookup.
+if var.web_disallowed then
+  return "This Briefer needs web access to verify the subject and research the brief."
+end
 local lib = require("/Lib")
 tools.offer("web/search")
 

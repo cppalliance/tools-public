@@ -336,3 +336,40 @@ much work they may perform.
 
 The two skipped searches show model behavior. As long as Lua offers the tool, a prompt
 alone cannot guarantee that the model will leave it unused.
+
+## Separate the decision that cannot wait
+
+Most guidance can travel as prose. “Emphasize Bloomberg's work in WG21” can wait for
+planning. “Do not use the web” matters before the first lookup. Give the model a
+small, parameterless tool for the exception. Its description says when to call it.
+Lua records the decision and acts on it at the first point where it matters.
+
+Prepare offers `set_web_disallowed()` before the final `set_intake` call. Web access
+is allowed by default. Once the flag is set, the Briefer stops before verification
+because later research depends on the web. No other stage needs to interpret the ban.
+
+In 33 intake trials the model called the tool for all five prohibitions and none of
+the other 28 requests. “Use only the attached documents” excluded the web. “Do not
+use local files” and “avoid the web if possible” left it available. Two tests with
+the search offer replaced by a marker stopped before reaching it. An unrestricted
+Bloomberg L.P. trial used the real tool and confirmed the subject.
+
+The model still has to recognize the restriction. The flag makes the response to
+that decision predictable. It cannot prevent a missed classification.
+
+## Generalize the instruction and vary the examples
+
+The first Guidance paragraph listed separate rules for trends and causes. Shorter
+trials exposed two traps. “Consider both sides” sometimes produced a yes-or-no
+question that repeated the premise. “Name the plausible alternatives” led one model
+to speculate about partnerships and mergers when asked about an acquisition.
+
+The revised paragraph asks for the same question under opposing claims and leaves
+room for a neutral answer. It uses 44 words in place of 95. Put the examples in the
+tests. Use an alleged event alongside trends and causes to check whether the model
+first asks whether the event happened. Score preservation of intent separately from
+how many outcomes the model names.
+
+One regression remains visible in the trials. “Give me a comprehensive analysis”
+correctly triggered a request for a subject, but the model dropped “comprehensive”.
+The current run ends there, so the preference does not reach a later stage.
