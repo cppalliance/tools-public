@@ -1240,6 +1240,11 @@ Keep the prompt and model roles identical within each pair. Compare
 against rounds 35 and 39. Preserve unassisted reports even when a later
 source check identifies a problem.
 
+Stopped at the user's request. Two reports completed. Hydrogen
+called the private company Functional and left the chip maker
+Indeterminate. Carbon failed once on a malformed tool name. Four
+jobs were canceled and one never started. No paired conclusion.
+
 ## 44 · Keep the outline as prose
 
 Reduce Lua in the outline and the shared list reader. Verify that
@@ -1306,12 +1311,20 @@ citation identity, whether dates and roles still support the verdict,
 and whether shortening the outline preserved coverage. Keep the
 unassisted reports separate from repaired drafts.
 
+Queued only. The stop came before any intake call. Round 45
+verified the review repair on two recorded drafts. The combined
+prompt has yet to complete a fresh end-to-end comparison.
+
 ## 47 · A malformed tool name
 
 One otherwise ordinary research request failed when the model inserted
 a space into a tool name. Check whether simple verbs preserve the
 available tools and source quality across the same assignments. Keep
 provider timeouts separate from malformed calls.
+
+The original name and shorter alternative both worked on the
+repeated assignment. No reliable advantage before the stop.
+Keep the original names.
 
 ## 48 · Can measured growth coexist with depletion?
 
@@ -1322,9 +1335,17 @@ balance with identical sales, output and leadership, then inspect the
 effect on actual cases. Do not require financial data where the relevant
 resource is something else.
 
+Partial result. On the workshop with no inventory balance,
+Hydrogen changed from Functional to Indeterminate and Carbon
+remained Indeterminate. The added sentence still left Hydrogen
+claiming a surplus on the private-company record. The full controls
+were interrupted. No prompt change.
+
 ## 49 · Repeat the full comparison
 
 Repeat all eight jobs from intake using the same prompt and model bindings. Change launch order. Track judgments, sources, failures and latency. Count interruptions separately from completed reports.
+
+Canceled before launch. No repeat results on the final revision.
 
 ## 50 · How much of the difference comes from judgment?
 
@@ -1334,3 +1355,27 @@ records collected by each model from round 35. Compare the deciding
 evidence, treatment of missing observations, scope and final prose.
 The paired reports test judgment on an existing record. They do not
 count as fresh investigations.
+
+Canceled before launch. The four pairs in round 35 used separate
+research. Only the earlier writer comparison held the record fixed.
+
+### Where the session stopped
+
+29 full reports from fresh runs used 2,292 model calls across prompt
+versions, including the four initial diagnostic reports. Seven other
+attempts failed and four were canceled on request. Exclude the twelve
+recovered reports, three resumed or repaired reports and the filing
+check from the fresh count.
+
+The roles and research depth matched in round 35. Provider defaults
+differed. The installed adapter omitted `thinkingLevel`. The
+[Hydrogen guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-hydrogen)
+lists HIGH by default and the
+[Carbon guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-carbon)
+lists MEDIUM. No equal-level experiment ran. Any future comparison
+should record the effective level alongside the model and research depth.
+
+At the stop the prompt had 933 Lua lines in 2,201 lines (42.4%).
+The target of 10–15% remains open. The best evidence of improvement
+is the controlled writer experiment in rounds 31–32. The clearest
+remaining risk is overconfident inference from an incomplete record.
