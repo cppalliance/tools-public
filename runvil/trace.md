@@ -377,3 +377,27 @@ cap. The new synthesis also repeated all three verdict boundary cases.
 ## 17 · Shared state and helpers
 
 Remove duplicate source lists and formatting code while keeping replayed inputs and report fields stable.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Earlier records matched | Reference | 1,084/1,084 |
+| Model calls | — | — |
+| Searches | — | — |
+| Output tokens | — | — |
+| Input tokens | — | — |
+| Cached input | — | — |
+| Uncached input | — | — |
+| Lua lines | 982 | 945 |
+
+Research already had buckets. Passing them directly to Evidence eliminated
+a duplicate list of URLs and a second set of packets. Shorter label and
+confidence helpers preserved the report fields. One attempt dropped a
+retained overview and diverged on the task snapshot. Restoring it gave an
+exact replay up to synthesis. An offline assertion caught nine classification
+rules mapping to six distinct clusters, so the unique-name step stayed.
+Five zero-call paths passed for normal planning, blocked web, no observations,
+no findings and a lone finding. No inference was needed for the replay.
+
+## 18 · Writer context
+
+Give the writer the same evidence index as the judge. Check scope, focus and cost against the same research and diagnosis.

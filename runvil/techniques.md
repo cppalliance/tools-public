@@ -622,3 +622,9 @@ cannot leak into the next attempt.
 A true number can convey a false claim when it moves from a program to
 the whole institution. Keep the activity, population and period next to
 the number. Check that the summary still names them after compression.
+
+### Try to remove a helper and observe what breaks
+
+An apparently redundant conversion may encode a real distinction. Here
+a list of nine routing rules had only six unique destinations. Check the
+mapping and replay the next handoff before deleting the conversion.

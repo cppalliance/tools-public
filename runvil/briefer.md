@@ -195,7 +195,7 @@ Use empty lists where there is nothing to pass on.
 ```lua
 local empty = json.array()
 if var.guidance == "" then
-  var.plan = {tracks={}, min_searches=3, max_searches=5, sources=empty, limits=empty,
+  var.plan = {depth="normal", tracks={}, min_searches=3, max_searches=5, sources=empty, limits=empty,
     diagnosis_focus=empty, lenses_focus=empty, writing_notes=empty}
   jump("../Research")
 end
@@ -243,26 +243,17 @@ subject matter before judging how much independent support they have.
 
 ```lua
 local lib = require("/Lib")
-local packets = lib.parse_list(prompt.section("/Evidence/Categories", "list").items)
-local buckets, known = {}, {}
-for _, p in ipairs(packets) do buckets[p.name] = {} end
-local results = tasks.fanout("Scout", prompt.section("Tracks", "list").items)
-local gaps = json.array()
-for i, r in ipairs(results) do
+local names = lib.slugs(prompt.section("/Evidence/Categories", "list").items)
+local buckets, gaps = {}, json.array()
+for _, name in ipairs(names) do buckets[name] = json.array() end
+for i, r in ipairs(tasks.fanout("Scout", prompt.section("Tracks", "list").items)) do
   if r.exhausted then
     gaps[#gaps+1] = i
   else
-    for _, f in ipairs(json.decode(r.text)) do
-      known[f.source] = true
-      local b = buckets[f.category]
-      b[#b+1] = f
-    end
+    for _, f in ipairs(json.decode(r.text)) do table.insert(buckets[f.category], f) end
   end
 end
-for _, p in ipairs(packets) do
-  p.notes = buckets[p.name]
-end
-var.packets, var.known_urls, var.missed_tracks = packets, lib.set_keys(known), gaps
+var.packets, var.missed_tracks = buckets, gaps
 ```
 
 ### Tracks
@@ -332,7 +323,10 @@ local lib = require("/Lib")
 local seen = {}
 local web = lib.offer_web(var.plan.max_searches, cap == 5 and 1 or 2, seen, 5)
 for _, path in ipairs(supplied) do
-  if not path:match("^https?://") then tools.offer("std/read"); break end
+  if not path:match("^https?://") then
+    tools.offer("std/read")
+    break
+  end
 end
 local fact = lib.schema({category=lib.enum(categories), fact="string", source="string"})
 lib.offer_stop("finish", "Submit supported observations", {facts=lib.arr(fact,0,cap)}, function(a)
@@ -357,10 +351,10 @@ same event become one fact, and two incompatible measurements stay apart.
 
 ```lua
 local lib = require("/Lib")
-local notes, labels, names = {}, {}, {}
-for i, p in ipairs(var.packets) do
-  names[i] = p.name
-  for _, f in ipairs(p.notes) do
+local notes, labels = {}, {}
+local names = lib.slugs(prompt.section("Categories", "list").items)
+for _, name in ipairs(names) do
+  for _, f in ipairs(var.packets[name]) do
     notes[#notes+1] = f
     labels[#labels+1] = string.format("%d. %s (%s)", #notes, f.fact, f.source)
   end
@@ -1166,8 +1160,6 @@ return json.encode(kept)
 3. `veto_fiefdom` - Internal unit, chapter, governance committee, affiliated foundation, or officer bloc whose budget, distributions, autonomy, or control depends on keeping procedures, pricing, or ownership structure unchanged.
 4. `rent_constituency` - Organized external bloc (such as a dealer group, trade association, sponsor tier, or regulated constituency) capturing unpriced spreads, subsidies, shelter, or favorable market rules because the subject's structure stays intact.
 
-
-
 ## Synthesis
 
 Several interpretations can descend from a single observation. Pass
@@ -1269,7 +1261,6 @@ it does the most explanatory work.
 
 ```lua
 rules = prompt.section("Editorial Rules")
-depth = var.plan.depth or "normal"
 local lib = require("/Lib")
 local sections, names = {}, {}
 local used, include = {}, {["Institutional Health"]=var.identity.is_institution,
@@ -1310,7 +1301,7 @@ messages:system(prose)
 ```
 
 **Subject** {{ var.entity }} as of {{ sys.when }}
-**Depth** {{ depth }}
+**Depth** {{ var.plan.depth }}
 **Questions** {{ var.plan.diagnosis_focus }}
 **Writing preferences** {{ var.plan.writing_notes }}
 **Source limits** {{ var.plan.limits }}
@@ -1421,7 +1412,8 @@ return brief
 
 ## Lib
 
-Centralize compact schema builders, list splitters, URL checks, and bounded web wrappers at the bottom of the file so stage blocks stay short and focused on orchestration.
+The model judges what a source supports. Lua can check that the source
+was seen, the IDs match and the final counts reconcile.
 
 ---
 
@@ -1432,21 +1424,12 @@ function M.clean(s)
   return lexical.normalize(s or "")
 end
 
-
-
-local CONF_RANK = {
-  low = 1,
-  ["low-medium"] = 2,
-  medium = 3,
-  ["medium-high"] = 4,
-  high = 5,
-}
-
-local RANK_CONF = { "low", "low-medium", "medium", "medium-high", "high" }
+local RANK_CONF = {"low", "low-medium", "medium", "medium-high", "high"}
+local CONF_RANK = {}
+for i, value in ipairs(RANK_CONF) do CONF_RANK[value] = i end
 
 function M.downgrade_confidence(c)
-  local r = CONF_RANK[c]
-  return r and RANK_CONF[math.max(1, r - 1)] or c
+  return RANK_CONF[math.max(1, CONF_RANK[c] - 1)]
 end
 
 function M.supported(c, confidence, findings, fragile)
@@ -1470,7 +1453,10 @@ end
 function M.uniq(list)
   local seen, out = {}, json.array()
   for _, v in ipairs(list or {}) do
-    if not seen[v] then seen[v] = true; out[#out + 1] = v end
+    if not seen[v] then
+      seen[v] = true
+      out[#out + 1] = v
+    end
   end
   return out
 end
@@ -1624,8 +1610,6 @@ local function search_once(query, seen_urls, count)
   return ok, res
 end
 
-
-
 function M.offer_web(max_searches, max_fetches, known_urls, count)
   local state = { searches = 0, fetches = 0, sources = json.array() }
   M.offer("web_search", "Search the web within the stage query cap", { query = "string" },
@@ -1685,50 +1669,29 @@ function M.render_predictions(syn)
   return #out > 0 and "## Predictions\n\n"..table.concat(out,"\n\n") or ""
 end
 
-
-
-local MARKET_LABEL = {
-  non_market = "Non-Market",
-  monopsony = "Monopsony",
-  oligopsony = "Oligopsony",
-  monopoly = "Monopoly",
-  duopoly = "Duopoly",
-  oligopoly = "Oligopoly",
-  monopolistic_competition = "Monopolistic Competition",
-  competitive = "Competitive",
-}
-
-local MECHANISM_LABEL = {
-  government_controlled = "Government-Controlled",
-  franchise_licensed = "Franchise / Licensed",
-  two_sided_platform = "Two-Sided Platform",
-  direct_provider = "Direct Provider",
-}
+local function label(key)
+  local special = {
+    non_market="Non-Market", two_sided_platform="Two-Sided Platform",
+    government_controlled="Government-Controlled", franchise_licensed="Franchise / Licensed",
+  }
+  if key == "unknown" then return key end
+  return special[key] or (key:gsub("_"," "):gsub("%a+", function(word)
+    return word:sub(1,1):upper()..word:sub(2)
+  end))
+end
 
 function M.render_frontmatter(v, date, model, verdict)
-  local syn = v.synthesis or {}
-  local lines = {
-    "---",
-    "subject: " .. json.encode(v.entity),
-    "report: \"Briefer\"",
-    "date: " .. date,
-    "model: " .. json.encode(model),
-    "domain: " .. json.encode((v.identity and v.identity.domain) or ""),
-  }
-  if syn.prognosis and syn.prognosis ~= "non_institution" then
-    lines[#lines + 1] = "prognosis: " .. json.encode(syn.prognosis)
+  local lines = {"---", "subject: "..json.encode(v.entity), 'report: "Briefer"', "date: "..date}
+  local function field(name, value)
+    if value then lines[#lines+1] = name..": "..json.encode(value) end
   end
-  if v.market_structure then
-    lines[#lines + 1] = "market: "
-      .. json.encode(MARKET_LABEL[v.market_structure] or v.market_structure)
-  end
-  if v.operating_mechanism then
-    lines[#lines + 1] = "mechanism: "
-      .. json.encode(MECHANISM_LABEL[v.operating_mechanism] or v.operating_mechanism)
-  end
-  lines[#lines + 1] = "verdict: " .. json.encode(verdict)
-  lines[#lines + 1] = "---"
-  return table.concat(lines, "\n")
+  field("model", model)
+  field("domain", v.identity.domain)
+  field("prognosis", v.synthesis.prognosis)
+  if v.market_structure then field("market", label(v.market_structure)) end
+  if v.operating_mechanism then field("mechanism", label(v.operating_mechanism)) end
+  field("verdict", verdict)
+  return table.concat(lines,"\n").."\n---"
 end
 
 function M.coverage(v)
@@ -1852,7 +1815,6 @@ The gap in each test marks where a second question might add information.
 ---
 
 ```lua
--- Parse ### The Six Clusters and ### Tests into structured tables.
 local lib = require("/Lib")
 local clusters = lib.uniq(lib.slugs(prompt.section("The Six Clusters", "list").items))
 
