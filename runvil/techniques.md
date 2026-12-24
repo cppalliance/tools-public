@@ -799,3 +799,10 @@ A list of assignments can serve two readers. The planner must distinguish
 the entries. A researcher may see just one. Test routing with mixed
 requests, then run individual assignments against real sources. Count
 which facts appear, which ones disappear and where the cost moved.
+
+## Keep prose intact when Lua needs only a label
+
+Extract the field used for a decision. If the rest of the line already
+reads well, pass it through unchanged. Test the parsed values and the
+actual messages separately. Byte-for-byte equality of both makes a
+strong regression check without another inference call.

@@ -1172,3 +1172,37 @@ Check primary records before inferring continuation from a dated result.
 Measure what the research tool actually returned. Test an open search,
 a current-source question and a separate control with a verified filing.
 Keep source-assisted controls distinct from ordinary reports.
+
+## 43 · Whole reports with open research questions
+
+Run all four requested subjects again from intake with one writer,
+a shorter plan and an explicit question about competing explanations.
+Keep the prompt and model roles identical within each pair. Compare
+against rounds 35 and 39. Preserve unassisted reports even when a later
+source check identifies a problem.
+
+## 44 · Keep the outline as prose
+
+Reduce Lua in the outline and the shared list reader. Verify that
+the available labels, order and rendered instructions stay the same
+for both kinds of subject. Check the compiled prompt and existing
+validation cases. Preserve all rule and confidence choices.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Matching labels / outlines | 59 / 2 | 59 / 2 |
+| Model calls | — | — |
+| Searches | 0 | 0 |
+| Output tokens | — | — |
+| Input tokens | — | — |
+| Cached input | — | — |
+| Uncached input | — | — |
+| Lua lines | 944 | 931 |
+
+The list reader used to split every item, remove its formatting
+and rebuild the writer's outline. Read just the label for logic and
+reuse the original Markdown for the writer. Also removed an unused
+copy of the market overview. All nine lists produced identical names
+in order. The complete system messages for both institutional and market
+writers matched byte for byte. The offline reference, audit and heading
+checks passed. No model calls were needed.

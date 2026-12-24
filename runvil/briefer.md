@@ -437,7 +437,6 @@ var.packets = nil
 if var.evidence_count == 0 then return "Insufficient evidence for " .. var.entity .. "." end
 market = json.decode(call("Classify", {body=body}))
 var.market_structure, var.operating_mechanism = market.market_structure, market.operating_mechanism
-var.overview = market.overview
 ```
 
 - **Domain** {{ var.identity.domain }}
@@ -1259,11 +1258,12 @@ events before treating their sequence as an explanation.
 ```lua
 rules = prompt.section("Editorial Rules")
 local lib = require("/Lib")
+local items = prompt.section("Sections", "list").items
 local sections, names = {}, {}
-for _, s in ipairs(lib.parse_list(prompt.section("Sections","list").items)) do
-  if s.name ~= "Institutional Health" or var.identity.is_institution then
-    names[#names+1] = s.name
-    sections[#sections+1] = "- **"..s.name.."** - "..s.scope
+for i, name in ipairs(lib.slugs(items)) do
+  if name ~= "Institutional Health" or var.identity.is_institution then
+    names[#names+1] = name
+    sections[#sections+1] = "- "..items[i]
   end
 end
 var.headings, outline = names, table.concat(sections,"\n")
@@ -1412,8 +1412,8 @@ return brief
 
 ## Lib
 
-The model judges what a source supports. Lua can check that the source
-was seen, the IDs match and the final counts reconcile.
+Keep the prose intact when a label will do. Lua checks identities,
+references and counts. The model judges what each source supports.
 
 ---
 
@@ -1461,26 +1461,13 @@ function M.uniq(list)
   return out
 end
 
-local function unquote(s)
-  s = M.clean(s)
-  if s:sub(1, 2) == "**" and s:sub(-2) == "**" then return s:sub(3, -3) end
-  if s:sub(1, 1) == "`" and s:sub(-1) == "`" then return s:sub(2, -2) end
-  return s
-end
-
-function M.parse_list(items)
-  local out = json.array()
-  for _, item in ipairs(items) do
-    local p = assert(item:find(" - ", 1, true), "list item missing ' - ': " .. item)
-    out[#out + 1] = { name = unquote(item:sub(1, p - 1)), scope = M.clean(item:sub(p + 3)) }
-  end
-  return out
-end
-
 function M.slugs(items)
-  local out = {}
-  for i, e in ipairs(M.parse_list(items)) do out[i] = e.name end
-  return out
+  local names = {}
+  for i, item in ipairs(items) do
+    local label = assert(item:match("^(.-) %- "), "Expected a label followed by ' - '")
+    names[i] = label:match("^%*%*(.-)%*%*$") or label:match("^`(.-)`$") or label
+  end
+  return names
 end
 
 function M.enum(vals)
