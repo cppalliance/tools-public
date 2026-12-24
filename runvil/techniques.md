@@ -570,3 +570,9 @@ question and leave it open if the second observation is absent.
 Several claims can share the same dated comparison. Show them together,
 give the stage a shared lookup limit and keep an independent decision for
 each claim. A scheduled event alone supplies no baseline.
+
+### Test whether the second finding changes the first
+
+Use a negative pair of real but unrelated observations and a positive pair
+with a specific causal link. Shared IDs reveal reuse. Counting overlaps
+cannot tell the reader which way the effect runs.

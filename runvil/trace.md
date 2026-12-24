@@ -194,3 +194,24 @@ field so the report cannot mistake them for evidence of stability.
 ## 09 · Compounds
 
 Keep causal interactions and discard co-occurrence. Check support and confidence without generating a pairwise overlap report.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Loops on the rent fixture | — | 1 |
+| Model calls | — | 2 |
+| Searches | — | 0 |
+| Output tokens | — | 1,486 |
+| Input tokens | — | 1,247 |
+| Cached input | — | 0 (0.0%) |
+| Uncached input | — | 1,247 |
+| Lua lines | 218 | 61 |
+
+An unrelated lease exposure and productivity gain produced no loop.
+On a separate fixture, higher rent depleted relocation funds, preventing a
+move and triggering the next rent increase. Both source IDs survived. A
+high rating could rise only to the weaker constituent's medium. A first
+test harness omitted the confidence guide. Restoring it let the reviewer run.
+
+## 10 · Dark Influence
+
+Separate benefit, power and opportunity. Test whether a beneficiary without leverage falls out, and withhold unsupported claims of intent.
