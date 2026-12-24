@@ -552,3 +552,9 @@ Pair a demonstrated capability with a missing prerequisite. Ask what the
 evidence establishes for each part of a test. A smaller batch count can
 still cost more reasoning tokens, so record both. When batching, require
 one decision per supplied ID and restore source order before joining.
+
+### Replay the join
+
+A static check can miss an attempted write to a read-only argument. Exercise
+a nonempty selection through the join. Copy only records that must change,
+then verify source IDs and ordering across both branches.

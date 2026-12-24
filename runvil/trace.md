@@ -131,3 +131,26 @@ here. A missing or duplicate decision cannot silently shift the batch.
 ## 06 · Diagnosis and domain tests
 
 Run every core question. Discover additional rules independently, keep their sources intact and check that each result comes back to its own question.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Ordered decisions | — | 50/50 |
+| Model calls | — | 19 |
+| Searches | — | 5 |
+| Output tokens | — | 188,214 |
+| Input tokens | — | 130,815 |
+| Cached input | — | 27,276 (20.9%) |
+| Uncached input | — | 103,539 |
+| Lua lines | 151 | 96 |
+
+The core and literature branches share a subject. Discovery sees the index,
+without the evidence or preliminary verdict. The first run exposed a write to
+read-only arguments. Copying the selected proposals fixed it. The replay used
+13 recorded and six fresh calls. All 45 core tests and five admitted additions
+returned in order, all references were in range and all five source URLs were
+retained. Nine findings survived. Reasoning alone used 174,126 output tokens.
+This measures the whole diagnosis, including round 05. Lua excludes round 05.
+
+## 07 · Retention and applicability
+
+Resolve the false healthy result from round 05. Distinguish an unobserved prerequisite from one that the record rules out.
