@@ -863,3 +863,42 @@ Test whether preserving the substance of a domain citation keeps a
 reported expectation from becoming an unconditional requirement. Check
 the verdict, body and review on the same evidence. Use a narrow case
 where a rule and a speaker's interpretation differ.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Identified what counts toward the threshold | 0/2 | 2/2 |
+| Model calls | 5 | 4 |
+| Searches | 0 | 0 |
+| Output tokens | 21,605 | 21,805 |
+| Input tokens | 14,078 | 5,242 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 14,078 | 5,242 |
+| Lua lines | 54 | 54 |
+
+Both writers received a chair's claim that training obligations
+would double. The comparison supplied a rule URL alone or the text of
+the rule collected earlier along with the URL. With the URL alone,
+both writers correctly stopped at the speaker's claim. With the rule,
+both distinguished members served from repairs performed. Neither
+treated the current count as the final year-end figure.
+
+Four further runs started at Synthesis and covered writing and review.
+Holding 610 repairs fixed, both models concluded two apprentices were
+required for 435 members and four for 545 in a closed year. All these
+controls used synthetic data with review lookups disabled.
+
+On the deep record both writers attributed a sale deadline to its
+speaker, then treated it too categorically elsewhere. The available
+extract covered ownership thresholds and taxes. It did not settle
+every condition or possible extension. See
+[26 USC 4943(c)(6)–(7)](https://www.law.cornell.edu/uscode/text/26/4943).
+Keep the evidence handoff for the demonstrated improvement. Further
+review needs to test whether an inference exceeds the quoted rule.
+
+## 35 · Whole reports after the writer changes
+
+Compare fresh full runs with the earlier matched prompt. Reverse model
+launch order. Retest all four subjects. Add the foundation from the older
+example as a calibration case. Compare support for the central judgments,
+coverage, duplication, cost and review effort. Keep the example out of
+the model context.

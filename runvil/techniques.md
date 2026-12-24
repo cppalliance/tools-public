@@ -739,3 +739,13 @@ topic with no material answer. Keep a gap when resolving it would change
 a conclusion. Check both that the thin case loses filler and that a rich
 case keeps useful coverage. Read the remaining sections for displaced
 filler.
+
+## Send the part of the rule that decides the case
+
+A URL tells the next stage where to look. Preserve the applicable
+condition too. Keep the source's statement distinct from someone's
+interpretation of it. Give the model a count in the wrong unit and
+another in the right one. Hold the distracting number fixed, move the
+relevant number across the threshold and check that the result changes.
+Repeat with an unfinished period. A partial extract may still leave an
+exception or condition unresolved.
