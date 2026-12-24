@@ -745,14 +745,14 @@ For a domain test apply its confirmation and falsification conditions.
 A theory suggests what to look for. Its publication proves nothing about
 this subject. Use empty evidence IDs only for missing data.
 
-{{ packet }}
-
-**Questions to address** {{ var.plan.diagnosis_focus }}
-
 ```lua
 messages:system(prompt.section("/Principles"))
 messages:system(prose)
 ```
+
+{{ packet }}
+
+**Questions to address** {{ var.plan.diagnosis_focus }}
 
 **Tests** {{ item }}
 
@@ -762,36 +762,33 @@ lib.ballot(item, {
   basis=lib.enum({"flag","healthy","refuted","inapplicable","insufficient_evidence"}),
   reason="string", benign="string", evidence_ids=lib.arr(lib.int(1,var.evidence_count),0,6),
 }, function(r)
-  if r.basis ~= "insufficient_evidence"
-    and #r.evidence_ids == 0 then return "Supply evidence for ID "..r.id end
+  if r.basis ~= "insufficient_evidence" and #r.evidence_ids == 0 then
+    return "Supply evidence for ID "..r.id
+  end
 end)
 messages:user(prose)
 local rows = json.decode(models.loop())
-local candidates = {}
+local candidates, positions = {}, {}
 for i, r in ipairs(rows) do
   if r.basis == "flag" then
-    candidates[#candidates+1] = {id=r.id, test=item[i], claim=r.reason,
-      alternative=r.benign, evidence_ids=r.evidence_ids}
+    r.test, positions[r.id] = item[i], i
+    candidates[#candidates+1] = r
   else
     r.status, r.benign = "clean", nil
   end
 end
-if #candidates == 0 then return json.encode(rows) end
-local checked = json.decode(call("../Challenge", {candidates=candidates}))
-local j = 0
-for i, r in ipairs(rows) do
-  if r.basis == "flag" then
-    j = j+1
-    rows[i] = checked[j]
-  end
+if #candidates > 0 then
+  local checked = json.decode(call("../Challenge", {candidates=candidates}))
+  for _, r in ipairs(checked) do rows[positions[r.id]] = r end
 end
+
 return json.encode(rows)
 ```
 
 ### Challenge
 
-A coherent explanation can still fit the wrong facts. The reviewer
-must be able to point to the exact observation that supports the link.
+A convincing story can still rest on a misread source. Give the
+reviewer the record before the claims and keep both out of the rules.
 
 ---
 
@@ -812,12 +809,12 @@ For rejected candidates use low confidence and no alternative.
 
 {{ tiers }}
 
-{{ packet }}
-
 ```lua
 messages:system(prompt.section("/Principles"))
 messages:system(prose)
 ```
+
+{{ packet }}
 
 **Candidates** {{ args.candidates }}
 

@@ -635,3 +635,9 @@ A careful synthesis can be undone if the writer receives the original
 speculative explanations again. Share the same evidence index, including
 credible competing readings, with the writer. Inspect the first draft
 as well as the edited copy.
+
+### Keep source text on the data side
+
+Put stable rules in the system message. Start the user message with the
+shared record and put changing questions last. This preserves a common
+prefix without granting source text the status of an instruction.

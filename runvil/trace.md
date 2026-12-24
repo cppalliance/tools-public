@@ -426,3 +426,25 @@ again on the next complete pass.
 ## 19 · Evaluate and Challenge context
 
 Separate rules from the evidence being evaluated. Preserve shared prefixes and restore reviewed rows by ID.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Decisions retained | 6 reference | 6/6 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 11,166 | 10,101 |
+| Input tokens | 3,294 | 3,297 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 3,294 | 3,297 |
+| Lua lines | 73 | 70 |
+
+The record used to be interpolated into system instructions in both
+readings. It now starts the user context, followed by the varying tests.
+Review maps each decision directly to its row. The first scratch edit
+left two returns and failed compilation. Removing the stale branch let
+the workshop case pass with the same two supported exposures and four
+open questions. There was no measured cache hit in this pair.
+
+## 20 · Integrated regression
+
+Run every analysis and writing stage again from the settled research packet. Verify scope, links, audit counts, empty branches and remaining Lua cost.
