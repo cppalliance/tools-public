@@ -1138,3 +1138,37 @@ Replace the long topic inventories with open questions. Check
 guidance routing and scope. Test whether the resource track finds both
 sides of the comparison behind the verdict. Check the correction track
 for a response and observed result, preserving user-provided leads.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Intakes routed to intended tracks | 12/12 | 12/12 |
+| Model calls | 55 | 55 |
+| Searches | 60 | 60 |
+| Output tokens | 81,017 | 83,434 |
+| Input tokens | 386,549 | 390,549 |
+| Cached input | 238,224 (61.6%) | 242,024 (62.0%) |
+| Uncached input | 148,325 | 148,525 |
+| Lua lines | 68 | 68 |
+
+The table covers twelve intake/plan checks and six independent
+research tasks per arm. Name verification was fixed for routing.
+The shorter list reduced intake input from 18,755 to 14,705 tokens.
+Both models preserved the supplied link, directed each question to a
+relevant researcher and left a leading premise open. Some also chose an
+adjacent track. Neither version produced exact one-to-one routing.
+
+Four finance and two dispute probes per arm used twelve page fetches
+and returned 48 observations. The resource questions found comparative
+sponsor finances and infrastructure commitments. They also lost some
+product-pricing detail and can drift toward partners. The correction
+questions preserved concrete decisions and outcomes. Retain the clearer
+questions, with a separate check on pricing and recency. No claim of
+lower end-to-end cost. The complete assignments go to Plan, and each
+researcher sees just its own.
+
+## 42 · Is there a later observation?
+
+Check primary records before inferring continuation from a dated result.
+Measure what the research tool actually returned. Test an open search,
+a current-source question and a separate control with a verified filing.
+Keep source-assisted controls distinct from ordinary reports.

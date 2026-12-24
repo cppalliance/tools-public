@@ -792,3 +792,10 @@ sound complete. Ask which observations connect the two and what would
 distinguish a competing explanation. Inspect subheadings as well as
 the body. A heading can state a cause more strongly than the evidence
 permits.
+
+## Check the list twice
+
+A list of assignments can serve two readers. The planner must distinguish
+the entries. A researcher may see just one. Test routing with mixed
+requests, then run individual assignments against real sources. Count
+which facts appear, which ones disappear and where the cost moved.

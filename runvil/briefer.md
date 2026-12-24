@@ -252,19 +252,19 @@ var.packets, var.missed_tracks = buckets, gaps
 
 ### Tracks
 
-A training program can establish an opportunity to learn. Follow it
-through to the work participants actually did, wherever that leads.
+A list of risks can steer the search toward failure. Ask what changed
+and what people did. A response can reveal resilience or a new limit.
 
 ---
 
-1. **Identity, Founding, Mission & Actual Output:** Founding year, founders, original institutional model or predecessor entities copied (if any), stated mission vs. observable primary outputs and products today, core user/customer base (who would be disrupted within 6 months if the entity vanished), and documented process reviews, reorganizations, or product renewals in recent years.
-2. **Ownership, Governance, Leadership & Succession:** Equity ownership breakdown, voting rights, boards, trusts, foundations, or profit-transfer pledges; central decision-maker(s) and major strategic or novel moves in the past 3 years; founder/CEO tenure, deputy roles, past leadership transitions, and succession plans; sources of authority or assets that external parties can revoke vs. owned outright; who gets promoted or recognized internally vs. who builds core output; alignment between stated mission and major capital/resource allocation over the last 5 years.
-3. **Economics, Pricing, Subsidies & Capital Stock:** Total revenue, segment breakdown, margins, headcount, and cost structure (fixed vs. marginal costs); pricing model, per-seat or tiered pricing, bundling, and cross-subsidization across segments; government grants, tax arrangements, parent/affiliate subsidies, or captive transfers; reinvestment in core infrastructure and R&D vs. deferred maintenance, aging systems, or drawdown of reserves/reputation; capacity bottlenecks, backlogs, or rationing.
-4. **Competitive Landscape, Switching Costs & Network Effects:** Market structure (monopoly, duopoly, oligopoly, fragmented, two-sided) and how long current market shares have held; named competitors across both the primary product and its core specialized or execution sub-segments, market-share figures, and recent wins/losses; concrete switching barriers (workflow integration, proprietary identifiers/data, contracts, retraining costs, messaging networks); direct and indirect network effects; areas where offerings face price competition or commoditization.
+1. **Purpose and output** - Who founded the subject, when and for what purpose? What does it deliver today, at what scale and to whom? Where has the work changed? Who depends on it?
+2. **Ownership and control** - Who owns, funds or appoints whom? What gives each of them power? Who made and carried out a consequential decision? What changed when leadership or authority passed to someone else?
+3. **Resources and renewal** - What sustains delivery? Who pays, on what terms, and what costs or subsidies are easy to miss? Compare what was used, replaced and left in reserve across like periods. Where has capacity changed?
+4. **Competition and switching** - What do users choose between? Which providers gained or lost ground, in what market and when? Trace an actual attempt to switch. How do pricing, bundled services or other users affect that choice?
 5. **People, Practice & Information Flow** - How do people learn the core work? Trace an actual handoff. What did newcomers later deliver themselves? Where is knowledge concentrated? What do retention, departures and promotion reveal? How do problems reach someone who can act?
-6. **Ecosystem, Supply Chain, Gatekeepers & Tech Disruption:** Critical upstream suppliers, data licensors, exchanges, hardware/resource inputs, and single points of failure; downstream distribution channels and customer concentration; adjacent suppliers or customers moving up or down the value chain; reliance on third-party private infrastructure (cloud, OS/platforms, telecoms, payment rails, app stores) and their terms; emerging technologies (such as AI, open protocols, new compute paradigms) competing with core economics.
-7. **Regulation, Geopolitics & Physical Exposure:** Key regulators, licensing regimes, compliance barriers to entry, lobbying expenditures, and revolving-door or standards-body roles; organized constituencies or trade groups that defend the entity politically; geographic concentration of headquarters, R&D, and revenue; exposure to sanctions, export controls, state censorship, or policy reversals; operations in conflict-prone, high-disaster, or weak-contract-enforcement jurisdictions.
-8. **Litigation, Enforcement, Controversies & User Sources:** Regulatory enforcement actions, fines, consent decrees, antitrust probes, and court rulings; major outages, security incidents, or product failures; investigative journalism, governance disputes, customer/partner boycotts, or reputational withdrawals; plus thorough investigation of any user-provided URLs or local files.
+6. **Dependencies and technology** - Which suppliers, platforms or customers control access to a critical input or outlet? On what terms? How has a change of supplier, technology or distribution affected delivery?
+7. **Public power and geography** - Who sets or enforces the terms of operation? Who seeks to change them and how? Where do location, licensing, sanctions or physical hazards constrain what the subject can do?
+8. **Disputes and correction** - What happened in a dispute, investigation, outage or other test of the subject? Separate allegations from findings. Who responded and what changed afterward? Examine all supplied sources.
 
 ### Scout
 
