@@ -1,7 +1,23 @@
 # Runvil prompt techniques
 
-Working notes for a future guide, collected while reviewing [The Briefer](briefer.md).
-Our design goals are **radical simplicity and analytical rigor**.
+## Align the prompt with the caller's intent
+
+**Use the lightest touch that reliably answers the caller's question within their
+constraints.** Aim for radical simplicity and analytical rigor. A reader should be able
+to follow the reasoning from the request to the evidence to the conclusion.
+
+Give each stage a clear question and enough context to answer it. Preserve the caller's
+intent while leaving the answer open. To reduce hallucinations, distinguish what the
+sources show from what the model infers, and let the model say what remains unknown.
+
+Start with the simplest readable instructions. Before adding a rule, find a case where
+the prompt fails and ask whether clearer wording or better context would fix it. Repeat
+the case, reverse its premise, and check an ordinary request for unintended changes.
+Keep a rule only when you can explain what it protects and show that it helps.
+
+## How to use these notes
+
+These are working notes for a future guide, collected while reviewing [The Briefer](briefer.md).
 
 Append each new observation under a descriptive heading. Explain the problem, the technique,
 and how to check it. Keep the smallest example that makes the distinction clear. Mark ideas
