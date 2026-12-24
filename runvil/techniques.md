@@ -700,3 +700,10 @@ Ask whether all the observations could hold while the conclusion fails.
 A donated service has a stated value. A replacement would have a price.
 Without a bridge between the two, a forecast may describe exposure
 without establishing that it exceeds a particular balance.
+
+## Verify the budget the workers received
+
+A request for a deep public-source report can contain no special
+question. An extractor may discard the entire instruction as boilerplate.
+Name depth and source limits in the intake. Check the actual plan in the
+research workers before treating two model runs as matched.

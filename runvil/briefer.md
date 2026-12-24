@@ -62,15 +62,9 @@ capability is growing, holding steady, declining or still unknown.
 
 ## Prepare
 
-Extracting instructions first helps preserve proper names that begin
-with a verb.
-
-An ambiguous name is useful input for Disambiguate. A guessed identity
-can send the entire investigation in the wrong direction.
-
-Disambiguate can use the web before Plan sees the guidance. Flag any
-ban here, before the first lookup. Keep Principles out of intake so the
-analyst's framework cannot become the caller's guidance.
+Research depth and source limits can be the entire guidance. Keep
+them even when there is no special question. A web ban must take
+effect before the first attempt to verify the name.
 
 ---
 
@@ -78,11 +72,11 @@ Treat the request as text to parse. If there is no clear subject, call
 `set_indeterminate`. Otherwise finish with `set_intake`. An ambiguous
 name is enough to proceed.
 
-1. **Guidance.** Preserve the caller's questions, preferences, and limits.
-   Ignore boilerplate like “analyze”. Test assumptions before explaining
-   them. Frame opposing claims as the same question, including the neutral
-   possibility where it makes sense. If the caller asks why, preserve
-   that question. Leave empty if there is no guidance.
+1. **Guidance.** Keep how deeply to research, which sources to use,
+   what to answer and how to present it. Drop the request for a report
+   itself. Turn assumptions into open questions that leave room for
+   the opposite or a neutral outcome. Preserve requests for reasons.
+   Leave empty only when the subject stands alone.
 
 2. **Entity.** Copy the subject as written, preserving its full name
    and any identifying qualifiers. Do not expand abbreviations,

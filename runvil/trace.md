@@ -683,3 +683,46 @@ URL can establish that every claim is true.
 ## 28 · Fresh runs and recovery
 
 Recover the original reports and distinguish a completed path, a replay and a fresh run. Check whether identical requests give both models the same research budget.
+
+The first 27 rounds produced 12 distinct complete reports on the Python
+Software Foundation. Each recovered file matched a recorded result. The
+retained one was a quick report assembled across replays. The 30 calls
+in the closing comparison covered Plan through Classify. The entire path
+took 60 calls. Generated reports, indexes and journals are now excluded
+from Git under `runvil/reports/`.
+
+Restarted the Runvil daemon and connected to its local MCP endpoint. The
+old chat bridge remained closed. Four fresh runs used the identical deep
+request for each subject, with all roles pinned per model. Both Hydrogen
+plans chose deep. Both Carbon intakes returned empty guidance, silently
+selecting normal. Keep these runs as diagnostics only. The overlapping
+lookup bursts also produced timeouts. Stagger the next research starts.
+
+## 29 · Depth and source limits
+
+Keep the requested research depth and source restriction through Prepare and Plan. Check whether this works for both models without biasing the subject or adding Lua.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Depth and source limit retained | 2/4 | 4/4 |
+| Model calls | 4 | 4 |
+| Searches | 0 | 0 |
+| Output tokens | 1,352 | 1,030 |
+| Input tokens | 1,450 | 1,446 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 1,450 | 1,446 |
+| Lua lines | 22 | 22 |
+
+These are four independent single-call intakes per column. Their
+within-run cache opportunity is N/A. The original documents reached
+the web. The controlled reruns stubbed name verification after intake.
+Naming depth and sources in the prose kept both settings through Plan
+on all eight combinations of the four subjects and both models. An
+extra reminder in the tool description also passed on Carbon, without
+improving the result. Keep the simpler version. Both models still
+separated a plain name from a missing one, preserved a web prohibition,
+left an ambiguous name unresolved and opened a leading question.
+
+## 30 · Matched deep reports
+
+Start fresh reports on four subjects with the same prompt, request and roles on each model. Compare effective depth, completed evidence, public source support and timeouts. Limit overlap between search bursts while keeping analysis parallel.
