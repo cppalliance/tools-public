@@ -564,3 +564,9 @@ then verify source IDs and ordering across both branches.
 Promotion proves advancement at a point in time. Retention requires a later
 observation of the same group. Name the comparison that would decide the
 question and leave it open if the second observation is absent.
+
+### Budget by question
+
+Several claims can share the same dated comparison. Show them together,
+give the stage a shared lookup limit and keep an independent decision for
+each claim. A scheduled event alone supplies no baseline.

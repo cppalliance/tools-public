@@ -174,3 +174,23 @@ a lasting token reduction.
 ## 08 · Direction
 
 Distinguish a dated comparison from a single exposure and share a small lookup budget across the findings.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Findings considered | — | 9 |
+| Model calls | — | 2 |
+| Searches | — | 2 |
+| Output tokens | — | 17,992 |
+| Input tokens | — | 21,286 |
+| Cached input | — | 6,856 (32.2%) |
+| Uncached input | — | 14,430 |
+| Lua lines | 55 | 29 |
+
+Two live searches served nine findings. A separate one-call fixture with
+no searches identified rising completions per employee from 2023 to 2025.
+The lease with a single date stayed unknown. Unknowns have no direction
+field so the report cannot mistake them for evidence of stability.
+
+## 09 · Compounds
+
+Keep causal interactions and discard co-occurrence. Check support and confidence without generating a pairwise overlap report.
