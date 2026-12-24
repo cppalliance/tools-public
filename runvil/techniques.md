@@ -464,3 +464,29 @@ with a valid URL belongs in the regression cases for that reason.
 The proposal made all six expected decisions with controlled results and declined to
 confirm all three subjects when the live search service was unavailable. The original
 confirmed two of those three. Successful live source retrieval remains untested.
+
+## Retest the meaning of each field with live sources
+
+After Brave became available, the first short version put `mercury.com` in `domain`
+and asked for an organization when the caller named an entire industry. The controlled
+cases had passed. Spelling out “field of activity” and allowing a market or community
+to be the subject addressed both errors in the next comparison.
+
+We tested six live inputs with the same model and fixed intake fields. Both the
+original and the recommended version identified Bloomberg L.P., the US semiconductor
+industry, Mercury with a startup banking clue, and WG21. Both requested clarification
+for bare Mercury and an invented council name. All four URLs in the revised records
+appeared in the returned results. The six controlled cases also passed.
+
+Across the live set, the original made 32 searches and the revision made seven.
+Count responses from the search provider, including empty results, and exclude calls
+blocked by Lua. The new version combines shorter prose with a two-search limit, so
+these numbers measure the combined change. The industry summary still included an
+unnecessary market-share figure. A one-sentence limit alone cannot guarantee relevance.
+
+## Use context only when it settles the current decision
+
+Adding “look up the name alone first” kept a WG21 research preference out of the
+Bloomberg identity query. We checked the next stage at its journal breakpoint. Plan
+still received the WG21 preference and directed it to research. Repeat this test
+with an ambiguous name to make sure a genuine identifying clue still helps.
