@@ -1095,6 +1095,30 @@ questions together. Check whether evidence of practice reaches the body
 and whether the verdict matches it. Limit concurrent Carbon runs to two
 after provider timeouts. Keep up to four reports in progress.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Reports with integrity checks passed | 7/7 | 7/7 |
+| Model calls | 542 | 555 |
+| Searches | 636 | 636 |
+| Output tokens | 2,561,868 | 2,532,836 |
+| Input tokens | 5,730,071 | 5,996,558 |
+| Cached input | 2,595,370 (45.3%) | 2,930,833 (48.9%) |
+| Uncached input | 3,134,701 | 3,065,725 |
+| Lua lines | 944 | 944 |
+
+Columns cover the same seven completed jobs in rounds 35 and 39,
+including the foundation control. Six judgments held. The foundation
+changed from Indeterminate to Degrading on an incomplete financial
+series. See round 42 for the missing year and the corrected result.
+Three Carbon jobs stopped early, two on provider timeouts and one
+at Review. The repaired reports in round 45 stay outside this table.
+
+The improved question reached the reports, with uneven results.
+Carbon's Adobe report asked what newer engineers had taken over.
+Hydrogen's NVIDIA report used a future internship posting to infer
+current learning. A posting can describe an intended assignment.
+Only subsequent work could establish how it turned out.
+
 ## 40 · How far does an episode take us?
 
 Test a more concrete structural question on the same records. Look
@@ -1281,3 +1305,32 @@ Test the combined prompt on both models. Check review completion,
 citation identity, whether dates and roles still support the verdict,
 and whether shortening the outline preserved coverage. Keep the
 unassisted reports separate from repaired drafts.
+
+## 47 · A malformed tool name
+
+One otherwise ordinary research request failed when the model inserted
+a space into a tool name. Check whether simple verbs preserve the
+available tools and source quality across the same assignments. Keep
+provider timeouts separate from malformed calls.
+
+## 48 · Can measured growth coexist with depletion?
+
+The private-company report concluded that revenue growth covered
+several operating costs. Check whether it has the comparison needed to
+support that statement. Test a positive, an unknown and a negative
+balance with identical sales, output and leadership, then inspect the
+effect on actual cases. Do not require financial data where the relevant
+resource is something else.
+
+## 49 · Repeat the full comparison
+
+Repeat all eight jobs from intake using the same prompt and model bindings. Change launch order. Track judgments, sources, failures and latency. Count interruptions separately from completed reports.
+
+## 50 · How much of the difference comes from judgment?
+
+Use the same observations, source links and prior analysis for both
+models. Switch only the model from Synthesis through Review. Use two
+records collected by each model from round 35. Compare the deciding
+evidence, treatment of missing observations, scope and final prose.
+The paired reports test judgment on an existing record. They do not
+count as fresh investigations.
