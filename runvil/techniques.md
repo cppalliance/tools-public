@@ -673,3 +673,10 @@ items deliberately dropped from the final evidence.
 The editor can introduce a claim that appears nowhere in the draft.
 Ask which observation warrants each correction. Compare the edits on
 identical text, checking both new errors and old errors left standing.
+
+## Test small words with large consequences
+
+Retain the exact strength of the observation. An option can become an
+obligation, a lower bound can become an estimate, and separate events
+can become a causal story. Include a true sentence in the fixture and
+check that it survives unchanged.

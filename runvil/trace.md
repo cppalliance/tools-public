@@ -547,3 +547,27 @@ prediction compared an in-kind valuation with unobserved cash reserves.
 ## 24 · Qualifiers and comparisons
 
 Keep the same draft and test whether a short instruction about claim strength preserves discretion, bounds, scope and valid comparisons.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Discretion and bounds preserved | 0/2 | 2/2 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 1 |
+| Output tokens | 14,959 | 23,195 |
+| Input tokens | 28,541 | 31,640 |
+| Cached input | 9,233 (32.3%) | 9,248 (29.2%) |
+| Uncached input | 19,308 | 22,392 |
+| Lua lines | 15 | 15 |
+
+The same draft now says a member may become inactive, keeps the
+lower bound of over six months and attributes three years of losses to
+the conference. A separate two-source fixture fixed discretion, scope and
+a lower bound without touching an accurate sentence. I had transposed
+its two source labels in the harness, corrected them and verified the
+rendered links on rerun. The real review still replaced missing cash
+figures with net assets and inferred costs from the value of a donation.
+An available number can still be the wrong measure.
+
+## 25 · Comparison validity
+
+Test a simpler question about what each quantity measures. Keep the improvements to discretion, bounds and program scope.
