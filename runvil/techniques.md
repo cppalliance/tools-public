@@ -582,3 +582,10 @@ cannot tell the reader which way the effect runs.
 Check the payoff, the power to affect it and the occasion to use that power
 independently. Give the reviewer the actual passages. Even when all three
 hold, they do not establish intent or misconduct.
+
+### Test the opposite verdict too
+
+Use the same question with missing, positive and contrary evidence. A
+refuted allegation removes a reason to believe it. Only an independent
+observation can establish that the alternative is true. Keep these results
+separate in both the verdict and the audit.

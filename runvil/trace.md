@@ -237,3 +237,26 @@ two fetches across all leads.
 ## 11 · Synthesis
 
 Keep refuted and withdrawn claims out of the evidence for health. Check an inconclusive institution, a positive case and a market with no institutional label.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Boundary cases passed | — | 3/3 |
+| Model calls | — | 1 |
+| Searches | — | 0 |
+| Output tokens | — | 1,980 |
+| Input tokens | — | 1,141 |
+| Cached input | — | N/A |
+| Uncached input | — | 1,141 |
+| Lua lines | 225 | 41 |
+
+A refutation plus a withdrawn claim left the institution Indeterminate.
+No predictions were invented. Observed transfers of authority and craft
+alongside rising output and reserves yielded Functional. The market case
+omitted prognosis entirely. Each took one call. Tokens above describe the
+sparse case. Coverage now supplies positive checks, counterevidence and named
+gaps, with the source record available to check them. The writer and review
+still need to adopt the new structure.
+
+## 12 · Principles and integration
+
+Remove the presumption of decline from the shared framework. Exercise a fresh request through the full research and diagnosis path.
