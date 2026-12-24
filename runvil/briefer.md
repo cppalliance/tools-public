@@ -1249,8 +1249,9 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-A test that finds no problem can still explain how the subject works.
-Choose evidence by the questions each section asks.
+One writer can give a shared example a single home. Each section
+selects evidence by the questions it answers, even when a test
+found no problem.
 
 ---
 

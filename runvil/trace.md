@@ -781,6 +781,50 @@ duplicate links. Judge both drafts and reviewed texts for repeated claims,
 missed material, attribution and unsupported inferences. Record the cost
 of writing and reviewing separately.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Repeated references before assembly | 167 | 0 |
+| Model calls | 17 | 8 |
+| Searches | 0 | 3 |
+| Output tokens | 222,235 | 90,846 |
+| Input tokens | 225,339 | 160,539 |
+| Cached input | 21,402 (9.5%) | 75,346 (46.9%) |
+| Uncached input | 203,937 | 85,193 |
+| Lua lines | 41 | 28 |
+
+Current here means the seven-writer challenger. Recommended is one
+writer. The totals include review, with one page fetch per arm across the
+two models. No cache hits were recorded during concurrent writing. Each
+writer saw the same outline and record with the assignment at the end.
+Repeated links were stripped on assembly before the common review.
+
+| Model and writers | Reviewed words¹ | Linked sources | Extra citations² | Peak writer / review³ | Output writer / review | Elapsed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hydrogen × 1 | 2,847 | 56 | 0 | 41,249 / 43,624 | 30,605 / 25,663 | 204 s |
+| Hydrogen × 7 | 5,508 | 53 | 103 | 31,204 / 52,069 | 117,616 / 31,261 | 206 s |
+| Carbon × 1 | 2,901 | 54 | 0 | 15,505 / 51,925 | 4,861 / 29,717 | 330 s |
+| Carbon × 7 | 5,938 | 54 | 64 | 25,436 / 50,937 | 47,227 / 26,131 | 436 s |
+
+¹ Body excluding headings, forecasts and audit. ² References beyond
+the first occurrence per source in the raw drafts. ³ Largest reported
+input plus output tokens for a call, including reasoning. This is a
+proxy for pressure. No completion was cut off.
+
+All four texts covered the price changes, chair vacancy, service outage,
+exchange fees, survey result and seat-count uncertainty. The seven-writer
+drafts gave each mechanism more room. That also repeated one price rise
+six times in each reviewed text. The single writers mentioned it twice
+and once. Removing duplicate links did nothing to remove duplicate claims.
+All four reviews used all 20 edits. The reported succession terms still
+lost qualifications in places.
+
+Parallel writing reduced peak writer tokens for Hydrogen only. It moved
+more text into review and produced no wall time advantage in these
+trials. The five-observation control also yielded 14 duplicate references
+per model with parallel writers, zero with a single writer. Keep one
+writer. Revisit with a larger record if the writer starts losing material
+from the middle or hitting a context limit.
+
 ## 33 · A question can go unanswered
 
 Test whether letting the writer omit an empty topic removes speculation

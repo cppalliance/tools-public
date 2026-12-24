@@ -719,3 +719,14 @@ A diagnostic flag is a poor gate for explanatory prose. Evidence of a
 working arrangement can answer a question even when no failure survives
 review. Try both a rich record and a thin one. Watch for sections that
 list unknowns simply because a heading was required.
+
+## Measure the cost of parallel writing through review
+
+Give both designs the same questions and record. Check which material
+each misses, which claims it repeats, and whether it preserves qualifications.
+Inspect the raw drafts before deduplicating references. A set of unique
+links can hide the same explanation appearing throughout the article.
+
+Measure peak context for both writing and review. Parallel sections can
+reduce the size of a writing task while making the final editor read
+more. Count elapsed time separately from the sum of concurrent calls.
