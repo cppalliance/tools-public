@@ -305,3 +305,51 @@ A forecast remains a conditional inference, never a sourced fact.
 ## 14 · Brief and source references
 
 Give the caller’s question more space in quick mode. Make citations selectable by ID and keep the draft separate from fixed metadata.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Draft words | 1426 | 455 |
+| Model calls | 1 | 1 |
+| Searches | 0 | 0 |
+| Output tokens | 18,222 | 14,634 |
+| Input tokens | 9,578 | 9,353 |
+| Cached input | N/A | N/A |
+| Uncached input | 9,578 | 9,353 |
+| Lua lines | 46 | 49 |
+
+The first draft put code spans around the link example and ran to
+1,426 words despite a concise request. The second used direct reference
+links and covered all seven selected headings in 455 words, including
+the mentoring process. Both used the same evidence. Synthesis changed too,
+so these are observed costs, not an isolated length experiment. The writer
+now spends more Lua lines to pass the headings and source keys to review.
+
+## 15 · Review and audit
+
+Replace fragile quoted edits with numbered lines. Reject broken references before rendering. Derive metadata and outcome counts from the final values.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Review submissions | 3 | 1 |
+| Model calls | 6 | 1 |
+| Searches | 1 | 0 |
+| Output tokens | 19,898 | 9,769 |
+| Input tokens | 129,892 | 10,653 |
+| Cached input | 94,987 (73.1%) | N/A |
+| Uncached input | 34,905 | 10,653 |
+| Lua lines | 293 | 88 |
+
+The first reviewer needed three attempts to quote the text exactly.
+Numbered lines took eight corrections in one submission. Different drafts
+were involved. The final 23 links were unique and present in the source set.
+Metadata matched the displayed verdict. Offline checks covered an unknown
+ID, duplicate and raw links, parentheses in a URL, invalid edits, missing
+headings and separate counts for rejection, refutation and incomplete tests.
+Gap notes are optional on core tests. Removing that mistaken fixture
+requirement let all 45 definitions pass. The writer and reviewer ship
+together because they share the new draft format. A valid URL still does
+not establish that every claim under a long link is supported.
+
+## 16 · Final report fidelity
+
+Check what the report implies beyond its literal claims. Keep links short, distinguish possible paths from prerequisites and avoid turning missing data into universal claims.

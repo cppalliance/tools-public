@@ -603,3 +603,16 @@ like multiple observations. Give the final judge the record, an index
 of tests, their source IDs, credible alternatives and genuinely new
 observations. Compare the verdict against the same packet with full
 summaries. Check especially whether a single interval grew into a trend.
+
+### Check the rendered answer
+
+A model may copy the backticks around a syntax example. Inspect the final
+Markdown, including the click targets. A reference that looks like a
+citation inside a code span is still plain text.
+
+### Edit against a stable draft
+
+Ask for line numbers and replacements against one view. Validate the
+whole batch in memory. Generate fixed metadata, audit counts and links
+only after the final edit passes. Test a late failure so earlier edits
+cannot leak into the next attempt.
