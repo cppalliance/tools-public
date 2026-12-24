@@ -757,3 +757,12 @@ the draft fixed, including its summary and forecasts. Inspect the
 replacement and the next sentence together. A sentence may correctly
 attribute a claim while the next sentence relies on it as established
 fact. The change count cannot distinguish these outcomes.
+
+## Stagger bursts of shared lookups
+
+Parallel reports can share a search service. Several researchers starting
+on the same second can exhaust the service even when each report stays
+within its own limits. Stagger the research starts while overlapping
+analysis. Count successful lookups separately from failed attempts. Keep
+model response timeouts separate too. If a retry reuses a journal,
+identify the first live step and exclude it from fresh-run timings.

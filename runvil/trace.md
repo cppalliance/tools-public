@@ -727,6 +727,48 @@ left an ambiguous name unresolved and opened a leading question.
 
 Start fresh reports on four subjects with the same prompt, request and roles on each model. Compare effective depth, completed evidence, public source support and timeouts. Limit overlap between search bursts while keeping analysis parallel.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Failed searches on the two matched Hydrogen subjects | 41 | 0 |
+| Model calls | 174 | 157 |
+| Searches | 188 | 186 |
+| Output tokens | 810,230 | 742,222 |
+| Input tokens | 1,753,468 | 1,685,391 |
+| Cached input | 709,464 (40.5%) | 823,507 (48.9%) |
+| Uncached input | 1,044,004 | 861,884 |
+| Lua lines | 950 | 950 |
+
+The table compares the initial concurrent burst with staggered
+research starts, counting all search attempts. Only the two Hydrogen
+subjects had the same research depth in both batches. The intake edit
+also changed between batches. Treat this as an operational observation.
+
+All eight new plans preserved deep research and public sources. No
+search timed out. Seven reports finished without replay. These counts
+cover the narrative from Executive Summary through Predictions, excluding
+the title, link destinations, opening verdict and audit.
+
+| Subject | Hydrogen words / calls | Carbon words / calls | Prognosis, Hydrogen / Carbon |
+| --- | ---: | ---: | --- |
+| Bloomberg L.P. | 1,910 / 81 | 2,580 / 76 | Functional / Functional |
+| WG21 | 2,155 / 76 | 1,934 / 72 | Functional / Indeterminate |
+| Adobe | 2,133 / 77 | 2,542 / 84 | Functional / Functional |
+| NVIDIA | 2,043 / 76 | Timed out | Functional / — |
+
+Carbon wrote more on two matched subjects and less on the third.
+Independent research varies, so use the fixed-record trials to assess
+the writer. The WG21 split turns partly on what can be concluded from
+continued work after a ballot setback. Compare evidence of renewal in
+the next rounds.
+
+The NVIDIA Carbon job lost a model response during diagnosis. A fresh
+attempt reached Review and lost another response. Resuming Review
+on a copy of that journal returned a 2,775-word report. Keep it separate
+from fresh results. The host has a 300-second model receive timeout.
+Changing a run's overall deadline does not change that timeout.
+All five model roles were bound per job. Research settings matched.
+The host exposed no shared numerical reasoning setting.
+
 ## 31 · Questions for the writer
 
 Give each section a set of questions. Use only the evidence that
@@ -942,3 +984,11 @@ a verdict that requires transfer of craft. Hold control and output
 constant. Vary evidence of newly learned work and renewal, then test
 an actual sustained decline. Check the effects on real decisions as
 well as the synthetic cases.
+
+## 38 · Look for the work itself
+
+Measure whether a researcher assigned to people and practice can find
+an actual handoff. Compare the current topic inventory with questions
+about work delivered by newcomers. Hold the other tracks out of this
+test. Check that the change still leaves room for evidence about staffing
+and reporting.
