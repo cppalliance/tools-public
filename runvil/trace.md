@@ -1173,6 +1173,41 @@ Measure what the research tool actually returned. Test an open search,
 a current-source question and a separate control with a verified filing.
 Keep source-assisted controls distinct from ordinary reports.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Found the newer filing in the public list | 0/2 | 2/2 |
+| Model calls | 10 | 9 |
+| Searches | 20 | 20 |
+| Output tokens | 10,062 | 16,443 |
+| Input tokens | 100,465 | 59,255 |
+| Cached input | 63,037 (62.7%) | 32,255 (54.4%) |
+| Uncached input | 37,428 | 27,000 |
+| Lua lines | 40 | 40 |
+
+Both current-source prompts used four page fetches per pair.
+A first pass asking for the latest period still missed the filing twice.
+Asking which periods the publisher lists led both models to the
+[public records index](https://www.python.org/psf/records/). Both
+recognized a 2025 filing and disclosed they could not read the PDF.
+Two other controls found the reporting periods in a securities index.
+Keep the index question. Finding a document does not verify its figures.
+
+Runvil's HTML fetch returned 403 on the secondary financial page. Its
+search snippets were stale. An independent check of the
+[2025 filing, Part I](https://www.python.org/m/files/PythonSoftwareFoundation_Form990-2025.pdf)
+and [transcription](https://projects.propublica.org/nonprofits/organizations/43594598)
+confirmed that net assets rose from $3,386,207 to $5,209,239.
+Revenue less expenses was positive $1,823,032 after a prior shortfall
+of $1,678,857. Both links trace to the same return.
+
+Added one observation to the fourth foundation run's 47-row packet.
+Ran Diagnosis through Review live on Hydrogen. The label changed from
+`Degrading` to `Functional`. Repeating the analysis also allows sampling
+variation. The observed rebound directly contradicts a continuing
+decline in net assets through 2025. A single year does not establish
+future solvency or unrestricted funds. Keep this source-assisted
+comparison separate from autonomous search and the original reports.
+
 ## 43 · Whole reports with open research questions
 
 Run all four requested subjects again from intake with one writer,
@@ -1206,3 +1241,10 @@ copy of the market overview. All nine lists produced identical names
 in order. The complete system messages for both institutional and market
 writers matched byte for byte. The offline reference, audit and heading
 checks passed. No model calls were needed.
+
+## 45 · Carbon reference definitions
+
+Recover two blocked reviews without relaxing source identity. Both
+writers supplied valid inline source keys and repeated them as Markdown
+definitions. Verify that removing only exact copies fixes the retry loop.
+Recheck the recorded drafts offline before paying for another review.

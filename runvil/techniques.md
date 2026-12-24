@@ -806,3 +806,14 @@ Extract the field used for a decision. If the rest of the line already
 reads well, pass it through unchanged. Test the parsed values and the
 actual messages separately. Byte-for-byte equality of both makes a
 strong regression check without another inference call.
+
+## Verify the period before extending a trend
+
+A summary can lag the publication it describes. Check the publisher's
+list of records. Distinguish “we found no later statement,” “a later
+statement exists but we could not read it,” and “the later statement
+reverses the earlier result.” Each supports a different conclusion.
+
+When an independent check finds a missing observation, keep the old
+report. Rerun the analysis on the same record plus that observation,
+then test discovery separately without giving away the answer.
