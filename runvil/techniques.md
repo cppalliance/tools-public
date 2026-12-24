@@ -533,3 +533,9 @@ Count model rounds in the journal. The revised Disambiguate has one `models.loop
 yet five cases took two inferences each and one took four. Its reported 0% deserves
 investigation only if a change could reduce real work. Removing a redundant call is
 a win even if it was the only call getting cache hits.
+
+## Compare what survives a handoff
+
+A planning tool can preserve every word and still send a restriction to the wrong
+recipient. Test a research limit and a style preference together. Inspect the next
+worker's actual message and make sure the writer is not the only one who sees the limit.
