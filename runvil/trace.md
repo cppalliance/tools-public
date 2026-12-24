@@ -481,3 +481,23 @@ packet but permits new domain and trajectory observations.
 ## 21 · Citation boundaries
 
 Test malformed references and verify that the final edit cannot introduce an unknown source marker or a pasted URL.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Lowercase unknown marker | Accepted | Rejected |
+| Model calls | 0 | 0 |
+| Searches | 0 | 0 |
+| Output tokens | 0 | 0 |
+| Input tokens | 0 | 0 |
+| Cached input | N/A | N/A |
+| Uncached input | 0 | 0 |
+| Lua lines | 38 | 40 |
+
+A lowercase source marker slipped past the old check. Case variants
+of raw URLs, incomplete source numbers and unresolved Markdown references
+now fail. A valid link wrapped in backticks renders normally. Invalid
+edits, repeats, parenthesized URLs and metadata agreement passed again.
+
+## 22 · Visible sources
+
+Test whether URLs in structured evidence receive keys. Narrow accepted citations to the record the writer can read.

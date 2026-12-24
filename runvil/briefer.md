@@ -1362,8 +1362,8 @@ Use plain hyphens. Prefer a short explanation of a gap to filler.
 
 ## Review
 
-Let the reviewer change the claims. Build the metadata and counts only
-after the prose is settled so there is just one verdict to correct.
+Keep one editable verdict. Resolve citations and build the metadata
+only after the last correction, when the text and its links agree.
 
 ---
 
@@ -1781,7 +1781,7 @@ function M.finish(v, draft, edits, date, model)
   if table.concat(headings,"\n") ~= table.concat(v.headings,"\n") then
     return nil, "Use these exact headings in order: "..table.concat(v.headings,", ")
   end
-  if draft:find("https?://") or draft:find("](",1,true) or draft:find("\n# ") then
+  if draft:lower():find("https?://") or draft:find("](",1,true) or draft:find("\n# ") then
     return nil, "Use only [words][S3] references and no document title"
   end
   local used, problem = {}, nil
@@ -1795,7 +1795,9 @@ function M.finish(v, draft, edits, date, model)
     end
   end)
   if problem then return nil, problem end
-  if body:find("%[[SE]%d+%]") then return nil, "Fix stray internal references" end
+  if body:find("%[[SsEe]%d*%]") or body:find("][",1,true) then
+    return nil, "Check unresolved references. Use [words][S3]."
+  end
   if #v.known_urls > 0 and not next(used) then return nil, "Cite the supporting sources" end
   return table.concat({
     M.render_frontmatter(v, date, model, verdict), "# Briefer: "..v.entity,

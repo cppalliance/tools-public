@@ -654,3 +654,9 @@ Give observations numbers before combining them. Have the editor point
 to the supporting numbers and restore their URLs in code. This removes
 a transcription step. Two URLs that repeat the same account still
 represent one source of evidence.
+
+## Check the text after the final edit
+
+A draft can pass every source check and still acquire a bad link in
+review. Try a lowercase marker, an incomplete one and a reference to a
+known URL that the writer never saw. Validate the final rendered result.
