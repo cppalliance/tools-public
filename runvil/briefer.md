@@ -66,10 +66,8 @@ Apply these institutional principles across all evaluation, synthesis, and writi
 
 ## Prepare
 
-Separate the subject from the caller's instructions before attempting
-to identify it. Extracting instructions first protects proper names
-that contain action words, such as "Jump Trading" and "Open Market
-Committee".
+Extracting instructions first helps preserve proper names that begin
+with a verb.
 
 An ambiguous name is useful input for Disambiguate. A guessed identity
 can send the entire investigation in the wrong direction.
@@ -128,8 +126,8 @@ if type(out) == "string" then return out end
 
 ## Disambiguate
 
-Searching for Bloomberg and WG21 together can make standards work look
-like Bloomberg's main business. Start with the name alone.
+Including the caller's focus in the first search can make a side
+activity look like the subject's main purpose.
 
 ---
 

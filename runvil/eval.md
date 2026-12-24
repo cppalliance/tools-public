@@ -75,7 +75,8 @@ sense. Preserve requests for an explanation. Put unusual examples in the tests f
 Add a rule only when you can show which mistake it prevents.
 
 **Explain the design to the next editor.** Write a short comment about a decision they
-might otherwise undo. A blank line followed by a thematic break clears earlier Markdown
+might otherwise undo. Never name a specific company or organization in a comment.
+Keep named examples in the tests. A blank line followed by a thematic break clears earlier Markdown
 from the next Lua block's `prose`. Here is a message-building fragment.
 
 ````markdown

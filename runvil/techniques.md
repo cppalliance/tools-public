@@ -48,8 +48,7 @@ break instead of underlining a heading.
 ````markdown
 ## Prepare
 
-Some proper names begin with verbs. Extracting instructions first helps preserve names
-such as “Jump Trading” and “Open Market Committee”.
+Extracting instructions first helps preserve proper names that begin with a verb.
 
 ---
 
@@ -490,3 +489,9 @@ Adding “look up the name alone first” kept a WG21 research preference out of
 Bloomberg identity query. We checked the next stage at its journal breakpoint. Plan
 still received the WG21 preference and directed it to research. Repeat this test
 with an ambiguous name to make sure a genuine identifying clue still helps.
+
+## Keep names in the tests
+
+Never name a specific company or organization in a prompt comment. Explain the
+general failure the design prevents. Keep the named case in the experiment record
+so another editor can reproduce it.
