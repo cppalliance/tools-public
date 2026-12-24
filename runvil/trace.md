@@ -154,3 +154,23 @@ This measures the whole diagnosis, including round 05. Lua excludes round 05.
 ## 07 · Retention and applicability
 
 Resolve the false healthy result from round 05. Distinguish an unobserved prerequisite from one that the record rules out.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unsupported healthy results | 1 | 0 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 13,080 | 9,043 |
+| Input tokens | 3,677 | 3,692 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 3,677 | 3,692 |
+| Lua lines | 70 | 70 |
+
+The same workshop observations now leave both retention and succession
+open. The two supported exposures still survived. The remaining two cases moved
+from inapplicable to insufficient evidence. One paired run cannot establish
+a lasting token reduction.
+
+## 08 · Direction
+
+Distinguish a dated comparison from a single exposure and share a small lookup budget across the findings.

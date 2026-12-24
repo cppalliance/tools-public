@@ -748,12 +748,12 @@ causes and actors within what those observations say.
   Distinguish the ability to do the work from the authority to direct it.
   When only part is known, name the gap and use `insufficient_evidence`.
 - `refuted` means the record contradicts this mechanism.
-- `inapplicable` means the test does not fit the subject.
+- `inapplicable` needs a fact that rules out the premise of the test.
 - `insufficient_evidence` means the test could apply but the facts cannot decide it.
 
 For a domain test apply its confirmation and falsification conditions.
 A theory suggests what to look for. Its publication proves nothing about
-this subject. Use empty evidence IDs only for missing or inapplicable data.
+this subject. Use empty evidence IDs only for missing data.
 
 {{ packet }}
 
@@ -772,7 +772,7 @@ lib.ballot(item, {
   basis=lib.enum({"flag","healthy","refuted","inapplicable","insufficient_evidence"}),
   reason="string", benign="string", evidence_ids=lib.arr(lib.int(1,var.evidence_count),0,6),
 }, function(r)
-  if r.basis ~= "inapplicable" and r.basis ~= "insufficient_evidence"
+  if r.basis ~= "insufficient_evidence"
     and #r.evidence_ids == 0 then return "Supply evidence for ID "..r.id end
 end)
 messages:user(prose)
@@ -2739,7 +2739,7 @@ When assigning a winning dynamic diagnostic to a cluster, evaluate the items bel
 - **Cluster:** Sustainability
 - **Cite:** Lave, J. and Wenger, E. *Situated Learning.* Cambridge University Press, 1991.
 - **When:** the subject depends on a continuing flow of new practitioners to maintain function
-- **How:** determine newcomer retention over three years; look for early departure patterns, hostile onboarding, impenetrable inner circles; if leadership is entirely long-tenured with no newcomer rising, the pipeline is broken
+- **How:** track the same entrants over three years. Distinguish initial promotion from observed retention. Look for later departures and barriers to advancement. A shorter record leaves retention open
 - **Gap:** does not evaluate whether pipeline failures alter the institutional culture of remaining participants - whether the absence of newcomers produces insularity, orthodoxy enforcement, or closing of ranks (medium)
 
 **16. Competitive Landscape**

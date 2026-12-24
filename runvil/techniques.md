@@ -558,3 +558,9 @@ one decision per supplied ID and restore source order before joining.
 A static check can miss an attempted write to a read-only argument. Exercise
 a nonempty selection through the join. Copy only records that must change,
 then verify source IDs and ordering across both branches.
+
+### Track the same people across dates
+
+Promotion proves advancement at a point in time. Retention requires a later
+observation of the same group. Name the comparison that would decide the
+question and leave it open if the second observation is absent.
