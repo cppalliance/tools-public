@@ -64,16 +64,26 @@ first row with the decision or quality measure that matters for this stage.
 | Searches executed | — | — |
 | Output tokens | — | — |
 | Input tokens | — | — |
-| KV-cache reuse, reported cached input / total input | — | — |
+| Within-section prefix reuse opportunity | — | — |
+| Provider-reported cached input / total input | — | — |
 | Uncached input tokens | — | — |
 | Lua lines | — | — |
 
-All else equal, prefer fewer inferences, searches, and output tokens, and more reuse
-of the shared prefix. Include retries and parallel workers. Count searches that reached
+All else equal, prefer fewer inferences, searches, and output tokens. Improve prefix
+reuse among calls the task still needs. Include retries and parallel workers. Count searches that reached
 the provider, including empty results. Record blocked attempts separately if they
 explain extra model calls. Keep replayed work out of live measurements.
 
 ### Design and measure the shared prefix
+
+**Optimize the cost of a correct result.** A section that needs one inference per
+run has no earlier call of its own to reuse. Mark within-section reuse **N/A**.
+The provider may still report cached input from other calls. Keep that measurement
+separate and leave its origin unknown unless the trace establishes it.
+
+Count actual inferences, including rounds after tool calls. One `models.loop()` can
+make several. If an edit eliminates a round, credit the saved work even when the hit
+rate falls. Never add calls, split a task, or pad a prefix to improve the percentage.
 
 Put stable instructions and common evidence before the details that vary by case or
 worker. Keep shared tool definitions in a consistent order. Compare the rendered
@@ -83,7 +93,7 @@ break an otherwise identical prefix. Keep irrelevant material out of the context
 Check the provider's reported cached tokens in Runvil's usage data. Divide the sum
 of cached input tokens by the sum of input tokens across the cases. Report uncached
 input alongside the percentage. A shorter prompt can have a lower hit rate and still
-require less work. Never add padding to raise the percentage.
+require less work.
 
 To test prefix reuse, compare a first call with fresh calls that vary the final input.
 Keep the model, tools, and shared context fixed. Separate first-call and repeat results

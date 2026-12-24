@@ -522,3 +522,14 @@ To test that separately, keep the common prefix fixed and vary only the worker's
 assignment. Inspect the rendered requests, then compare cached and uncached tokens
 on fresh calls. A matching prefix shows an opportunity for reuse. Only usage data
 can tell us how much reuse the provider reported.
+
+## Ask whether a cache hit was possible
+
+One inference per run gives a section no opportunity to reuse its own earlier input.
+Mark that opportunity **N/A**. Reserve **0%** for a measured zero and **unmeasured**
+for missing data. A provider can report hits from outside the section.
+
+Count model rounds in the journal. The revised Disambiguate has one `models.loop()`,
+yet five cases took two inferences each and one took four. Its reported 0% deserves
+investigation only if a change could reduce real work. Removing a redundant call is
+a win even if it was the only call getting cache hits.
