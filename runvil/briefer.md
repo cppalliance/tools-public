@@ -1249,9 +1249,8 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-One writer can give a shared example a single home. Each section
-selects evidence by the questions it answers, even when a test
-found no problem.
+One writer can give each example a single home. A required heading
+can turn a question the record cannot answer into speculation.
 
 ---
 
@@ -1271,13 +1270,15 @@ packet = store.read("evidence.md")
 
 Write only the body in Markdown. Use these exact level-two headings in
 order. The title, verdict, predictions and audit are supplied separately.
-Use only evidence that answers the questions in each section. Let the
-evidence determine how far to develop each answer. Give the caller's
-question priority. For a quick brief, keep the decisive observations.
 
-Show how the facts lead to each important conclusion. Where another
-reading fits, explain what decides between them or what is still missing.
-Skip unanswered questions unless the gap affects the judgment.
+Use only the evidence that answers each section's questions. Give a
+finding room in proportion to its support and importance to the caller.
+For a quick brief, keep the decisive observations.
+
+Develop each example where it explains the most. Show how it supports
+the conclusion and where another reading fits. Mention a gap only if
+it could change the judgment. Omit The Landscape, Economic Position or
+External Exposure when there is nothing material to say.
 
 {{ outline }}
 
@@ -1776,8 +1777,15 @@ function M.finish(v, draft, edits, date, model)
   if not verdict or verdict:find("%[") then return nil, "Start with one unlinked verdict" end
   local headings = {}
   for name in draft:gmatch("\n## ([^\n]+)") do headings[#headings+1] = name end
-  if table.concat(headings,"\n") ~= table.concat(v.headings,"\n") then
-    return nil, "Use these exact headings in order: "..table.concat(v.headings,", ")
+  local expected = {}
+  local optional = {["The Landscape"]=true, ["Economic Position"]=true, ["External Exposure"]=true}
+  for _, name in ipairs(v.headings) do
+    if not optional[name] or draft:find("\n## "..name.."\n", 1, true) then
+      expected[#expected+1] = name
+    end
+  end
+  if table.concat(headings,"\n") ~= table.concat(expected,"\n") then
+    return nil, "Use these exact headings in order: "..table.concat(expected,", ")
   end
   if draft:lower():find("https?://") or draft:find("](",1,true) or draft:find("\n# ") then
     return nil, "Use only [words][S3] references and no document title"

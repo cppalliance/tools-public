@@ -730,3 +730,12 @@ links can hide the same explanation appearing throughout the article.
 Measure peak context for both writing and review. Parallel sections can
 reduce the size of a writing task while making the final editor read
 more. Count elapsed time separately from the sum of concurrent calls.
+
+## Leave room for silence
+
+A required heading can turn an unanswered question into a paragraph
+of speculation or a list of missing details. Allow the writer to drop a
+topic with no material answer. Keep a gap when resolving it would change
+a conclusion. Check both that the thin case loses filler and that a rich
+case keeps useful coverage. Read the remaining sections for displaced
+filler.

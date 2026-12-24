@@ -832,6 +832,31 @@ and repeated lists of missing data. Keep the main assessment, forecasts
 and heading checks intact. Try a short record with five facts and a
 deep record with evidence for all topics.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Thin reports free of empty sections | 0/2 | 2/2 |
+| Model calls | 4 | 5 |
+| Searches | 0 | 0 |
+| Output tokens | 26,510 | 29,411 |
+| Input tokens | 5,567 | 16,705 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 5,567 | 16,705 |
+| Lua lines | 937 | 944 |
+
+The table covers writing and review on the five-observation control.
+Both models omitted the landscape and economics sections while retaining
+the actual supplier interruption and lease exposure. Hydrogen dropped
+the regulatory speculation. Carbon moved it to External Exposure and
+needed a second review call for duplicate references. Body length went
+from 502 to 435 words on Hydrogen and from 387 to 242 on Carbon. Neither
+record establishes how the founder would hand off authority.
+
+Both deep controls retained all seven body sections. An offline check
+accepted all eight combinations of the three optional headings and
+rejected missing required sections, missing forecasts, reordering,
+duplication and an invented heading. Keep the extra validation. Focus
+the next relevance check on claims with no bearing on the answer.
+
 ## 34 · What does the cited rule say?
 
 Test whether preserving the substance of a domain citation keeps a
