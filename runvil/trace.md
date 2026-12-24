@@ -215,3 +215,25 @@ test harness omitted the confidence guide. Restoring it let the reviewer run.
 ## 10 · Dark Influence
 
 Separate benefit, power and opportunity. Test whether a beneficiary without leverage falls out, and withhold unsupported claims of intent.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Retained with / without leverage | — | 1 / 0 |
+| Model calls | — | 2 |
+| Searches | — | 0 |
+| Output tokens | — | 1,944 |
+| Input tokens | — | 1,720 |
+| Cached input | — | 0 (0.0%) |
+| Uncached input | — | 1,720 |
+| Lua lines | 190 | 90 |
+
+Both tests used supplied records with lookups disabled in the fixture.
+The rent recipient with a documented quarterly right of refusal passed
+independent review. When the record instead excluded any control over the
+terms, no actor was retained in one call. The table measures the positive
+case, including shared web code. The live prompt permits four searches and
+two fetches across all leads.
+
+## 11 · Synthesis
+
+Keep refuted and withdrawn claims out of the evidence for health. Check an inconclusive institution, a positive case and a market with no institutional label.

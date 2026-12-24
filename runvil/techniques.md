@@ -576,3 +576,9 @@ each claim. A scheduled event alone supplies no baseline.
 Use a negative pair of real but unrelated observations and a positive pair
 with a specific causal link. Shared IDs reveal reuse. Counting overlaps
 cannot tell the reader which way the effect runs.
+
+### Separate a stake from an action
+
+Check the payoff, the power to affect it and the occasion to use that power
+independently. Give the reviewer the actual passages. Even when all three
+hold, they do not establish intent or misconduct.
