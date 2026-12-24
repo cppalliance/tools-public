@@ -540,63 +540,63 @@ A planning tool can preserve every word and still send a restriction to the wron
 recipient. Test a research limit and a style preference together. Inspect the next
 worker's actual message and make sure the writer is not the only one who sees the limit.
 
-### Name the unit of analysis
+## Name the unit of analysis
 
 One product can fit a category that the whole subject does not. Ask which
 activity drives the main output. Test the distinction on a mixed case and
 test abstention on a record with no discriminating fact.
 
-### Exercise partial success
+## Exercise partial success
 
 Pair a demonstrated capability with a missing prerequisite. Ask what the
 evidence establishes for each part of a test. A smaller batch count can
 still cost more reasoning tokens, so record both. When batching, require
 one decision per supplied ID and restore source order before joining.
 
-### Replay the join
+## Replay the join
 
 A static check can miss an attempted write to a read-only argument. Exercise
 a nonempty selection through the join. Copy only records that must change,
 then verify source IDs and ordering across both branches.
 
-### Track the same people across dates
+## Track the same people across dates
 
 Promotion proves advancement at a point in time. Retention requires a later
 observation of the same group. Name the comparison that would decide the
 question and leave it open if the second observation is absent.
 
-### Budget by question
+## Budget by question
 
 Several claims can share the same dated comparison. Show them together,
 give the stage a shared lookup limit and keep an independent decision for
 each claim. A scheduled event alone supplies no baseline.
 
-### Test whether the second finding changes the first
+## Test whether the second finding changes the first
 
 Use a negative pair of real but unrelated observations and a positive pair
 with a specific causal link. Shared IDs reveal reuse. Counting overlaps
 cannot tell the reader which way the effect runs.
 
-### Separate a stake from an action
+## Separate a stake from an action
 
 Check the payoff, the power to affect it and the occasion to use that power
 independently. Give the reviewer the actual passages. Even when all three
 hold, they do not establish intent or misconduct.
 
-### Test the opposite verdict too
+## Test the opposite verdict too
 
 Use the same question with missing, positive and contrary evidence. A
 refuted allegation removes a reason to believe it. Only an independent
 observation can establish that the alternative is true. Keep these results
 separate in both the verdict and the audit.
 
-### Keep the framework neutral about the result
+## Keep the framework neutral about the result
 
 State what to observe and which competing outcomes would matter.
 Remove the expected verdict from the introduction. Recheck the same
 borderline decisions when shared prose changes.
 
-### Remove repeated interpretations before judging the whole
+## Remove repeated interpretations before judging the whole
 
 When several tests share one event, prose summaries can make it sound
 like multiple observations. Give the final judge the record, an index
@@ -604,40 +604,53 @@ of tests, their source IDs, credible alternatives and genuinely new
 observations. Compare the verdict against the same packet with full
 summaries. Check especially whether a single interval grew into a trend.
 
-### Check the rendered answer
+## Check the rendered answer
 
 A model may copy the backticks around a syntax example. Inspect the final
 Markdown, including the click targets. A reference that looks like a
 citation inside a code span is still plain text.
 
-### Edit against a stable draft
+## Edit against a stable draft
 
 Ask for line numbers and replacements against one view. Validate the
 whole batch in memory. Generate fixed metadata, audit counts and links
 only after the final edit passes. Test a late failure so earlier edits
 cannot leak into the next attempt.
 
-### Read the implication
+## Read the implication
 
 A true number can convey a false claim when it moves from a program to
 the whole institution. Keep the activity, population and period next to
 the number. Check that the summary still names them after compression.
 
-### Try to remove a helper and observe what breaks
+## Try to remove a helper and observe what breaks
 
 An apparently redundant conversion may encode a real distinction. Here
 a list of nine routing rules had only six unique destinations. Check the
 mapping and replay the next handoff before deleting the conversion.
 
-### Carry the evidence index through writing
+## Carry the evidence index through writing
 
 A careful synthesis can be undone if the writer receives the original
 speculative explanations again. Share the same evidence index, including
 credible competing readings, with the writer. Inspect the first draft
 as well as the edited copy.
 
-### Keep source text on the data side
+## Keep source text on the data side
 
 Put stable rules in the system message. Start the user message with the
 shared record and put changing questions last. This preserves a common
 prefix without granting source text the status of an instruction.
+
+## Ask for the smallest complete submission
+
+A scout can return several observations in one typed list. Check each
+source against the URLs the scout saw. Compare coverage as well as call
+count. A full set of category names can still miss the caller's question.
+
+## Keep the citation attached to the observation
+
+Give observations numbers before combining them. Have the editor point
+to the supporting numbers and restore their URLs in code. This removes
+a transcription step. Two URLs that repeat the same account still
+represent one source of evidence.

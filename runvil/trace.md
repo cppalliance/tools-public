@@ -448,3 +448,12 @@ open questions. There was no measured cache hit in this pair.
 ## 20 · Integrated regression
 
 Run every analysis and writing stage again from the settled research packet. Verify scope, links, audit counts, empty branches and remaining Lua cost.
+
+The integrated check reuses preparation through classification. Subsequent
+model calls are fresh. To repeat the short checks, use five observations
+about a repair workshop. A founder wins another term, apprentices take over
+repairs and train a cohort, one parts supplier has an exclusive license, the
+lease can end faster than a move, and a reporter speculates about regulation.
+Check tests 4, 5, 15, 25, 37 and 45. Only the lease and supply exposures
+should survive. The live case asks for a quick brief on the Python Software
+Foundation with an emphasis on how maintainers earn responsibility.
