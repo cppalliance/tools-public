@@ -525,3 +525,25 @@ in the summary, which needs a separate test.
 ## 23 · Review scope
 
 Prevent a reviewer from introducing a broader claim while correcting an accurate passage. Replay the identical draft and inspect what changed.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Draft lines replaced | 12 | 1 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 14,331 | 14,959 |
+| Input tokens | 23,782 | 28,541 |
+| Cached input | 9,190 (38.6%) | 9,233 (32.3%) |
+| Uncached input | 14,592 | 19,308 |
+| Lua lines | 15 | 15 |
+
+Given the same draft, asking for a basis for each correction cut
+12 rewritten lines to one. Both reviewers fetched the same page. The
+second left the accurate summary intact and corrected a mistaken
+attribution. It missed other issues. A discretionary loss of privileges
+still sounded automatic, a lower bound became an approximation and a
+prediction compared an in-kind valuation with unobserved cash reserves.
+
+## 24 · Qualifiers and comparisons
+
+Keep the same draft and test whether a short instruction about claim strength preserves discretion, bounds, scope and valid comparisons.

@@ -667,3 +667,9 @@ A source can be collected, kept and still disappear when a structured
 field becomes text. Check which source keys the writer actually receives
 and resolve against that same set. An earlier discovery list may include
 items deliberately dropped from the final evidence.
+
+## Ask what requires the edit
+
+The editor can introduce a claim that appears nowhere in the draft.
+Ask which observation warrants each correction. Compare the edits on
+identical text, checking both new errors and old errors left standing.
