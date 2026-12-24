@@ -84,3 +84,25 @@ counts include Classify, which was unchanged. The calls exclude Classify.
 ## 04 · Classify
 
 Keep market form and operating mechanism distinct. Allow missing evidence and keep the shared dossier small.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unit classified | One service | Whole subject |
+| Model calls | 1 | 1 |
+| Searches | 0 | 0 |
+| Output tokens | 2,034 | 3,229 |
+| Input tokens | 4,848 | 4,869 |
+| Cached input | N/A | N/A |
+| Uncached input | 4,848 | 4,869 |
+| Lua lines | 19 | 16 |
+
+The first revision called the subject a two-sided platform because one service
+connects publishers and users. On the same 37 facts, asking which service drives
+the main output yielded direct provision and explained the exception. A logo
+change alone produced two unknowns. Both decisions are interpretations. The
+extra reasoning is worth keeping here. Also simplified evidence assembly and
+sorted URL keys for stable input.
+
+## 05 · Evaluate and Challenge
+
+Reduce repeated readings of the same evidence. Test whether the reviewer can separate a supported finding, partial success and an unanswered question.

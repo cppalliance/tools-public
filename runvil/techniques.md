@@ -539,3 +539,9 @@ a win even if it was the only call getting cache hits.
 A planning tool can preserve every word and still send a restriction to the wrong
 recipient. Test a research limit and a style preference together. Inspect the next
 worker's actual message and make sure the writer is not the only one who sees the limit.
+
+### Name the unit of analysis
+
+One product can fit a category that the whole subject does not. Ask which
+activity drives the main output. Test the distinction on a mixed case and
+test abstention on a record with no discriminating fact.
