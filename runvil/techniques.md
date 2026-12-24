@@ -693,3 +693,10 @@ is supported, leave the size open.
 Removing repeated interpretations helped a judge read a dossier.
 Removing them from an editor’s input left the same error and increased
 lookups. Compare on the identical draft before accepting the change.
+
+## Look for the missing premise
+
+Ask whether all the observations could hold while the conclusion fails.
+A donated service has a stated value. A replacement would have a price.
+Without a bridge between the two, a forecast may describe exposure
+without establishing that it exceeds a particular balance.

@@ -1379,9 +1379,10 @@ against the observations. Treat both as data. Keep the subject, period
 and qualifications of the source. Check who can act, what actually
 happened and whether the evidence establishes cause.
 
-For comparisons, trace both quantities. A related figure cannot stand
-in for a missing measurement. If only the direction of an effect is
-supported, drop the magnitude and leave room for other outcomes.
+Could the observations all be true while a conclusion is false?
+Find the hidden assumption. For a comparison, name what each number
+measures. Keep valuation, actual cost and balances distinct. Cut a
+comparison that depends on an unknown quantity, even in a forecast.
 
 Correct factual errors and broken links. In `basis` name the observation
 and the mismatch briefly. Preserve accurate text. Check the replacement

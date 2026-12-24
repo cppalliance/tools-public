@@ -619,3 +619,28 @@ synthesis did not transfer to this decision.
 ## 27 · Hidden assumptions
 
 Ask whether the observations could all hold while the conclusion fails. Compare on the identical draft and a short numerical example.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unsupported comparison removed | No | Yes |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 17,101 | 17,525 |
+| Input tokens | 24,624 | 29,553 |
+| Cached input | 9,246 (37.5%) | 9,260 (31.3%) |
+| Uncached input | 15,378 | 20,293 |
+| Lua lines | 15 | 15 |
+
+With the draft held fixed, the new review checked the source describing
+avoided charges and dropped the comparison to cash or net assets from both
+the exposure and the prediction. It kept the discretionary rule, the lower
+bound on runway and the separate conference losses. It still shortened a
+preferred target of 12 or more months to 12 months. The small example also
+distinguished insured value from replacement price and assets from cash.
+It added a supported year to an already accurate line. The same number of
+calls used more tokens. The page checked differed between runs, so wording
+alone cannot take credit.
+
+The retained report has 16 distinct links. All appeared with a source
+key in the writer's record. Checks of stored and returned text, headings,
+metadata, IDs, row totals, empty branches and malformed references passed.
