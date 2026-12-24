@@ -687,3 +687,9 @@ Two well-sourced figures can still produce a false comparison. Check
 that they measure the quantities the statement requires and that the
 available ranges establish the claimed order. If only the direction
 is supported, leave the size open.
+
+## Retest a successful technique in its new role
+
+Removing repeated interpretations helped a judge read a dossier.
+Removing them from an editor’s input left the same error and increased
+lookups. Compare on the identical draft before accepting the change.

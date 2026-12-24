@@ -596,3 +596,26 @@ supplied to review. Test removing that repetition next.
 ## 26 · Independent review
 
 Remove the writer’s synthesis from the review context. Compare the same draft first, then run writing and review together from the same diagnosis.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unsupported comparison removed | No | No |
+| Model calls | 3 | 2 |
+| Searches | 2 | 0 |
+| Output tokens | 18,479 | 17,101 |
+| Input tokens | 51,493 | 24,624 |
+| Cached input | 27,616 (53.6%) | 9,246 (37.5%) |
+| Uncached input | 23,877 | 15,378 |
+| Lua lines | 56 | 56 |
+
+Rejected the variant. The left column is the experiment with the
+synthesis withheld, the right is the retained round 25 prompt. On the
+same draft the independent review used an extra call and two extra
+searches. It still inferred that future charges would exceed net assets.
+A new draft and review with the shorter context also retained the
+unsupported comparison to cash. The context reduction that helped
+synthesis did not transfer to this decision.
+
+## 27 · Hidden assumptions
+
+Ask whether the observations could all hold while the conclusion fails. Compare on the identical draft and a short numerical example.
