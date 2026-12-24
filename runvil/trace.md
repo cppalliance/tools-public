@@ -34,3 +34,30 @@ adding theories. The deep comparison retained its source limit. The empty-guidan
 fixture took the default path offline. The first fixture had placed its breakpoint
 on a path the jump skipped. Moving the breakpoint to the jump destination fixed
 the test. The next round will verify that scouts actually receive the limits.
+
+## 02 · Research and Scout
+
+Collect attributable facts across all eight tracks. Reduce repeated context, speculative leads, and wasted lookups. Check which source and writing constraints each scout sees.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Categories with notes | 7/7 | 7/7 |
+| Model calls | 51 | 26 |
+| Searches | 26 | 16 |
+| Output tokens | 70,110 | 36,661 |
+| Input tokens | 829,626 | 88,477 |
+| Cached input | 579,142 (69.8%) | 24,394 (27.6%) |
+| Uncached input | 250,484 | 64,083 |
+| Lua lines | 78 | 47 |
+
+One live quick case per column. Scouts submit a single typed list with observed
+URLs. The first revision used 34 calls and 24 searches. The tighter quick budget
+kept all eight tracks and cut page fetches from 40 to eight. All eight rendered
+system messages matched. The user messages contained source limits and excluded
+the writing preference. The lighter run yielded 40 observations from 28 URLs,
+including triage, promotion and mentoring. Coverage of seven categories does not
+establish equal recall. Normal and deep modes retain their larger search budgets.
+
+## 03 · Evidence
+
+Reconcile the whole record once. Keep sources attached without asking a model to retype URLs or imposing a word quota on a fact.
