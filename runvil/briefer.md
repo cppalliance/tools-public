@@ -87,8 +87,8 @@ name is enough to proceed.
 1. **Guidance.** Preserve the caller's questions, preferences, and limits.
    Ignore boilerplate like “analyze”. Test assumptions before explaining
    them. Frame opposing claims as the same question, including the neutral
-   possibility where it makes sense. Keep any request to explain why.
-   Leave empty if there is no guidance.
+   possibility where it makes sense. If the caller asks why, preserve
+   that question. Leave empty if there is no guidance.
 
 2. **Entity.** Copy the subject as written, preserving its full name
    and any identifying qualifiers. Do not expand abbreviations,

@@ -417,3 +417,12 @@ message labels, and tool descriptions.
 Read each occurrence of “request” as “the full input”. If that changes the meaning,
 name the specific part instead. For example, “Keep any request to explain why” becomes
 “If the caller asks why, preserve that question.”
+
+After that edit, all seven live “why” cases retained the question. A descriptive
+“How has Harvard changed over time?” stayed descriptive. All 14 earlier intake cases
+followed their expected paths.
+
+Check what the model promises to explain. When asked why a delivery rate had fallen,
+Prepare considered a rise, a fall, and no change, but asked for an explanation only
+if the rate had fallen. Reversing the premise reversed that condition. A balanced
+list of outcomes can still leave the explanation tied to the caller's expectation.
