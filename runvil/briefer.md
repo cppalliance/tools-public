@@ -95,14 +95,18 @@ name is enough to proceed.
    resolve ambiguity, or supply missing information.
 
 ```lua
-local question = "Which subject should I analyze?"
-if not args.text:find("%S") then return question end
 messages:system(prose)
-messages:user(args.text)
+```
 
+**Caller request**
+
+{{ args.text }}
+
+```lua
+messages:user(prose)
 local lib = require("/Lib")
 lib.offer_stop("set_indeterminate", "Ask the caller to identify the subject", nil,
-  function() return question end)
+  function() return "Which subject should I analyze?" end)
 lib.offer("set_web_disallowed", "Call before set_intake if the caller rules out the web, "
   .. "directly or by allowing only other sources.", nil, function()
     var.web_disallowed = true

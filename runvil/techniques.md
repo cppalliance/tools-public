@@ -386,3 +386,24 @@ its succession risk” stopped. “Mercury” continued even after we removed th
 from the model's instructions. An empty message caused a provider rejection during
 testing, so Lua handles blank input directly. Empty and whitespace-only inputs both
 returned the same question in offline tests with zero model calls.
+
+## Put caller input in the prose
+
+The blank-input guard above proved unnecessary. Give the request a label in Markdown
+and let Runvil substitute the caller's text. The label gives the model context even
+when the value is empty.
+
+````markdown
+**Caller request**
+
+{{ args.text }}
+
+```lua
+messages:user(prose)
+```
+````
+
+The journal showed the request in the user message and the parsing instructions in
+the system message. All 14 live intake cases took the expected path. Empty and
+whitespace-only values now reach `set_indeterminate()` like any other missing subject.
+This saves a Lua branch at the cost of one model call for a blank request.
