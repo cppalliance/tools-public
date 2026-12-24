@@ -1251,8 +1251,8 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-One writer can give each example a single home. A required heading
-can turn a question the record cannot answer into speculation.
+One writer can give each example a single home. Ask what connects
+events before treating their sequence as an explanation.
 
 ---
 
@@ -1279,8 +1279,10 @@ For a quick brief, keep the decisive observations.
 
 Develop each example where it explains the most. Explain what it shows.
 Compare interpretations when the evidence supports more than one. Mention a gap only if
-it could change the judgment. Omit The Landscape, Economic Position or
-External Exposure when there is nothing material to say.
+it could change the judgment.
+
+Omit The Landscape, Economic Position or External Exposure when there
+is nothing material to say.
 
 {{ outline }}
 
@@ -1345,7 +1347,7 @@ Use plain hyphens. Prefer a short explanation of a gap to filler.
 - **Executive Summary** - What is the answer? Which observation carries the most weight? What most seriously qualifies it?
 - **The Subject** - What does the subject actually deliver, to whom and at what scale? Who controls the decisions that shape that work? How did the present arrangement arise?
 - **The Landscape** - What alternatives do users have? Where do peers or partners matter? What has changed in the surrounding field?
-- **Structural Assessment** - Which findings explain how the subject works? Where do they reinforce or limit each other? What happened in practice, and how far does it support that explanation? Give each distinct mechanism a descriptive subheading.
+- **Structural Assessment** - Which arrangements best explain the results? Give each a descriptive subheading. What happened in practice? Which observations connect the decision to the outcome? Where do findings reinforce or limit each other? What would distinguish the strongest competing explanation?
 - **Institutional Health** - What does the prognosis rest on? Who has exercised authority when it mattered? How do successors learn the work? What happened when practitioners tried to correct a failure or regain trust?
 - **Economic Position** - Who supplies the resources and who benefits? What sets the cost of sustaining the work? What do comparable periods tell us about the balance between consumption and renewal?
 - **External Exposure** - Who outside the subject can change the terms of access to something it needs? When has that power been used? What alternatives or protections have held up in practice?

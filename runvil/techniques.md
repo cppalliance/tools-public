@@ -784,3 +784,11 @@ Ask who later performed the work and what they delivered. Distinguish
 an offer of training, evidence of participation, an independent result
 and a learner who can now teach others. They answer different questions.
 Check which useful facts the narrower assignment displaces.
+
+## Ask what connects the events
+
+Naming a decision and the event that followed it can make an explanation
+sound complete. Ask which observations connect the two and what would
+distinguish a competing explanation. Inspect subheadings as well as
+the body. A heading can state a cause more strongly than the evidence
+permits.

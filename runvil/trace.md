@@ -1103,6 +1103,35 @@ limit of the causal claim. Check for overstated trends and interactions
 previously rejected during diagnosis. Compare against the single writer
 with the current section questions.
 
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Structural assessment words across four reports | 2439 | 2429 |
+| Model calls | 12 | 15 |
+| Searches | 4 | 3 |
+| Output tokens | 191,109 | 205,432 |
+| Input tokens | 219,044 | 310,827 |
+| Cached input | 31,336 (14.3%) | 129,048 (41.5%) |
+| Uncached input | 187,708 | 181,779 |
+| Lua lines | 28 | 28 |
+
+Reused the same four records, decisions and forecasts from round 35.
+Only writing and review ran live. A first challenger asked for a concrete
+episode for each arrangement. Its narratives were vivid but a forgone
+grant became an observed reduction in liquidity. A committee dispute
+became a “revolt.” It used 16 calls and 199,181 output tokens.
+
+A second version asked what connects a decision to its outcome, and
+what would distinguish the strongest competing account. It separated
+program results from institution-wide finances and identified the
+measurements needed to distinguish pricing power from lost seats.
+The committee report compared two interpretations of the same sequence.
+The foundation review initially proposed 29 edits and had to retry.
+Both variants still depended on the currency of the underlying record.
+
+Keep the second wording. Count the strength of the explanation, not
+the number of episodes. The new structural discussions ranged from
+457 to 747 words. Some became shorter.
+
 ## 41 · Research questions and resource renewal
 
 Replace the long topic inventories with open questions. Check
