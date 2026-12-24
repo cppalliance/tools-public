@@ -327,8 +327,9 @@ In Disambiguate, “Use the available tools to verify the subject” replaced a 
 to run one or two web searches. Lua still offers `web/search` on every run. The model
 can now say that the available sources cannot establish a match.
 
-A live Bloomberg L.P. trial used two searches and confirmed the subject. In separate
-tests we replaced search with a stand-in that returned no matches. The model skipped it
+A live Bloomberg L.P. trial made two search calls and the model confirmed the subject.
+The calls returned no evidence. See [the journal correction](#inspect-what-the-tool-returned).
+In separate tests we replaced search with a stand-in that returned no matches. The model skipped it
 when the caller prohibited the web and when the caller allowed only an unavailable MCP
 server. With web-only guidance it tried four times. The test exposed two distinct
 decisions for Lua to handle as the tool set grows: which tools are available and how
@@ -352,7 +353,8 @@ In 33 intake trials the model called the tool for all five prohibitions and none
 the other 28 requests. “Use only the attached documents” excluded the web. “Do not
 use local files” and “avoid the web if possible” left it available. Two tests with
 the search offer replaced by a marker stopped before reaching it. An unrestricted
-Bloomberg L.P. trial used the real tool and confirmed the subject.
+Bloomberg L.P. trial called the real tool, which returned no evidence.
+See [the journal correction](#inspect-what-the-tool-returned).
 
 The model still has to recognize the restriction. The flag makes the response to
 that decision predictable. It cannot prevent a missed classification.
@@ -426,3 +428,39 @@ Check what the model promises to explain. When asked why a delivery rate had fal
 Prepare considered a rise, a fall, and no change, but asked for an explanation only
 if the rate had fallen. Reversing the premise reversed that condition. A balanced
 list of outcomes can still leave the explanation tied to the caller's expectation.
+
+## Inspect what the tool returned
+
+**Correction to the Bloomberg trials.** We originally counted a search call followed
+by a confirmation as successful verification. All five calls across those two runs
+returned “web_search: the host offers no web search right now”. The model supplied
+the identity anyway. These runs tested tool selection only.
+
+Inspect the tool result in the journal before crediting a verification. An unavailable
+service, a working search with zero matches, and a search with several matches call
+for different responses. Test each condition separately.
+
+## Give the next stage enough to recognize the subject
+
+Disambiguate sends its summary to Plan, Scout, Consolidate, Spot Fill, and Theoretical
+Foundation. A guess in the first summary can look like common knowledge by the fifth
+use. A one-sentence description can distinguish a bus operator from a publisher with
+the same name. A company history adds claims that later researchers must check.
+
+Six controlled cases used identical source text for each version. They covered a
+shared name with and without a clue, an empty result, an unrelated near match, a
+market, and a project with elected maintainers. All three versions made the six
+expected routing decisions. The three accepted subjects averaged 153 words with the
+original instructions, 19 with the shorter version, and about 21 when Principles were
+added to the shorter version. Principles did not improve identification in this sample.
+
+## Check the evidence needed to accept a decision
+
+The proposed Disambiguate asks for one identifying URL and checks it against public
+URLs returned during this stage. With an empty set, no confirmation can succeed.
+The model still judges whether the source supports the identity. An unrelated result
+with a valid URL belongs in the regression cases for that reason.
+
+The proposal made all six expected decisions with controlled results and declined to
+confirm all three subjects when the live search service was unavailable. The original
+confirmed two of those three. Successful live source retrieval remains untested.
