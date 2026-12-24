@@ -260,3 +260,23 @@ still need to adopt the new structure.
 ## 12 · Principles and integration
 
 Remove the presumption of decline from the shared framework. Exercise a fresh request through the full research and diagnosis path.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Decisions retained | 6 reference | 6/6 |
+| Model calls | 2 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 9,043 | 11,166 |
+| Input tokens | 3,692 | 3,294 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 3,692 | 3,294 |
+| Lua lines | 70 | 73 |
+
+The shorter Principles kept all six decisions, with 398 fewer input
+tokens and more reasoning in this sample. The introduction and diagram
+now follow the actual branches. A fresh quick run started with just the
+caller request. Its research prefix will be used for the integrated check.
+
+## 13 · Forecasts and evidence intervals
+
+Revisit synthesis after a real packet produced unsupported financial cutoffs and a claim of repeated losses.

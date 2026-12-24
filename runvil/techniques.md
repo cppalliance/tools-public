@@ -589,3 +589,9 @@ Use the same question with missing, positive and contrary evidence. A
 refuted allegation removes a reason to believe it. Only an independent
 observation can establish that the alternative is true. Keep these results
 separate in both the verdict and the audit.
+
+### Keep the framework neutral about the result
+
+State what to observe and which competing outcomes would matter.
+Remove the expected verdict from the introduction. Recheck the same
+borderline decisions when shared prose changes.

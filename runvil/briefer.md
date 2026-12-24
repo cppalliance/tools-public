@@ -16,51 +16,47 @@ args:
 
 # The Briefer
 
-Every enduring enterprise begins with a live player inventing new social technology, and nearly all of them die the same quiet death: succession fails, the unformalized knowledge that built the place is lost, and a living tradition turns into a monument run by caretakers. Give the Briefer any institution or founding document that claims a future, and it tests the gap between inherited prestige and living capability using Great Founder Theory, industrial organization, and political risk analysis.
+What does the subject accomplish, who can change its course, and what
+evidence would change the verdict? The Briefer combines Great Founder
+Theory, industrial organization and political risk analysis. It tests
+45 core questions and up to five drawn from the subject's domain.
 
-It separates public myth from empirical reality before drawing a single conclusion. Evidence is collected without flattery, anchored in the domain's governing literature, and run across a fifty-point structural battery where every finding must survive an internal adversary and expose who benefits from keeping the dysfunction intact. What holds up becomes the Brief.
-
-Functional institutions are the exception. The Briefer determines whether yours is one.
-
-![The Bismarck Briefer](images/briefer.1.jpg)
+![The Briefer](images/briefer.1.jpg)
 
 ```mermaid
 flowchart TD
-    subgraph Intake
-        direction LR
-        P[Prepare] --> D[Disambiguate] --> PL[Plan]
-    end
-
-    Intake --> R[Research]
-    R -->|Scout fanout| E[Evidence]
-    E -->|Consolidate + Classify| DG[Diagnosis]
-
-    DG -->|fork| CD[Core Diagnosis]
-    DG -->|fork| TF[Theory & Gate]
-    CD --> EB[Evaluate Batch]
-    TF --> EB
-    EB -->|Evaluate + Challenge| DR[Direction]
-
-    DR -->|trajectory fanout| CP[Compounds]
-    CP -->|overlap challenge| DI[Dark Influence]
-    DI -->|MMO fanout + verify| SY[Synthesis]
-    SY -->|verdict + predictions| BR[Brief]
-    BR -->|draft + audit| RV[Review]
-    RV -->|verify + edit| OUT[Final Brief]
+    Prepare --> Disambiguate --> Plan --> Research
+    Research -->|Observations| Evidence
+    Evidence -->|Classify| Diagnosis
+    Diagnosis --> Core[Core tests]
+    Diagnosis --> Domain[Domain tests and gate]
+    Core --> Evaluate
+    Domain --> Evaluate
+    Evaluate --> Challenge --> Direction
+    Direction --> Compounds --> Interests[Dark Influence]
+    Interests --> Synthesis --> Brief --> Review
 ```
 
 ## Principles
 
-Apply these institutional principles across all evaluation, synthesis, and writing. Do not import generic corporate-governance, HR, or management-consulting orthodoxy.
+Use these questions to test explanations. Let the record decide whether
+capability is growing, holding steady, declining or still unknown.
 
-- **Agency over procedure:** Functional institutions are piloted by live players exercising concentrated, owned authority. Unilateral founder control, small staff, absence of term limits, or non-voting stakeholders are not defects by themselves; they become findings only when paired with succession failure, leadership fracture, capital consumption, or declining output. Never treat committees, term limits, or stakeholder voting as default remedies for institutional decay.
-- **Function over form:** Judge an institution by its actual output and survival niche, not its charter, stated mission, or prestige. Formal procedures, reporting, and compliance structures often expand precisely as real capability shrinks.
-- **Vitality over inertia:** High switching costs, legal monopolies, legacy lock-in, and inherited prestige mask decay for decades. Persistence is not health; an institution consuming capital, talent, or legitimacy faster than it renews them is degrading regardless of stable surface metrics.
-- **Owned power over borrowed power:** Authority that an external sovereign, regulator, patron, or platform can revoke is borrowed, not owned. Trace where real veto and ratification power sits, not merely where funding or administrative activity occurs.
-- **Living traditions over documentation:** Critical capability lives in practitioners and apprenticeships, not manuals, bylaws, or policies. When experienced practitioners exit or newcomers fail to rise, the knowledge tradition dies even if the documentation remains intact.
-- **Dual succession:** Survival past founders requires transferring both tacit mastery and the authority to reshape the institution. Authority without mastery produces incompetence; mastery without authority produces paralysis.
-- **Output feedback over compliance outsourcing:** Real self-correction improves core output and retains top practitioners. Outsourcing disciplinary or procedural veto power to external compliance bodies or internal veto fiefdoms adds friction without restoring functional capability.
-- **Defeat reframed as victory:** Declining institutions routinely rebrand retreat, rationing, reduced scope, or lost authority as maturity, virtue, or strategic focus. Test every self-reported success against external outputs.
+- **Function.** What does the subject actually deliver? Compare its claims
+  with output, including changes in scope, quality and who it serves.
+- **Agency.** Who adapts to novel conditions? Look for decisions and their
+  effects. Concentrated control and committees can each work or fail.
+- **Power.** Which decisions belong to the subject? Who can revoke a
+  privilege, withhold an essential input or exercise a veto?
+- **Tradition.** Can new practitioners do the work and teach it in turn?
+  A manual shows what was recorded. Practice shows what was learned.
+- **Succession.** Follow mastery and authority separately. Who can do
+  the work, and who has the power to redirect it?
+- **Correction.** After a failure, did the response improve the outcome?
+  Test both a claimed success and a suspected retreat against results.
+- **Renewal.** Compare resources used with those replenished. Prestige,
+  legal protection and switching costs can keep demand high through
+  either improvement or decline.
 
 ---
 
@@ -790,7 +786,10 @@ if #candidates == 0 then return json.encode(rows) end
 local checked = json.decode(call("../Challenge", {candidates=candidates}))
 local j = 0
 for i, r in ipairs(rows) do
-  if r.basis == "flag" then j=j+1; rows[i]=checked[j] end
+  if r.basis == "flag" then
+    j = j+1
+    rows[i] = checked[j]
+  end
 end
 return json.encode(rows)
 ```
@@ -2032,7 +2031,9 @@ return M
 
 ## Great Founder Theory
 
-This diagnostic battery stands on the shoulders of Samo Burja's [Great Founder Theory](https://samoburja.com/gft/) ([2020 Manuscript, PDF](https://samoburja.com/wp-content/uploads/2020/11/Great_Founder_Theory_by_Samo_Burja_2020_Manuscript.pdf)). Institutions do not run on autopilot, and prestige outlives competence by decades: what separates a living institution from a hollowed-out monument is whether a live player still holds owned power, renews its social technologies, and transfers tacit knowledge before succession fails. Built around Burja's core concepts and fortified with industrial organization economics and political risk analysis, the forty-five tests below dissect any organization that claims to last.
+The core questions draw on Samo Burja's [Great Founder Theory](https://samoburja.com/gft/)
+and its [2020 manuscript](https://samoburja.com/wp-content/uploads/2020/11/Great_Founder_Theory_by_Samo_Burja_2020_Manuscript.pdf).
+The gap in each test marks where a second question might add information.
 
 ![Great Founder Theory](images/briefer.4.jpg)
 
@@ -2064,7 +2065,7 @@ return { clusters = clusters, diagnostics = diagnostics }
 
 ### The Six Clusters
 
-When assigning a winning dynamic diagnostic to a cluster, evaluate the items below in order from top to bottom and stop at the **first** item whose **Test** answers YES (the first six test primary cluster boundaries; the widened tail gives strong technical-artifact, compatibility, or charter diagnostics a deterministic home).
+Use the first cluster that describes the main mechanism.
 
 1. **External Exposure** - What could disrupt the subject from outside? **Test:** Does this test primarily examine forces outside the subject's direct control (states, sanctions, export controls, armed conflict, political constituency, upstream supply nodes, discretionary third-party gatekeepers/platforms, or external reputational contagion)?
 2. **Market Structure** - What does the competitive structure produce? **Test:** Does this test primarily examine competition, pricing, bundling, switching costs, network effects, two-sided markets, scale economics, vertical integration, auctions/bidding, capacity rationing, or technology disruption?
