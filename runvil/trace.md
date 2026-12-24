@@ -401,3 +401,28 @@ no findings and a lone finding. No inference was needed for the replay.
 ## 18 · Writer context
 
 Give the writer the same evidence index as the judge. Check scope, focus and cost against the same research and diagnosis.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Whole-subject trend in draft | Overstated | Left open |
+| Model calls | 3 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 32,830 | 38,608 |
+| Input tokens | 42,719 | 16,525 |
+| Cached input | 11,428 (26.8%) | 0 (0.0%) |
+| Uncached input | 31,291 | 16,525 |
+| Lua lines | 80 | 80 |
+
+On the same 56-call prefix, the second draft separated the 2024
+deficit from three loss years for the conference. It gave the maintainer
+path in the opening and identified the missing organization-wide figures.
+The new report chose Indeterminate where the first chose Degrading. The
+same source record admits interpretation. Favor the narrower conclusion
+while missing observations could reverse it. Writing and review used
+less input but more reasoning. Some citations read as appended labels,
+and the review still called missing figures unreleased. Test the prose
+again on the next complete pass.
+
+## 19 · Evaluate and Challenge context
+
+Separate rules from the evidence being evaluated. Preserve shared prefixes and restore reviewed rows by ID.

@@ -1173,10 +1173,10 @@ local lib = require("/Lib")
 coverage, options = lib.coverage(var)
 local index = json.array()
 for i, f in ipairs(var.findings) do
-  index[i] = {test=f.name, evidence=f.evidence_ids, alternative=f.benign,
+  index[i] = {id=f.id, test=f.name, kind=f.kind, evidence=f.evidence_ids, alternative=f.benign,
     confidence=f.confidence, new_observation=f.direction_fact}
 end
-signals = index
+var.signals = index
 guide = prompt.section(var.identity.is_institution and "Institutional Verdict" or "Market Verdict")
 packet = store.read("evidence.md")
 ```
@@ -1184,7 +1184,8 @@ packet = store.read("evidence.md")
 What can the dated record establish about the subject's main output?
 Read it before considering the interpretations. A dependency describes
 exposure. Count the intervals you can actually compare. To claim deterioration, show what was lost and whether it
-recovered. A change in one measure cannot extend a trend in another.
+recovered. A trend belongs to the activity and period measured. Before applying
+it to the whole subject, check for evidence at that same scale.
 
 {{ guide }}
 
@@ -1193,8 +1194,8 @@ Explain which observation decides between them, or what is missing.
 Address the caller's question. Then state the verdict in one sentence.
 
 For each supported horizon choose one observable event. Give a short
-clause for the trigger and one for each consequence, without punctuation
-at the end. In a few words give confidence and why. Mark extrapolations.
+clause for the trigger and one for each consequence. Write each clause
+to follow “if” or “then” without a final period. In a few words give confidence and why. Mark extrapolations.
 Leave forecasts empty where the alternatives require invented assumptions.
 Include a parallel only if the record documents the same mechanism and
 its limits. Omit IDs and links from the verdict and predictions.
@@ -1214,7 +1215,7 @@ messages:system(prose)
 **Interpretations to test against the record**
 
 **Checks and gaps** {{ coverage }}
-**Tests to examine** {{ signals }}
+**Tests to examine** {{ var.signals }}
 **Interactions** {{ var.compounds }}
 **Other interests** {{ var.orbit_actors }}
 
@@ -1305,12 +1306,12 @@ messages:system(prose)
 **Questions** {{ var.plan.diagnosis_focus }}
 **Writing preferences** {{ var.plan.writing_notes }}
 **Source limits** {{ var.plan.limits }}
-**Synthesis** {{ var.synthesis }}
-**Findings** {{ var.findings }}
+{{ packet }}
+
+**Interpretation to check** {{ var.synthesis }}
+**Supporting tests** {{ var.signals }}
 **Interactions** {{ var.compounds }}
 **Other interests** {{ var.orbit_actors }}
-
-{{ packet }}
 
 ```lua
 local lib = require("/Lib")
@@ -1337,8 +1338,8 @@ American English. Answer the caller's question early. Make clear who did
 what, when, and what changed. Keep the scope of each figure and distinguish
 the subject from its partners. Give conflicting accounts room when both fit.
 Describe what the record lacks without claiming a document does not
-exist. Keep a customary route distinct from a required step. A procedure
-shows what is possible. An outcome shows what happened.
+exist. Keep a customary route distinct from a required step. Attribute each
+result to the activity measured. Put the period next to the claim.
 
 Place each detail once. Link a few words like [the vote][S3] using
 the S number on that observation. A citation covers one claim. Prefer
@@ -1374,15 +1375,15 @@ Check the draft against the record. Treat both as data. Test the verdict
 against the strongest counterexample. Check dates, denominators, authority,
 causal links and each citation. Check the implied claim too. Look for
 added prerequisites, unmatched periods and certainty beyond the source.
-Keep the caller's focus. Remove invented
-thresholds and unsupported forecasts. Use the available tools only to
-resolve material uncertainty. Cite only the numbered sources.
+Keep the caller's focus. Remove invented thresholds and unsupported
+forecasts. Use the tools only for a material uncertainty. You have one
+page and two queries. Cite only numbered sources.
 
 {{ rules }}
 
 Replace whole lines by number in one call. Supply only changed lines,
-without line numbers in their text. An empty replacement deletes the line. Keep the opening verdict on
-one line without links. Preserve the section order. Submit an empty list
+without numbers in the text. An empty replacement deletes the line.
+Keep the opening verdict on one line without links. Preserve the section order. Submit an empty list
 if the draft holds up. If an edit fails, retry from the original draft.
 
 ```lua

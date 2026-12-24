@@ -628,3 +628,10 @@ the number. Check that the summary still names them after compression.
 An apparently redundant conversion may encode a real distinction. Here
 a list of nine routing rules had only six unique destinations. Check the
 mapping and replay the next handoff before deleting the conversion.
+
+### Carry the evidence index through writing
+
+A careful synthesis can be undone if the writer receives the original
+speculative explanations again. Share the same evidence index, including
+credible competing readings, with the writer. Inspect the first draft
+as well as the edited copy.
