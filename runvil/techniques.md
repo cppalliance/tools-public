@@ -595,3 +595,11 @@ separate in both the verdict and the audit.
 State what to observe and which competing outcomes would matter.
 Remove the expected verdict from the introduction. Recheck the same
 borderline decisions when shared prose changes.
+
+### Remove repeated interpretations before judging the whole
+
+When several tests share one event, prose summaries can make it sound
+like multiple observations. Give the final judge the record, an index
+of tests, their source IDs, credible alternatives and genuinely new
+observations. Compare the verdict against the same packet with full
+summaries. Check especially whether a single interval grew into a trend.

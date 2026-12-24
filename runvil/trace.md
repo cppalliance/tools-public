@@ -280,3 +280,28 @@ caller request. Its research prefix will be used for the integrated check.
 ## 13 · Forecasts and evidence intervals
 
 Revisit synthesis after a real packet produced unsupported financial cutoffs and a claim of repeated losses.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Unsupported extended trend | Yes | No |
+| Model calls | 1 | 1 |
+| Searches | 0 | 0 |
+| Output tokens | 5,213 | 8,384 |
+| Input tokens | 10,119 | 7,266 |
+| Cached input | N/A | N/A |
+| Uncached input | 10,119 | 7,266 |
+| Lua lines | 32 | 40 |
+
+The first forecast invented financial cutoffs. Even after splitting
+predictions into clauses and asking for a dated comparison, the model called
+one year's observed drawdown a multiyear financial trend. Repeated diagnoses
+had carried the same claim forward. Holding the record fixed, I replaced the
+repeated assertions with the question, evidence IDs, confidence, alternatives
+and new observations. The next verdict was Indeterminate and named the
+missing post-2024 comparison. It still answered the maintainer question.
+The table compares these last two calls. It cost more reasoning to abstain.
+A forecast remains a conditional inference, never a sourced fact.
+
+## 14 · Brief and source references
+
+Give the caller’s question more space in quick mode. Make citations selectable by ID and keep the draft separate from fixed metadata.
