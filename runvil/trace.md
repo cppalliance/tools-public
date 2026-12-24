@@ -1359,13 +1359,58 @@ count as fresh investigations.
 Canceled before launch. The four pairs in round 35 used separate
 research. Only the earlier writer comparison held the record fixed.
 
-### Where the session stopped
+## Closing assessment
 
-29 full reports from fresh runs used 2,292 model calls across prompt
-versions, including the four initial diagnostic reports. Seven other
-attempts failed and four were canceled on request. Exclude the twelve
-recovered reports, three resumed or repaired reports and the filing
-check from the fresh count.
+The clearest gains were in how the reports explain their conclusions
+and how we can test those conclusions. I would use Briefer to understand
+an institution and identify what to investigate next. I would still
+check the observation that decides the verdict before relying on it.
+
+### What improved
+
+**Simplicity.** The prompt went from 3,571 lines to 2,201. Lua fell
+from 2,158 lines to 933, a 57% reduction. Lua still
+accounts for 42.4% of the prompt, well above the 10–15% goal. The most
+useful simplifications gave the model a clearer question and left Lua
+with something it could verify, such as whether a citation resolves
+to the source the writer was given.
+
+**Writing.** On the same Bloomberg record, both models explained how
+a licensing change shifted costs once the outline asked what each
+section should establish. The earlier outline had hidden that exposure.
+Across seven comparable full runs, median length rose from 2,133 to
+2,863 words without a length target. Calls and searches barely changed,
+although output tokens rose about 5% (rounds 31 and 35).
+
+**Coherence.** Seven parallel writers gave individual mechanisms more
+space, but both reports repeated one price increase six times. A single
+writer covered the same six key issues and mentioned the increase once
+or twice. Parallel writing saved no elapsed time in this test. Keep one
+writer unless a larger record shows that important evidence gets lost
+in the middle (round 32).
+
+### Where confidence runs ahead of evidence
+
+The most useful test was to change one observation and see whether
+the verdict followed it. In round 37, the revised question led both
+models to leave skill transfer open when the record showed only
+retention and training.
+In a fresh report, a future internship posting still passed for
+evidence of learning already under way (round 39).
+
+The opposite problem arose when the researchers missed a later filing.
+Adding that one observation to the foundation record changed Hydrogen's
+verdict from Degrading to Functional (round 42). The rebound challenged
+the claim of continuing losses. Its durability remained open. This is
+why source discovery and judgment need separate tests.
+
+### Model choice and limits
+
+In round 35, Hydrogen averaged 13.8 minutes per report and Carbon 28.4.
+Carbon made the missing evidence of skill transfer clearer for Adobe.
+Hydrogen was more cautious about the unresolved WG21 ballot. I'd use
+Hydrogen for routine runs at these defaults. Four independently
+researched pairs give little basis for ranking accuracy.
 
 The roles and research depth matched in round 35. Provider defaults
 differed. The installed adapter omitted `thinkingLevel`. The
@@ -1375,7 +1420,15 @@ lists HIGH by default and the
 lists MEDIUM. No equal-level experiment ran. Any future comparison
 should record the effective level alongside the model and research depth.
 
-At the stop the prompt had 933 Lua lines in 2,201 lines (42.4%).
-The target of 10–15% remains open. The best evidence of improvement
-is the controlled writer experiment in rounds 31–32. The clearest
-remaining risk is overconfident inference from an incomplete record.
+### Where the session stopped
+
+29 full reports from fresh runs used 2,292 model calls across prompt
+versions, including the four initial diagnostic reports. Seven other
+attempts failed and four were canceled on request. Exclude the twelve
+recovered reports, three resumed or repaired reports and the filing
+check from the fresh count.
+
+The final review repair worked on two recorded drafts. The combined
+revision still needs a fresh run from intake through review. The first
+question to revisit is whether the report can name the observation
+that supports each part of its verdict and leave the rest open.
