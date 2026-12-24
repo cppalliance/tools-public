@@ -545,3 +545,10 @@ worker's actual message and make sure the writer is not the only one who sees th
 One product can fit a category that the whole subject does not. Ask which
 activity drives the main output. Test the distinction on a mixed case and
 test abstention on a record with no discriminating fact.
+
+### Exercise partial success
+
+Pair a demonstrated capability with a missing prerequisite. Ask what the
+evidence establishes for each part of a test. A smaller batch count can
+still cost more reasoning tokens, so record both. When batching, require
+one decision per supplied ID and restore source order before joining.

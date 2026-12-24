@@ -106,3 +106,28 @@ sorted URL keys for stable input.
 ## 05 · Evaluate and Challenge
 
 Reduce repeated readings of the same evidence. Test whether the reviewer can separate a supported finding, partial success and an unanswered question.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Succession supported? | Claimed yes | Unresolved |
+| Model calls | 8 | 2 |
+| Searches | 0 | 0 |
+| Output tokens | 10,156 | 13,080 |
+| Input tokens | 12,425 | 3,677 |
+| Cached input | 0 (0.0%) | 0 (0.0%) |
+| Uncached input | 12,425 | 3,677 |
+| Lua lines | 112 | 86 |
+
+Six fixed tests used five workshop observations. The first batch repeated
+the old false positive. Apprentices ran repairs, yet the founder stayed in
+office. Asking for every essential part of the test corrected succession both
+with and without Principles. Both kept the lease and supply exposures. With
+Principles, the model still inferred a healthy pipeline without three-year
+retention data. Without them it abstained, at 18,351 output tokens. Keep the
+framework and revisit the test wording. The two-call version used more output
+than the baseline, largely reasoning. The table charges the shared ID check
+here. A missing or duplicate decision cannot silently shift the batch.
+
+## 06 · Diagnosis and domain tests
+
+Run every core question. Discover additional rules independently, keep their sources intact and check that each result comes back to its own question.
