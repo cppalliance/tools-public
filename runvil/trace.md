@@ -457,3 +457,27 @@ lease can end faster than a move, and a reporter speculates about regulation.
 Check tests 4, 5, 15, 25, 37 and 45. Only the lease and supply exposures
 should survive. The live case asks for a quick brief on the Python Software
 Foundation with an emphasis on how maintainers earn responsibility.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Core outcomes reconciled | 45/45 | 45/45 |
+| Model calls | 59 | 59 |
+| Searches | 24 | 24 |
+| Output tokens | 314,277 | 306,014 |
+| Input tokens | 293,592 | 301,611 |
+| Cached input | 74,929 (25.5%) | 65,206 (21.6%) |
+| Uncached input | 218,663 | 236,405 |
+| Lua lines | 942 | 942 |
+
+Both integrated reports answered the maintainer question and left the
+institutional prognosis open. For the new run, 33 research calls replayed
+and 26 calls ran live. All 50 decisions matched their input IDs. All ten
+flagged claims received a challenge. Seven core and one additional finding
+survived. No feedback loop passed, so actor research correctly skipped.
+The 21 rendered links matched visible sources. The verdict matched its
+metadata. This sample had 11 fetched pages. Reusing research fixes the
+packet but permits new domain and trajectory observations.
+
+## 21 · Citation boundaries
+
+Test malformed references and verify that the final edit cannot introduce an unknown source marker or a pasted URL.

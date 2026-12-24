@@ -1180,9 +1180,10 @@ packet = store.read("evidence.md")
 
 What can the dated record establish about the subject's main output?
 Read it before considering the interpretations. A dependency describes
-exposure. Count the intervals you can actually compare. To claim deterioration, show what was lost and whether it
-recovered. A trend belongs to the activity and period measured. Before applying
-it to the whole subject, check for evidence at that same scale.
+exposure. Count the intervals you can actually compare. To claim
+deterioration, show what was lost and whether it recovered. A trend
+belongs to the activity and period measured. Before applying it to the
+whole subject, check for evidence at that same scale.
 
 {{ guide }}
 
@@ -1192,7 +1193,8 @@ Address the caller's question. Then state the verdict in one sentence.
 
 For each supported horizon choose one observable event. Give a short
 clause for the trigger and one for each consequence. Write each clause
-to follow “if” or “then” without a final period. In a few words give confidence and why. Mark extrapolations.
+to follow “if” or “then” without a final period. In a few words give
+confidence and why. Mark extrapolations.
 Leave forecasts empty where the alternatives require invented assumptions.
 Include a parallel only if the record documents the same mechanism and
 its limits. Omit IDs and links from the verdict and predictions.
@@ -1288,7 +1290,8 @@ Write only the body in Markdown. Use these exact level-two headings in
 order. The title, verdict, predictions and audit are supplied separately.
 For a quick brief aim for 400 words divided among the sections. Give the
 caller's question the most space. Let the verdict govern the reading
-of the findings, including what remains unknown.
+of the findings, including what remains unknown. Cut incidental facts
+before compressing several claims into a sentence.
 
 {{ outline }}
 
@@ -1339,8 +1342,9 @@ exist. Keep a customary route distinct from a required step. Attribute each
 result to the activity measured. Put the period next to the claim.
 
 Place each detail once. Link a few words like [the vote][S3] using
-the S number on that observation. A citation covers one claim. Prefer
-the primary source. Use each source once and at most two links per
+the S number on that observation. The linked words must belong in the
+sentence even without a link.
+Prefer the primary source. Use each source once and at most two links per
 sentence. Omit raw URLs, evidence numbers and unsupported claims.
 
 Keep sentences short. Use tables for comparisons and lists for sequences.
