@@ -407,3 +407,13 @@ The journal showed the request in the user message and the parsing instructions 
 the system message. All 14 live intake cases took the expected path. Empty and
 whitespace-only values now reach `set_indeterminate()` like any other missing subject.
 This saves a Lua branch at the cost of one model call for a blank request.
+
+## Give each term one job
+
+In Prepare, the caller supplies the request. The request is the full input. Guidance
+is what the model extracts alongside the subject. Use the same names in the prose,
+message labels, and tool descriptions.
+
+Read each occurrence of “request” as “the full input”. If that changes the meaning,
+name the specific part instead. For example, “Keep any request to explain why” becomes
+“If the caller asks why, preserve that question.”
