@@ -817,3 +817,13 @@ reverses the earlier result.” Each supports a different conclusion.
 When an independent check finds a missing observation, keep the old
 report. Rerun the analysis on the same record plus that observation,
 then test discovery separately without giving away the answer.
+
+## Check whether a correction can fit through the tool
+
+A validator can give accurate feedback the editor has no way to act
+on. Count the required edits against the tool's capacity. When the
+writer repeats a known mapping, remove exact copies before review and
+keep rejecting disagreements. Replay the failure with one changed key.
+
+A high cache hit rate on repeated failed attempts is a cost signal.
+Check completed work before interpreting reuse.

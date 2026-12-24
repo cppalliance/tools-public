@@ -1251,8 +1251,8 @@ institutional labels. Say when the evidence cannot establish a trend.
 
 ## Brief
 
-One writer can give each example a single home. Ask what connects
-events before treating their sequence as an explanation.
+The writer may repeat the source map as Markdown definitions. Drop
+exact copies before review. A conflicting destination still needs a check.
 
 ---
 
@@ -1312,7 +1312,9 @@ var.links = links
 store.write("record.md", record)
 messages:user(record)
 models.loop(models.get("creative"))
-local body = messages[#messages].content
+local body = messages[#messages].content:gsub("\n%[(S%d+)%]:[ \t]+([^\n]+)", function(key, url)
+  if links[key] == url then return "" end
+end)
 local parts = {"**Verdict:** "..var.synthesis.verdict, body}
 local predictions = lib.render_predictions(var.synthesis)
 if predictions ~= "" then
@@ -1338,7 +1340,8 @@ Place each detail once. Link a few words like [the vote][S3] using
 the S number on that observation. The linked words must belong in the
 sentence even without a link.
 Prefer the primary source. Use each source once and at most two links per
-sentence. Omit raw URLs, evidence numbers and unsupported claims.
+sentence. The renderer supplies the URLs. Omit reference definitions,
+evidence numbers and unsupported claims.
 
 Keep sentences short. Use tables for comparisons and lists for sequences.
 Use plain hyphens. Prefer a short explanation of a gap to filler.

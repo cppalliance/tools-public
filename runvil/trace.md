@@ -1248,3 +1248,36 @@ Recover two blocked reviews without relaxing source identity. Both
 writers supplied valid inline source keys and repeated them as Markdown
 definitions. Verify that removing only exact copies fixes the retry loop.
 Recheck the recorded drafts offline before paying for another review.
+
+| Metric | Current | Recommended |
+| --- | ---: | ---: |
+| Reviews completed | 0/2 | 2/2 |
+| Model calls | 56 | 5 |
+| Searches | 0 | 2 |
+| Output tokens | 182,099 | 45,732 |
+| Input tokens | 4,379,111 | 107,907 |
+| Cached input | 3,990,383 (91.1%) | 37,497 (34.7%) |
+| Uncached input | 388,728 | 70,410 |
+| Lua lines | 29 | 31 |
+
+The two old reviews hit the 28-call limit. The writer supplied 40
+and 47 correct inline keys plus their Markdown definitions. Deleting those
+definitions exceeded the 20-line edit limit. Repeated validation sent
+millions of tokens back through the model for no useful result.
+
+Ask for inline references alone. Strip a definition before review only
+if both its key and URL match the writer's source map. On the two frozen
+drafts, all 87 definitions matched, the rest of each draft was unchanged,
+and the validator still rejected a mismatched URL. The normal heading,
+source, edit and audit checks passed. Both new reviews completed live
+on Carbon in four calls and one, retaining 40 and 47 unique links. The
+first used two searches. The table covers Review only. The comparison
+uses the original committee review and a foundation review resumed at
+that stage. These are recovered results, excluded from fresh timings.
+
+## 46 · Full runs with the source and review fixes
+
+Test the combined prompt on both models. Check review completion,
+citation identity, whether dates and roles still support the verdict,
+and whether shortening the outline preserved coverage. Keep the
+unassisted reports separate from repaired drafts.
