@@ -2448,3 +2448,85 @@ The reviewer recommended Indeterminate. Test that decision against
 a genuine persistent decline and a recovery. The strongest remaining
 source problems include a missed injunction at Adobe, a discarded
 NVIDIA filing date and a lost cutoff for Anthropic commitments.
+
+## 83 · Can Brief dispense with the detailed supporting tests?
+
+Remove the repeated list of analyst judgments from Brief and Review.
+Hold evidence and analysis files fixed and inspect both the case and
+the strongest evidence against it.
+
+| Metric | Current | Omit supporting tests |
+| --- | ---: | ---: |
+| Unchanged verdicts / reports with a question | 4 / 4 | 4 / 4 |
+| Reviewers preferring this arm on three pairs | 2 | 0 |
+| Model inferences | 8 | 8 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 188,121 | 180,893 |
+| Input tokens | 120,992 | 101,934 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0.94% | 11.16% |
+| Uncached input | 119,860 | 90,562 |
+| Lua lines | 1,197 | unchanged |
+
+In `24-signals` all four analysis and evidence files matched and the
+writing records differed by just that one list. The three reviewers
+could see the arm labels. They narrowly preferred the control for Apple
+and Microsoft and tied Anthropic. The shorter version improved some
+qualifications but introduced a wrong Apple sales-channel majority,
+overstated authority at Microsoft and misattributed secondary shares.
+Both Bloomberg reports combined the two regulated venues. Keep the
+supporting tests. The 15.8% input reduction was real. The additional
+cache difference has no established cause.
+
+## 84 · Seek the cash flow statement first
+
+Test whether naming the record before the figures helps the Scout
+find both cash from operations and cash spent on long-lived assets.
+For a charity, compare total revenue with total expenses.
+
+| Metric | New control | Statement first |
+| --- | ---: | ---: |
+| Same-period financial pairs | 1/4 | 3/4 |
+| Model inferences | 17 | 18 |
+| Searches / fetches | 17 / 7 | 17 / 7 |
+| Output tokens | 33,520 | 32,084 |
+| Input tokens | 103,002 | 115,444 |
+| Full preceding message prefix retained | 13/13 | 14/14 |
+| Cached input / total | 49.59% | 50.23% |
+| Uncached input | 51,920 | 57,452 |
+| Lua lines in worker probe | 517 | 517 |
+
+`25-statements` used fresh searches. Only the control found the rounded
+Alliance revenue and expense figures. Only the candidate returned
+matched pairs for the three businesses. Compare the cash statements
+in [Apple's annual report](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm),
+[Microsoft's annual report](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)
+and [Anthropic's prospectus](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm).
+Microsoft returned the annual pair and only one of the latest quarterly
+figures. Finding figures does not guarantee that all were in the retrieved
+excerpts or will survive verification. Test those boundaries before adoption.
+
+## 85 · Can Audit salvage the valid part of a supplement?
+
+Keep the NVIDIA filing date while removing two unsupported qualifiers.
+Check full proposal groups on three subjects.
+
+| Metric | Current Audit | Allow shortening |
+| --- | ---: | ---: |
+| Completed groups | 3/3 | 0/3 |
+| Accepted proposals | 158/168 | No decisions |
+| Model inferences | 3 | 3 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 56,899 | 196,620 |
+| Input tokens | 172,682 | 172,925 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 64.02% | 0% |
+| Uncached input | 62,135 | 172,925 |
+| Lua lines in replay copies | 1,197 | 1,205 |
+
+In `26-supplements`, start immediately before Audit. All three candidate
+calls hit the output limit with no usable result. The controls completed
+and NVIDIA again lost the [December 9 filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm)
+because the same proposal added a claim about the extension and one
+about restatement. Keep the two-field audit. Try the existing verification
+worker on the few supplemental observations alone.
