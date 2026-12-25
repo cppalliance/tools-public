@@ -845,3 +845,57 @@ Check the tool schema and report renderer as well as the prose. Asking for dispr
 Ask the reviewer to locate the year, measure and value together. When a page is blocked, name exactly what must come out of the report. Remove unsupported precision and every dependent trend, including claims in the summary and forecasts. Keep separately supported facts. In a second pass, give the reviewer a verified source extract and test whether it can restore the lost information. Score omission and recovery separately.
 
 Compare the live suffix of each replay. A replay's usage summary can include the inherited work. Count new calls after the replay cutoff and charge a shared parent only once.
+
+## Put the breakpoint in the debugger
+
+A request to rerun one section can quietly add an input format, a set of
+jump targets and a second way to initialize every later section. First
+save an ordinary run with a journal. Pause before the consumer with
+`--stop-before`. For an edit, replay the parent with `--until-before`
+at the earliest changed section and pass the edited prompt. Use a fresh
+child for each comparison.
+
+Check the boundary with an offline probe. Compare the stored bytes and
+have the edited section return one value from shared state and one count.
+Round 61 recovered a subject and 47 outcomes this way. If the earlier
+requests have changed, move the boundary back. An independent input
+format is useful when a caller actually needs to import outside material.
+
+## Keep the benchmark independent of the packet
+
+An automated audit can drop a false statement for the wrong reason. It
+can also drop a true clause along with a doubtful one. Save the proposed
+statement, observation IDs, passages, decision and reason. Give accepted
+facts their own numbers and keep the link to the proposal. A review of
+proposal 20 might refer to accepted fact 9.
+
+Have a second reader look for missing evidence as well as mistakes in
+the surviving facts. Save those checks separately, keyed to the snapshot
+and proposal. Score support, recovery and the reason for rejection.
+Check that no answer from the benchmark entered the model's input.
+
+## Attach each date to a verb
+
+A source can describe a September decision in a November article.
+Ask which event the date modifies. Check the finished sentence by
+substituting a different publication month while holding the decision
+date fixed. If the decision changes too, the wording confused two events.
+
+Try the same case with the publication date removed. “We could not date
+the decision” describes an assessment. “The minutes were undated”
+requires evidence about the document. Compare the draft with the final
+edits. In round 60 the last reader introduced the stronger claim.
+
+## Locate the missing link in a favorable verdict
+
+A payroll record establishes employment. An author credit establishes
+who did the work. To attribute that work to a particular program, look
+for evidence that connects the person, work and funding. Test the case
+again with a delivered result but no employment link, then with the
+link but no result.
+
+Check two claims separately when continuity depends on skill transfer
+and renewal. Who took over which work and delivered what? Over the same
+period and scope, what resources remained after sustaining it? Include a
+positive control with evidence for both, so a reviewer cannot pass by
+withholding every verdict.

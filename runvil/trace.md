@@ -1460,3 +1460,287 @@ Using the same V5 draft, the two recorded Review attempts sent identical opening
 ### Locate the first unsupported join
 
 On the original Alliance record, Scout 0.2 received an undated $5,847,914 search excerpt at record 223. Its finding at 1,038 grouped that amount with 2025 expenses. Consolidate 0.10 attached fiscal 2025 to the group at 1,578. Classify repeated that assignment at 1,855. Check the period where the figure first enters the evidence packet. Later agreement between summaries is not independent evidence.
+
+## 52 · Can the public Briefer support its verdicts?
+
+Establish a nine-subject baseline and separate a working link from support for the claim.
+
+| Metric | Probe | Nine completed paths | Extra attempts |
+| --- | ---: | ---: | ---: |
+| Result | 5 roles checked | 6/9 finished first pass | 3 recoveries plus ambiguity and failed drafts |
+| Model inferences | 2 | 623 | 121 |
+| Searches / fetches | 0 / 0 | 461 / 183 | 2 / 0 |
+| Output tokens | 299 | 3,419,107 | 373,342 |
+| Input tokens | 9,197 | 5,467,670 | 8,914,858 |
+| Within-section prefix reuse | unmeasured | 316/325 continuations preserved | unmeasured |
+| Cached input / total | 0% | 37.52% | 93.49% |
+| Uncached input | 9,197 | 3,416,211 | 580,574 |
+| Lua lines | 14 | 933 | 933 |
+
+25 December 2026. Backfill from the saved journals on `master` at `67f1df5`.
+Resume the public [Briefer](briefer.md), last changed in `ee89c7f`.
+Its baseline SHA-256 begins `461577852162` (933 of 2,201 lines in Lua).
+Round 51 evaluated another copy. Local artifacts for these rounds are in
+`reports/_runs/` under the directory names below. Only the notes belong in Git.
+
+Unless specified, totals use native Gemini 4 Hydrogen, HIGH thinking and
+1,048,576 tokens of context for every role. At most five reports ran together.
+Count live model calls and executed web tools, including retries. Fetches include
+blocked responses. Replayed answers contribute no new usage. Cache percentages
+are token-weighted. A dash means unmeasured. Lua counts cover the tested file.
+The probe checked configuration without filling the context window.
+
+In `08-hydrogen-high`, Apple needed clarification to Apple Inc. Apple and NVIDIA
+repeated draft sections. Anthropic left 26 bare references and 28 on a second try.
+Replaying from Brief recovered all three. The extra column charges the discarded
+work. The eight mixed reports covered Apple, NVIDIA, the C++ Alliance, Bloomberg,
+Adobe, Bitcoin Core developers, OpenAI and Microsoft. Reviewers rated Anthropic
+unreliable because it assigned another company's projected deficits to the subject.
+
+All 445 distinct links counted per report occurred in the returned material.
+Independent reviewers selected 74 consequential claims, including suspected
+errors. They found 30 supported, 20 qualified, 14 contradicted and 10 unresolved.
+The selection cannot estimate overall accuracy. Of nine continuations that lost
+the leading blank pair, none hit cache. A high hit rate on a failed loop rewards
+repetition. Compare successful paths and report the failed work separately.
+
+## 53 · Can Review finish within its edit limit?
+
+Repair repeated sections and bare link labels while leaving clean drafts alone.
+
+| Metric | Original Review | Revised Review |
+| --- | ---: | ---: |
+| Same five drafts completed | 2/5 | 5/5 |
+| Model inferences | 88 | 9 |
+| Searches / fetches | 0 / 2 | 6 / 2 |
+| Output tokens | 232,328 | 122,406 |
+| Input tokens | 6,694,635 | 197,393 |
+| Within-section prefix reuse | — | — |
+| Cached input / total | 93.48% | 26.42% |
+| Uncached input | 436,169 | 145,240 |
+| Lua lines | 933 | 960 |
+
+`09-evidence-review/review` replayed Review on the Alliance, Anthropic, Apple Inc.,
+Bloomberg and NVIDIA. The repair retained a complete body and gave bare source
+labels temporary anchor text before the model spent its 20 edits. Offline checks
+matched the three repaired drafts and preserved the six controls. The Bloomberg
+verdict still credited operational continuity as proof of renewal. Finishing
+a review and supporting a verdict require different tests.
+
+## 54 · Check each observation before combining it
+
+Prevent false attribution without discarding a supported amount or event.
+
+| Metric | Combined editor | Batches of eight, then editor |
+| --- | ---: | ---: |
+| Three targeted misleading claims retained | 3/3 | 0/3 |
+| Consolidated facts across five cases | 219 | 217 |
+| Model inferences | 31 | 153 |
+| Searches / fetches | 20 / 10 | 10 / 66 |
+| Output tokens | 145,880 | 977,189 |
+| Input tokens | 1,044,622 | 1,274,337 |
+| Within-section prefix reuse | — | — |
+| Cached input / total | 73.57% | 45.05% |
+| Uncached input | 276,112 | 700,261 |
+| Lua lines in fixture | 991 | 1,038 |
+
+`09-evidence-review/{matched,checked}` used identical archived Scout proposals
+and their source returns for the Alliance, Anthropic, Apple, NVIDIA and OpenAI.
+New lookups were live. Apple and OpenAI hit output limits. The second column
+includes the two failed attempts (37 calls). Of 320 proposals, 93 survived as
+written, 198 were narrowed and 29 omitted.
+
+The checks removed a quotation assigned to the bylined author, deficits assigned
+to the wrong company and a planning assumption treated as realized volume.
+They lost an NVIDIA shipment update and did not recover the quotation's speaker.
+Try checking consequential or ambiguous claims selectively. Count recovery as
+well as deletion, and retain the reason for every rejection.
+
+## 55 · Can a reader recover a fiscal year from the rows?
+
+Keep valid pairs and remove only the unsupported part of a mixed claim.
+
+| Metric | Supplied 2024 and 2025 rows |
+| --- | ---: |
+| Expected decisions | 4/4 |
+| Model inferences | 2 |
+| Searches / fetches | 0 / 1 blocked |
+| Output / input tokens | 3,834 / 3,741 |
+| Within-section prefix reuse | — |
+| Cached input / total | 0% |
+| Uncached input | 3,741 |
+| Lua lines in fixture | 442 |
+
+In `09-evidence-review/recovery`, the verifier kept both correct annual pairs,
+kept the valid expense from a mixed-year pair and rejected net income as a cash
+balance. The page returned HTTP 403. Supplying the rows tested interpretation.
+Discovery of those rows remained open.
+
+## 56 · What does a historical observation establish today?
+
+Preserve dates and denominators when turning facts into a market description.
+
+| Metric | Original Classify | Revised Classify |
+| --- | ---: | ---: |
+| Target overstatements avoided | 0/2 | 2/2 |
+| Model inferences | 2 | 2 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 7,931 | 15,944 |
+| Input tokens | 14,584 | 14,682 |
+| Within-section prefix reuse | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 14,584 | 14,682 |
+| Lua lines in fixture | 1,038 | 1,038 |
+
+`09-evidence-review/classification` replayed the two checked packets. The
+OpenAI overview stopped listing Sora as a current service. The retirement notice
+was still missing. Apple no longer extrapolated retention across users from
+buyer surveys. It also changed the market structure to unknown. Check whether
+this caution survives writing before treating the change as a report improvement.
+
+## 57 · What survives a fresh search?
+
+Check the revised research and review together on the same five subjects. Retain
+independent evidence for leadership and performance.
+
+| Metric | Earlier completed paths | Revised completed paths |
+| --- | ---: | ---: |
+| Reports completed without recovery | 2/5 | 4/5 |
+| Model inferences | 342 | 414 |
+| Searches / fetches | 252 / 102 | 253 / 139 |
+| Output tokens | 1,872,437 | 2,292,858 |
+| Input tokens | 2,929,103 | 3,326,785 |
+| Within-section prefix reuse | — | — |
+| Cached input / total | 37.01% | 35.81% |
+| Uncached input | 1,845,125 | 2,135,550 |
+| Lua lines | 933 | 1,040 to 1,049 |
+
+`09-evidence-review/fresh` compared the Alliance, Anthropic, Apple, Bloomberg
+and NVIDIA. The columns charge shared work once per completed report. The
+earlier discarded drafts are in round 52. The failed NVIDIA verification
+added 18 calls, eight fetches, 148,831 input (55,504 cached) and 171,518
+output tokens beyond the right column. Its replay reused 38 calls of research.
+When one batch failed again, retrying it alone recovered the report. A three-batch
+offline test also completed with a simulated first failure in the middle batch.
+
+Fresh searches and several edits changed together. Output rose 22.5%. Verify
+alone accounted for 91 calls and 602,019 output tokens on the completed paths.
+The Alliance and Anthropic avoided the earlier attribution errors. The Alliance
+still lacked financial history. Bloomberg improved its verdict but missed the
+chair date. Apple again treated buyer composition as retention. NVIDIA dated
+a board action by the announcement. A single fresh run never exercised all the
+later changes in `integrated.md` (1,053 Lua lines of 2,415).
+
+## 58 · What would justify a Functional verdict?
+
+Distinguish operating continuity from evidence that the institution replenishes
+resources and transfers skilled work.
+
+| Metric | Two original drafts, first verdict test | Three fresh drafts, missing-data rule | Four stricter reviews |
+| --- | ---: | ---: | ---: |
+| Functional verdicts | 1/2 | 1/3 | 1/4 |
+| Model inferences | 7 | 9 | 12 |
+| Searches / fetches | 4 / 2 | 5 / 3 | 8 / 3 |
+| Output tokens | 47,112 | 76,047 | 126,041 |
+| Input tokens | 161,508 | 208,757 | 321,168 |
+| Within-section prefix reuse | — | — | — |
+| Cached input / total | 64.94% | 57.00% | 56.68% |
+| Uncached input | 56,618 | 89,773 | 139,140 |
+| Lua lines | 993 | 1,040 | 999 or 1,044 |
+
+These are separate Review replay rounds with overlapping cases, not a ranking
+by verdict frequency. Compare the same draft within each pair.
+
+1. `gate-test` changed Bloomberg to Indeterminate but asserted a lack of public
+   accounts. Microsoft remained Functional.
+2. `absence` left the Alliance and Bloomberg open. Anthropic marked missing values
+   unverified but treated hiring and operating cash flow as enough for Functional.
+3. `strict` asked for the work transferred, its result and the resources left
+   after sustaining operations. On identical Review inputs, Anthropic and Microsoft
+   each moved to Indeterminate. Bloomberg stayed open. Apple retained Functional,
+   with weak support for attributing annual results to the new CEO.
+
+The stronger test changed how the same facts were judged. None of these
+replays establishes deterioration. Test a clean positive case as well as a case
+with a missing premise before tightening the rule again.
+
+## 59 · Can we freeze evidence and still change the diagnosis?
+
+Separate the dated record from market classification, diagnostics and writing.
+Reproduce the same inputs without another web request.
+
+| Metric | Research | Analysis | First write |
+| --- | ---: | ---: | ---: |
+| One quick Alliance case | 13/37 proposals kept | 46 tests | 1 report |
+| Model inferences | 50 | 10 | 2 |
+| Searches / fetches | 22 / 17 | 0 / 0 | 0 / 0 |
+| Output tokens | 156,066 | 69,358 | 20,639 |
+| Input tokens | 283,076 | 31,351 | 8,197 |
+| Within-section prefix reuse | — | — | N/A |
+| Cached input / total | 29.63% | 0% | 0% |
+| Uncached input | 199,197 | 31,351 | 8,197 |
+| Lua lines in live copies | 1,213 | 1,215 | 1,215 |
+
+`10-packets` used separate invocations, with a routing repair between research
+and analysis. The packet preserved excerpts, URLs, decisions, rejected proposals
+and literature candidates. Classification and admission of domain tests ran
+during analysis. The five evidence files were byte-identical across all stages.
+The offline round trip also reproduced the JSON. The interface checks rejected
+changed inputs, mismatched analysis and unearned review status.
+
+Of 41 observations, eight survived intact, 28 were narrowed, three omitted
+and two added. The audit excluded a public-charity label for a different
+reason than the independent reviewer identified. It also lost supported
+parts of the Boost and EDG sponsorship claims. The [filing series](https://projects.propublica.org/nonprofits/organizations/822439331)
+was available to a reviewer after the run received HTTP 403. Of 46 tests, 38
+lacked sufficient evidence. Indeterminate was defensible. The independent
+spot checks in `review.json` remain outside the model inputs. A repeatable
+snapshot can still omit decisive evidence.
+
+## 60 · Does the date belong to the event or the speaker?
+
+Keep conditional acceptance attached to September and avoid dating the author's
+statement by that event. Check that the correction survives a second edit.
+
+| Metric | First write | Event and attribution rule | Additional missing-date rule |
+| --- | ---: | ---: | ---: |
+| Correct attachment of September | 0/1 | 1/1 | 1/1 |
+| Unknown dates limited to this assessment | 1/1 | 0/1 | 1/1 |
+| Model inferences | 2 | 2 | 2 |
+| Searches / fetches | 0 / 0 | 0 / 0 | 0 / 0 |
+| Output tokens | 20,639 | 27,182 | 24,611 |
+| Input tokens | 8,197 | 8,192 | 8,372 |
+| Within-section prefix reuse | N/A | N/A | N/A |
+| Cached input / total | 0% | 0% | 0% |
+| Uncached input | 8,197 | 8,192 | 8,372 |
+| Lua lines in live copies | 1,215 | 1,223 | 1,223 |
+
+The first column repeats the writing cost in round 59. Each subsequent write
+in `10-packets/{write-02,write-03}` reused the same evidence and analysis,
+skipping 60 calls. [Falco's essay](https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast)
+appeared November 30. The September event was conditional acceptance. The
+second Review changed a qualified verdict into an assertion about undated
+documents. The third instructed the writer and reviewer to name the comparison
+they could not make. It fixed that error but still grouped individually credited
+work under the organization's output. One sample per edit cannot establish
+reliability. The public experiment reached 1,223 Lua lines of 2,654 (46.1%).
+
+## 61 · Can the debugger carry the evidence instead?
+
+Recover a complete handoff and change the next section without live inference.
+
+| Metric | Pause before Brief | Edited Brief probe |
+| --- | ---: | ---: |
+| Restored state | Identical evidence bytes | Subject and 47 test outcomes |
+| New inferences / searches | 0 / 0 | 0 / 0 |
+| New output / input tokens | 0 / 0 | 0 / 0 |
+| Within-section prefix reuse | N/A | N/A |
+| Cached share / uncached input | N/A / 0 | N/A / 0 |
+| Lua lines | 1,040 | 1,041 |
+
+`10-packets/replay-check` used a backup of the round 57 Alliance journal.
+Run 2 replayed 1,507 records from run 1 and paused before Brief. Run 3
+changed only the start of Brief to report the restored subject and test count.
+The 71 calls in its summary were inherited. The probe ran offline.
+This establishes that development can use the journal when the prefix is
+compatible. It does not establish that arbitrary prompt revisions can share it.
