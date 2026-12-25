@@ -2172,3 +2172,54 @@ preceding prefixes on three of three continuations. The packet, source
 index and context were written and read through Evaluate. Accept the
 source-selection, speaker and bounded recovery changes together. The
 writing experiments remain separate.
+
+## 75 · Test a documented transfer before adopting the verdict rule
+
+Check that the Synthesis change still credits a demonstrable handoff
+and distinguishes a missing financial result from a missing transfer.
+
+| Metric | Current Synthesis | Trace the handoff |
+| --- | ---: | ---: |
+| Documented individual and team transfers accepted | 2/2 | 2/2 |
+| Coincidence and unknown renewal left open | 2/2 | 2/2 |
+| Model inferences | 4 | 4 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 14,978 | 12,986 |
+| Input tokens | 4,655 | 4,855 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 4,655 | 4,855 |
+| Lua lines in fixture | 510 | 510 |
+
+`19-verdict/positive.py` supplied observations to the original Synthesis
+instructions and tool with explicit prognosis options. Both rules worked
+on these short cases. Combined with round 73 and the writing handoff,
+accept the earlier connection test. It does not require a person to be
+named when a team's work is documented.
+
+## 76 · Does naming possible answers keep a question open?
+
+Ask about the missing link under the same four revised analyses.
+Check the summary and verdict together.
+
+| Metric | Current Brief and Review | Examples of possible answers |
+| --- | ---: | ---: |
+| Unsupported Functional judgments | 0/4 | 0/4 |
+| Reports with direct questions | 0/4 | 4/4 |
+| Questions combining several unknowns or explanations | N/A | 4/4 |
+| Model inferences | 8 | 9 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 156,475 | 162,035 |
+| Input tokens | 90,705 | 130,845 |
+| Full preceding message prefix retained | N/A | 0/1 |
+| Cached input / total | 0% | 0% |
+| Uncached input | 90,705 | 130,845 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+Replays from the four round 73 candidate pauses. Records matched within
+each pair. Suggested alternatives such as a loss or no handoff became
+menus of explanations. Anthropic posed self-financing plus transfer
+against a loss plus no transfer, ignoring mixed outcomes. Review tried
+23 edits, exceeding its limit of 20. The corrected attempt consumed an
+extra 39,965 input tokens. Reject the suggested alternatives. Test a
+single request for an observation and investigate the edit limit.

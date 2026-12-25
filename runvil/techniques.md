@@ -976,3 +976,17 @@ Inject a second failure on each side of a split. Check that unaffected
 decisions survive, that the excluded text cannot appear through a
 citation, and that no warning appears in a clean case. A successful
 retry cannot test the behavior after a failed retry.
+
+## Check whether the question replaces the claim
+
+A writer left a confident verdict in place and asked a good question
+about something else. Freeze the record and locate the first decision
+that needs the disputed premise. Require evidence for that link there.
+Read the verdict, summary, tables and forecasts together. A later
+question should not leave the answer assumed elsewhere.
+
+Check the question by answering "none" or "we do not know." If either
+answer contradicts the wording alone, revise the premise. If the proposed
+measurement cannot resolve the question for the same period and work,
+narrow the question. Pair this test with a case where direct evidence
+already settles it.

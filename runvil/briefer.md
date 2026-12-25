@@ -1391,9 +1391,12 @@ In the thesis compare the strongest case for and against the diagnosis.
 Explain which observation decides between them, or what is missing.
 Address the caller's question. Then state the verdict in one sentence.
 
-For a Functional assessment, identify a measured surplus or observed
-replacement plus expansion for the same work and period. Growth in
-revenue or a new appointment alone cannot establish renewal.
+For a Functional assessment, trace one handoff from a named task to
+a newer practitioner or team and a result they delivered in that work.
+An appointment and a company-wide result can both be real without
+one establishing the other. Separately, show a measured surplus or
+replacement plus expansion for the same work and period. If a link
+is missing, make that link the open question in the thesis.
 
 For each supported horizon choose one observable event. Give a short
 clause for the trigger and one for each consequence. Write each clause
