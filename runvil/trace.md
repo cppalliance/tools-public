@@ -2297,3 +2297,38 @@ Remove the arbitrary limit. The renderer already bounds edits by line.
 **Open questions help when they replace the unsupported conclusion.** Permission alone produced no direct questions in four reports. Asking for one measurement or example produced four, three focused on a single gap. Bloomberg still bundled two issues.
 
 **The biggest remaining risk is missing evidence.** The Alliance pilot left finances open even though public filings showed the annual surplus falling from $2.80 million to $320,000. The fresh nine-report comparison is underway against 27 checks chosen in advance. We have evidence of specific fixes. We don’t yet have an overall improvement score.
+
+## 79 · Does wider evidence coverage justify a stronger verdict?
+
+Trace the quick Alliance pilot through delivery. Compare completed
+paths on the same request, with fresh research in each path.
+
+| Metric | Round 62 | Round 74 replay completed |
+| --- | ---: | ---: |
+| Accepted facts / proposals | 17/32 | 36/40 |
+| Prognosis | Indeterminate | Indeterminate |
+| Model inferences with usage | 66 | 68 |
+| Searches / fetches / blocked | 22 / 17 / 1 | 24 / 19 / 3 |
+| Output tokens | 266,009 | 336,671 |
+| Input tokens | 377,446 | 368,950 |
+| Full preceding message prefix retained | 34/35 | 32/33 |
+| Cached input / total | 24.14% | 20.82% |
+| Uncached input | 286,314 | 292,152 |
+| Lua lines | 1,165 | 1,197 |
+
+Use each logical path once. Exclude the unsuccessful retry branch
+already reported in round 74. That branch consumed 21,177 input and
+79,330 output tokens. One original malformed reply lacks usage. Only
+27 calls in the completed path ran live after the fork. All 21 links
+in the final pilot matched the packet. The independent reviewer kept
+the verdict but found issues with the breadth of committee authority,
+current appointments, fellowship work and the missing finances.
+
+The [filings](https://projects.propublica.org/nonprofits/organizations/822439331)
+show a positive result of $2,798,154 in 2024 and $320,412 in 2025.
+The Scout found the index. The later fetch returned HTTP 403.
+An inaccessible page and an insufficient snippet explain the gap in
+this assessment. They provide no evidence of nondisclosure. The gain
+in round 66 measures survival into the evidence packet. The final prose
+still needs a separate attribution check. Next test whether specifying
+a matched pair of financial observations helps the original Scout.
