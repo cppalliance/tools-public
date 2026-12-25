@@ -2530,3 +2530,115 @@ and NVIDIA again lost the [December 9 filing](https://www.sec.gov/Archives/edgar
 because the same proposal added a claim about the extension and one
 about restatement. Keep the two-field audit. Try the existing verification
 worker on the few supplemental observations alone.
+
+## 86 · Retest the statement-first search on different requests
+
+Check if the same-period pairs generalize to Adobe, NVIDIA, Bloomberg
+and the regular-depth Alliance request. The quick Alliance case was
+seen previously.
+
+| Metric | Original Scout | Statement first |
+| --- | ---: | ---: |
+| Dated pairs, same scope | 0/4 | 0/4 |
+| Model inferences | 18 | 22 |
+| Searches / fetches / blocked | 20 / 8 / 1 | 20 / 8 / 2 |
+| Output tokens | 37,856 | 33,017 |
+| Input tokens | 127,277 | 152,639 |
+| Full preceding message prefix retained | 14/14 | 18/18 |
+| Cached input / total | 48.89% | 57.77% |
+| Uncached input | 65,048 | 64,464 |
+| Lua lines in worker probe | 517 | 517 |
+
+In `27-holdout`, both versions had the rounded Alliance figures
+without a verified reporting year. Neither matched investment to
+operating cash in the same period for Adobe or NVIDIA. The candidate
+inferred Bloomberg nondisclosure from the lack of public accounts.
+The goal on private entities is to identify what could be verified.
+Keep the original track pending a fresh check on Microsoft.
+
+## 87 · Does a stronger decline test distinguish loss from exposure?
+
+Require a comparable balance between loss and renewal. Recognize a
+measured two-year deterioration and exclude a temporary dip followed
+by recovery. Hold the original OpenAI evidence and analysis inputs fixed.
+
+| Metric | Current | Ask about forecasts and timing | Trace one net loss |
+| --- | ---: | ---: | ---: |
+| Degrading on persistent decline | 1/1 | 1/1 | 1/1 |
+| Indeterminate on recovery | 1/1 | 1/1 | 1/1 |
+| OpenAI verdicts left open | 0/2 | 0/2 | 2/2 |
+| Model inferences | 4 | 4 | 4 |
+| Searches / fetches | 0 / 0 | 0 / 0 | 0 / 0 |
+| Output tokens | 34,156 | 41,280 | 44,109 |
+| Input tokens | 32,436 | 32,552 | 32,576 |
+| Within-section prefix opportunity | N/A | N/A | N/A |
+| Cached input / total | 0% | 0% | 0% |
+| Uncached input | 32,436 | 32,552 | 32,576 |
+| Lua lines, fixture / actual | 510 / 1,197 | unchanged | unchanged |
+
+`28-judgment` and `30-net-loss` vary one line in Institutional Verdict.
+In the first two arms the analyst added risk indicators and treated
+missing recovery evidence as evidence that losses prevailed. In the
+third it distinguished a missing net balance from measured deterioration.
+The two real replays in each arm are repeats on one case. They do not
+supply six independent examples. Check the completed writing handoff.
+
+## 88 · Can the existing verifier recover supplemental details?
+
+Check additions from the editor in small groups on their own sources.
+Recover the NVIDIA filing date and avoid editing every proposal in Audit.
+
+| Metric | Original audit dispositions | Verify supplements separately |
+| --- | ---: | ---: |
+| Supplements examined | 21 | 21 |
+| Rejected observations with a narrower candidate | — | 10/12 |
+| New model calls | 0 | 10 |
+| Searches / fetches | 0 / 0 | 0 / 5 |
+| Output tokens | 0 | 29,479 |
+| Input tokens | 0 | 42,793 |
+| Full preceding message prefix retained | N/A | 5/5 |
+| Cached input / total | N/A | 14.16% |
+| Uncached input | 0 | 36,735 |
+| Lua lines in worker probe | — | 532 |
+
+In `29-supplement-check`, use the existing Verify worker on NVIDIA,
+Microsoft, Anthropic, the Alliance and Adobe. Prior audit work is sunk.
+The new worker also changed three of nine previously accepted additions.
+It recovered the filing date after opening the source. Its replacement
+was longer than the original in this case. A decision called narrow can
+introduce new information. Test these sentences in Audit before counting
+any recovery. Two earlier rejections passed this worker unchanged.
+
+## 89 · Does the audit accept the recovered statement?
+
+Hold the 168 proposals and their labels fixed. Insert the saved
+supplement decisions from round 88 immediately before Audit. Copy the
+new wording only from a narrowed first observation.
+
+| Metric | Round 85 control | Recheck supplements then audit |
+| --- | ---: | ---: |
+| Proposals retained | 158/168 | 162/168 |
+| NVIDIA December filing retained | 0/1 | 1/1 |
+| Inferences including the recheck | 3 | 9 |
+| Searches / fetches | 0 / 0 | 0 / 3 |
+| Output tokens | 56,899 | 86,760 |
+| Input tokens | 172,682 | 213,024 |
+| Full preceding message prefix retained | N/A | 3/3 |
+| Cached input / total | 64.02% | 2.84% |
+| Uncached input | 62,135 | 206,966 |
+| Lua lines in Audit replay copies | 1,197 | 1,206 |
+
+`31-supplement-audit` resumed immediately after the evidence editor.
+The right column includes the six worker calls for these three cases
+from round 88, counted once. The three new Audit calls alone used
+181,972 input, zero cached and 64,972 output tokens. Control cache
+reuse makes the uncached totals unsuitable for a general cost estimate.
+The injection is a test fixture, not a public execution path.
+
+NVIDIA recovered the filing and Microsoft the segment announcement.
+Anthropic retained a previously rejected claim unchanged but lost
+another one. A different model vote on identical wording is not proof
+of a correction. The two shortened Microsoft and Anthropic claims with
+stale period labels were still rejected. Do not add the new pass yet.
+Test a smaller change in which each proposed supplement records one
+event with its own date, then check it against a known negative case.

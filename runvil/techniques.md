@@ -990,3 +990,21 @@ answer contradicts the wording alone, revise the premise. If the proposed
 measurement cannot resolve the question for the same period and work,
 narrow the question. Pair this test with a case where direct evidence
 already settles it.
+
+## Score the fate of a claim, including disappearance
+
+An error can vanish because the next report omits the topic. Select
+checks before reading a candidate and use the same labels on both
+versions. Distinguish supported, qualified, contradicted, unresolved
+and absent. Cross-tabulate the changes. In round 82, two contradictions
+disappeared entirely and two supported answers disappeared too.
+
+## Check the period again after narrowing
+
+A verified sentence can lose an unsupported start date while retaining
+that date in a separate label. A later reader can reintroduce the error
+from the label alone. Test the sentence, attribution, period and sources
+as one claim after a correction. Reject or narrow any label that no
+longer follows. Inspect both the new information recovered and valid
+claims lost on unchanged inputs. A second model vote can vary even
+when the text is identical.
