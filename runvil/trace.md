@@ -2397,3 +2397,54 @@ from operations but missed the $925 million investment line. Microsoft
 spent several observations on buybacks. The Alliance found the filing
 index but could not establish the period of a search snippet. Reject
 the longer request. Next change which statement the worker seeks first.
+
+## 82 · Nine fresh reports on the release build
+
+Assess whether the public Briefer can deliver supported judgments
+without manual recovery. Recheck the same 27 issues across both sets.
+
+| Metric | Round 52 completed paths | c68144f |
+| --- | ---: | ---: |
+| Full reports completed without manual replay | 6/9 | 9/9 |
+| Sound / mixed / unreliable | 0 / 8 / 1 | 0 / 9 / 0 |
+| Supported / qualified on matched checks | 7 / 7 | 9 / 10 |
+| Contradicted / unresolved / absent | 11 / 2 / 0 | 3 / 1 / 4 |
+| Model inferences | 623 | 756 |
+| Searches / fetches / blocked fetches | 461 / 183 / 23 | 442 / 254 / 29 |
+| Output tokens | 3,419,107 | 4,604,561 |
+| Input tokens | 5,467,670 | 6,711,768 |
+| Full preceding message prefix retained | 316/325 | 361/370 |
+| Cached input / total | 37.52% | 31.34% |
+| Uncached input | 3,416,211 | 4,608,603 |
+| Lua lines | 933 | 1,197 |
+
+`20-wide` contains the snapshots, evaluation index, individual reports,
+review files, anchor checks, stores, telemetry and SQLite journals.
+The public prompt's only execution changes bound high effort at all
+20 model sites. The rebuilt Agent ran at most five reports at a time.
+All 756 completed calls used the native Gemini 4 Hydrogen request,
+high thinking and 1,048,576-token context. Three original verification
+calls hit the output limit. Automatic retries resolved all three.
+Each report matched its stored brief and referenced its own evidence
+and analysis. The 374 citations mapped to retained observations or
+references. All 450 accepted sentences matched the selected source text
+in the packet. The reviewers still found substantive errors.
+
+Three reviewers picked three issues per subject before reading the new
+reports, drawing on prior findings. They checked both versions and
+examined further consequential claims. The sample overrepresents earlier
+weaknesses. It differs from round 52's original 74 checks. Of eleven
+earlier contradictions, two became supported, four qualified, two absent
+and three remained contradicted. Two previously supported answers went
+missing. The reduction in contradictions exceeds the gain in complete
+answers. Verification and audit together consumed 1,298,829 uncached
+input tokens and 1,319,401 output tokens. The improvement cost more.
+
+All nine new reviews were mixed. Seven reports withheld an institutional
+diagnosis and Bitcoin Core received no institutional label. OpenAI's
+Degrading judgment relies on a disputed sequence of events, an assumed
+financing gap and losses without a like-for-like test of recovery.
+The reviewer recommended Indeterminate. Test that decision against
+a genuine persistent decline and a recovery. The strongest remaining
+source problems include a missed injunction at Adobe, a discarded
+NVIDIA filing date and a lost cutoff for Anthropic commitments.
