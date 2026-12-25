@@ -962,3 +962,17 @@ linking their experiences. Preserve any useful fact within one passage.
 Include a positive control where two dated messages are signed by the
 same author. Score the meaning of the revised sentence, since even
 a decision labeled "narrow" can preserve the error.
+
+## Make an exhausted check visible without letting it vote
+
+A single verification call failed twice and canceled a report even
+though its neighbors had finished. After the last allowed attempt,
+record an omission for each unresolved input with its original ID and
+reason. Keep it out of the editor's choices. Reject citations to that ID
+when building the packet. Report the count both to the analyst and the
+reader.
+
+Inject a second failure on each side of a split. Check that unaffected
+decisions survive, that the excluded text cannot appear through a
+citation, and that no warning appears in a clean case. A successful
+retry cannot test the behavior after a failed retry.

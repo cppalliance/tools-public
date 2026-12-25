@@ -2102,3 +2102,73 @@ matched byte for byte. The original rule reversed its earlier Apple
 judgment. Both arms kept the Apple surplus separate from the unsupported
 attribution. Anthropic renewal remained unknown. No demonstrated benefit
 from adding more prose to Review. Test the earlier Synthesis decision.
+
+## 73 · Ask for the missing link before issuing the verdict
+
+Require the analyst to connect a newer practitioner or team to a task
+taken over and a result in that work. Keep the surplus test independent.
+
+| Metric | Current Synthesis | Trace the handoff |
+| --- | ---: | ---: |
+| Supported prognosis choices on four incomplete records | 3/4 | 4/4 |
+| Model inferences | 4 | 4 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 47,725 | 54,745 |
+| Input tokens | 36,783 | 36,983 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 36,783 | 36,983 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+In `19-verdict`, begin before Synthesis and pause before Brief.
+Within each pair change only the Functional test in the instructions.
+The control attributed company-wide outcomes to Apple's successors.
+The candidate kept strong financial results and left the connection to
+successors open. Both arms withheld a definitive prognosis for the
+Alliance, Anthropic and Bloomberg. All four cases favor withholding,
+so this result alone cannot establish discrimination. Include supported
+cases before accepting. Test the handoff to the writer separately.
+
+## 74 · When the smaller retry fails too
+
+Preserve successful workers, exclude unverified observations, and show
+the gap to the analyst and reader. Test the real failure branch.
+
+| Metric | Fail on second error | Isolate second error |
+| --- | ---: | ---: |
+| Original observations recorded after retry | 0/40 | 40/40 |
+| Decisions returned by retry workers | 4/8 | 8/8 |
+| Model inferences | 4 | 4 |
+| Searches / fetches | 0 / 2 | 0 / 2 |
+| Output tokens | 79,330 | 19,291 |
+| Input tokens | 21,177 | 19,796 |
+| Full preceding message prefix retained | 2/2 | 2/2 |
+| Cached input / total | 10.26% | 10.97% |
+| Uncached input | 19,005 | 17,624 |
+| Lua lines | 1,177 | 1,197 |
+
+The fresh Alliance trial in `17-integration` had a malformed model reply
+and one failed half at the 65,540-token output limit. Compare live
+verification from record 704. Both retry halves succeeded on replay.
+This is sampling variation. The revised failure handling did not cause
+that success or the lower cost. Three omitted observations were ordinary
+source decisions.
+
+Use joined jobs for both attempts. Record an explicit omission after
+a second failure. A deterministic probe passed 32 cases spanning one
+to eight items and failures on either side, both or neither, between
+two successful groups. A second probe rendered a real packet with zero
+and two synthetic exclusions, showed both exclusions in the audit and
+blocked an attempt to cite an excluded observation. The first mock
+initially tried to edit a read-only input. Copying it fixed the fixture.
+
+Round 74 handoff. The successful replay entered Analyze with 36 accepted
+facts citing 34 of 37 eligible original observations and two supplements.
+The editor reproduced all 40 proposed sentences exactly. Audit rejected
+four supplemental statements. Consolidation and audit used five model
+calls, two searches, two fetches, one blocked attempt, 31,622 output and
+72,885 input tokens, 19,829 cached (27.21%), 53,056 uncached, and full
+preceding prefixes on three of three continuations. The packet, source
+index and context were written and read through Evaluate. Accept the
+source-selection, speaker and bounded recovery changes together. The
+writing experiments remain separate.

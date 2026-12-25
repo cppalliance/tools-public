@@ -365,19 +365,40 @@ for _, name in ipairs(names) do
 end
 checks = json.array()
 if count > 0 then
-  -- A failed call should not cancel the other checks. Retry its batch once.
-  local jobs = {}
-  for i, batch in ipairs(batches) do
-    jobs[i] = tasks.spawn("Verify", {item=batch})
-  end
-  for i, result in ipairs(tasks.join(jobs)) do
-    local checked = result
-    if not checked.ok then
-      checked = tasks.join({tasks.spawn("Verify", {item=batches[i]})})[1]
+  -- Give each failed batch one smaller retry. Exclude unresolved items.
+  local function verify(groups, retry)
+    local jobs, rows = {}, {}
+    for i, group in ipairs(groups) do
+      jobs[i] = tasks.spawn("Verify", {item=group})
     end
-    assert(checked.ok, "Source verification failed for batch "..i..": "..tostring(checked.result))
-    for j, row in ipairs(json.decode(checked.result)) do
-      local f = batches[i][j]
+    for i, result in ipairs(tasks.join(jobs)) do
+      local items, batch = groups[i]
+      if result.ok then
+        batch = json.decode(result.result)
+      elseif retry then
+        local mid = (#items+1)//2
+        local parts = {{table.unpack(items, 1, mid)}}
+        if mid < #items then parts[2] = {table.unpack(items, mid+1)} end
+        batch = verify(parts, false)
+      else
+        batch = {}
+        for j, f in ipairs(items) do
+          batch[j] = {id=f.id, action="omit", replacement="", unverified=true,
+            basis="Source verification failed twice."}
+        end
+      end
+      for j, row in ipairs(batch) do
+        assert(row.id == items[j].id, "Verification order changed")
+        rows[#rows+1] = row
+      end
+    end
+    return rows
+  end
+  local rows = verify(batches, true)
+  assert(#rows == count, "Missing verification decisions")
+  for _, batch in ipairs(batches) do
+    for _, f in ipairs(batch) do
+      local row = rows[f.id]
       local entry = {id=f.id, proposed=f.fact, source=f.source, excerpt=f.excerpt,
         category=f.category, decision=row}
       checks[#checks+1] = entry
@@ -406,28 +427,32 @@ lib.offer("supplement", "Add a verified observation and receive its number", {
   return "Observation " .. #notes
 end)
 local fact = lib.schema({
-  category=lib.enum(names), fact="string", observations=lib.arr("integer",1,4),
+  category=lib.enum(names), observations=lib.arr("integer",1,4),
   support=lib.enum({"primary","independent","single"}),
   subject="string", attribution="string", period="string",
   kind=lib.enum({"observed","reported","estimate","forecast","plan"}),
 })
-lib.offer_stop("finish", "Return distinct facts supported by the numbered observations", {
+lib.offer_stop("finish", "Choose distinct observations. The first number supplies the exact sentence.", {
   facts=lib.arr(fact,0,56),
 }, function(a)
   local groups = {}
   for _, name in ipairs(names) do groups[name] = {} end
   for _, f in ipairs(a.facts) do
-    if not (f.subject:find("%S") and f.attribution:find("%S") and f.period:find("%S")
-      and f.fact:find("%S")) then return nil, "Complete each fact. Use unknown for missing labels." end
+    if not (f.subject:find("%S") and f.attribution:find("%S") and f.period:find("%S")) then
+      return nil, "Complete each fact. Use unknown for missing labels."
+    end
     local links = {}
     for index, id in ipairs(f.observations) do
-      if not notes[id] then return nil, "Unknown observation " .. id end
-      local url = notes[id].source
+      local note = notes[id]
+      if not note then return nil, "Unknown observation " .. id end
+      if index == 1 then
+        f.fact = note.decision.action == "narrow" and note.decision.replacement or note.proposed
+      end
+      local url = note.source
       links[url], f.observations[index] = true, notes[id].id
     end
     f.urls = lib.set_keys(links)
     if f.support == "independent" and #f.urls < 2 then return nil, "Cite both reports." end
-    if f.fact:find("https?://") then return nil, "Put references in observations." end
     table.insert(groups[f.category], f)
   end
   local facts = json.array()
@@ -458,11 +483,12 @@ For current roles and products, check for later changes in the excerpts.
 
 Use the available tools only for consequential gaps or contradictions.
 Register new evidence with `supplement` before citing its number.
-Use `finish` once. Give each distinct fact one home and cite the numbers
-of the observations that establish it. Prefer one dated sentence per fact.
-Keep each fact atomic. Identify its actual subject, speaker or reporting
-source, period and kind. Use "unknown" for missing dates or speakers.
-Keep names, units, qualifications and attribution. Avoid URLs in prose.
+Choose observations with `finish`. Give each distinct fact one home.
+The first number in `observations` supplies the sentence verbatim. Include
+another number only if it supports that whole sentence. Prefer precise,
+dated observations. Preserve contrary evidence and meaningful differences.
+Label the subject, attribution, period and kind of the selected statement.
+Use "unknown" for an absent date or speaker. A URL supplies neither.
 
 A direct record supports `primary` only for what it records. Use
 `independent` when separate investigations support the same fact.
@@ -559,6 +585,10 @@ unrelated paragraphs. If a passage names a different entity before a
 financial amount, establish which entity the amount belongs to before
 keeping it. If a third-person claim could be a quotation, verify who
 said it. Omit ambiguous attributions even if plausible.
+On a thread, interview or page with several speakers, treat separate
+passages as separate accounts until the text connects them. Repeated
+“I” and a shared URL do not identify one person. If the connection is
+unclear, keep only what a single passage establishes.
 
 Check the date of the event separately from publication. Keep a target,
 planning assumption, filing estimate or future shipment in its original
@@ -583,7 +613,7 @@ Source limits: {{ var.plan.limits }}
 ```lua
 local lib = require("/Lib")
 local fetched, extra = false, {}
-lib.offer("read_source", "Read one observation's original web page by ID", {id="integer"}, function(a)
+lib.offer("read_source", "Open the original page for the single most consequential ambiguity in this batch. Call once at most across all IDs. Do not request multiple pages in parallel.", {id="integer"}, function(a)
   if fetched then return "Fetch spent. Decide from the available evidence." end
   for _, f in ipairs(item) do
     if f.id == a.id then
@@ -1953,10 +1983,16 @@ function M.write_packet(v, p)
     "- **Institution** "..tostring(p.identity.is_institution),
     "- **Incomplete tracks** "..json.encode(p.missed_tracks)}
   local sources = {}
+  local unverified = 0
   for i, o in ipairs(p.observations) do
     assert(o.id == i and o.excerpt and o.decision, "Broken observation "..i)
+    if o.decision.unverified then unverified = unverified + 1 end
     sources[o.source] = sources[o.source] or json.array()
     table.insert(sources[o.source], i)
+  end
+  v.unverified = unverified
+  if unverified > 0 then
+    rows[#rows+1] = "- **Verification failed** "..unverified.." observations excluded"
   end
   for i, f in ipairs(p.facts) do
     local urls = {}
@@ -2093,6 +2129,7 @@ function M.render_audit(v)
     tally(counts[kind], r.basis or r.status)
     if r.downgraded then tally(groups,"downgraded") end
   end
+  if (v.unverified or 0) > 0 then groups["unverified observations excluded"] = v.unverified end
   for _, f in ipairs(v.findings) do tally(dir, f.direction or "unknown") end
   for _, c in ipairs(v.compounds) do
     tally(groups,c.scope)
