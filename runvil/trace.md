@@ -2255,3 +2255,33 @@ Adopt this version for broader evaluation. Replacing doubtful judgments
 requires the earlier Synthesis test too. The improvement is a clearer
 description of what is at issue. These cases do not demonstrate higher
 factual accuracy from the writing rule alone.
+
+## 78 · Can valid corrections survive the edit limit?
+
+Accept all corrections to distinct existing lines. Preserve rejection
+of duplicate or out-of-range line numbers.
+
+| Metric | Up to 20 edits | One per actual line |
+| --- | ---: | ---: |
+| First review call accepted | 0/1 | 1/1 |
+| Edits proposed first / accepted | 23 / 20 | 29 / 29 |
+| Model inferences | 2 | 1 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 26,562 | 28,956 |
+| Input tokens | 57,605 | 17,634 |
+| Full preceding message prefix retained | 0/1 | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 57,605 | 17,634 |
+| Lua lines in archived copy | 1,043 | unchanged |
+
+In `21-edits`, use the round 76 Anthropic draft. The second response
+dropped exactly three edits, including a caveat on why the company
+recorded a loss. Replay after the changed tool definition diverged at
+record 1,827. Restart before Review instead. Record, draft and numbered
+input matched byte for byte. The live rerun applied 29 edits. Volume
+alone says nothing about whether those changes were good.
+
+Separately, replay the captured arguments through the renderer offline.
+All 23 original edits were legal. The reduced 20 reproduced the earlier
+report exactly. Duplicate and out-of-range targets both failed.
+Remove the arbitrary limit. The renderer already bounds edits by line.

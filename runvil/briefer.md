@@ -1682,7 +1682,7 @@ messages:system(prose)
 ```lua
 local lib = require("/Lib")
 local edit = lib.schema({line="integer", basis="string", text="string"})
-local fields = {edits=lib.arr(edit,0,20)}
+local fields = {edits=lib.arr(edit,0)}
 if var.synthesis.prognosis == "Functional" then
   fields.transfer_basis = "string"
   fields.transfer = lib.enum({"observed_delivery","unknown"})
