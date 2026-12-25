@@ -1779,3 +1779,326 @@ difference cannot be attributed to the interface. In particular the editor
 had to resubmit missing subject fields and the audit kept only 17 of 32
 proposals. Next isolate whether URL paths lead the editor to restore qualifiers
 the verifier removed.
+
+## 63 · Can a URL path undo a correction?
+
+Preserve verified observations while preventing the editor from restoring a
+date or speaker based on the address. Leave full links available for citations.
+
+| Metric | Full URLs | Hostnames in editor labels |
+| --- | ---: | ---: |
+| Eligible original observations cited in accepted facts | 36/70 | 36/70 |
+| Proposals accepted by the audit | 30/69 | 34/72 |
+| Model inferences | 9 | 14 |
+| Searches / fetches | 0 / 4 | 8 / 4 |
+| Output tokens | 76,448 | 82,827 |
+| Input tokens | 195,586 | 248,393 |
+| Full preceding message prefix retained | 5/5 | 10/10 |
+| Cached input / total | 15.71% | 31.09% |
+| Uncached input | 164,855 | 171,171 |
+| Lua lines in each pair | 1,213 or 1,165 | unchanged |
+
+`12-url-paths` replayed two different Alliance research runs after the initial
+verification write, at records 738 and 741. The comparison ends before literature
+discovery. Each pair had identical initial checks. Supplemental research was live.
+Count each contributing original observation once. This measures coverage of
+the inputs, not accuracy or independence.
+
+The newer run recovered observations 8, 14, 28 and 32, including a tool change
+without the date inferred from its URL. It lost others. The earlier case lost
+one contributing observation on net while gaining four accepted facts.
+Each condition needed one resubmission. The hostname version spent more and
+gave up access to the specific path for checking context. Keep full URLs.
+Next test whether selecting verified text can prevent unsupported joins.
+
+## 64 · Why do some verification workers exhaust their output?
+
+Get one decision per observation without asking for pages beyond the worker's
+budget. Preserve the distinction between the subject and a named peer.
+
+| Metric | Five selected failures | Same inputs, clearer tool limit | Three successful controls | Controls with edit |
+| --- | ---: | ---: | ---: | ---: |
+| Batches returning all eight IDs | 0/5 | 4/5 | 3/3 | 3/3 |
+| Model inferences | 11 | 10 | 7 | 6 |
+| Page requests attempted | 22 | 5 | 5 | 3 |
+| Searches / fetches executed | 0 / 5 | 0 / 5 | 0 / 3 | 0 / 3 |
+| Output tokens | 342,554 | 112,945 | 35,536 | 29,918 |
+| Input tokens | 72,803 | 70,247 | 51,921 | 42,144 |
+| Full preceding message prefix retained | 6/6 | 5/5 | 4/4 | 3/3 |
+| Cached input / total | 36.50% | 29.92% | 37.08% | 29.65% |
+| Uncached input | 46,229 | 49,227 | 32,670 | 29,648 |
+| Lua lines in public version | 1,165 | unchanged | 1,165 | unchanged |
+
+Fresh `11-debugger` Apple and Anthropic trials each exhausted an eight-item
+Verify batch. Apple recovered after one retry and stopped before literature
+discovery (65 calls, 292,576 output). Anthropic exhausted the retry too
+(55 calls, 307,409 output). The table counts only the sampled workers,
+excluding later retries. The other three failures were earlier Apple, OpenAI
+and NVIDIA cases. All five had made four or five read requests in one turn.
+The first page arrived. Remaining requests got the same budget warning.
+
+`13-verification` replayed the recorded worker inputs in isolated fixtures.
+First messages matched on all eight cases. The tool description alone said
+to choose the most consequential ambiguity and call at most once across all
+IDs. Actual pages were live. All eight workers requested one page each.
+The peer control still removed the other company's deficits. The Anthropic
+pricing batch still hit the output limit, so simultaneous requests cannot
+explain every failure. Keep the description as a candidate. Try smaller
+batches on failure before adopting a recovery policy.
+
+## 65 · Retry only the failed group, in smaller pieces
+
+Recover every ID without repeating adjacent workers. Preserve source checks
+when the snippet alone cannot identify the subject.
+
+| Metric | Eight with one lookup | Eight with no lookup | Two groups of four |
+| --- | ---: | ---: | ---: |
+| Complete sets of eight decisions | 2/3 | 1/3 | 3/3 |
+| Model inferences | 6 | 3 | 12 |
+| Searches / fetches | 0 / 3 | 0 / 0 | 0 / 6 |
+| Output tokens | 93,518 | 137,868 | 48,921 |
+| Input tokens | 47,477 | 13,050 | 60,197 |
+| Full preceding message prefix retained | 3/3 | N/A | 6/6 |
+| Cached input / total | 27.95% | 0% | 21.14% |
+| Uncached input | 34,208 | 13,050 | 47,472 |
+| Lua lines in working file | 1,165 | unchanged | unchanged |
+
+Three selected groups from round 64, including the Anthropic comparison
+control. The first column reuses measurements. These were new worker calls
+on the same excerpts. Smaller groups had more total fetch capacity.
+The comparison control still attributed the projected deficits to the other
+company. Giving up all lookups left two batches at the generation limit.
+Smaller jobs were useful for recovery. Their extra calls and higher input
+cost argue against changing every initial batch on this evidence.
+
+In `13-verification`, replay immediately before each failed batch's retry
+at records 1,067 and 1,088. The new halves returned all 16 IDs in nine
+live calls, four fetches, 39,494 input (12,058 cached) and 32,422 output
+tokens. Earlier workers were replayed. All eight offline tests of batch
+sizes one through eight preserved order, completeness and uniqueness across
+two unaffected neighbors. Apple finished the audit. The requested Agent
+restart interrupted the subsequent Anthropic audit, after verification.
+A replay through record 1,194 on the rebuilt release completed that audit.
+The full prompt with the recovery path has 1,173 Lua lines.
+
+## 66 · Select an approved sentence or write it again?
+
+Preserve the meaning of verified observations during consolidation. Test the
+same decision topics independently and inspect errors outside that list.
+
+| Metric | Rewrite and audit | Select verbatim and audit |
+| --- | ---: | ---: |
+| Blind topic checks, supported / qualified / missing | 3 / 6 / 6 | 7 / 8 / 0 |
+| Eligible original observations cited | 73/124 | 109/124 |
+| Proposals accepted | 60/111 | 112/117 |
+| Model inferences | 14 | 12 |
+| Searches / fetches | 1 / 6 | 4 / 6 |
+| Output tokens | 119,937 | 103,836 |
+| Input tokens | 300,619 | 213,705 |
+| Full preceding message prefix retained | 8/8 | 6/6 |
+| Cached input / total | 20.89% | 26.90% |
+| Uncached input | 237,829 | 156,215 |
+| Lua lines in original replay copies | 1,213 or 1,165 | 1,216 or 1,169 |
+
+`14-selection` varied the submission contract after the initial verification
+write. The first cited observation supplied the sentence, including any
+narrowing. The model chose the category, source IDs and qualifications.
+All 117 proposals reproduced the first approved or supplemental sentence
+exactly. Supplemental lookups remained live. Three reviewers saw labeled
+pairs without the variant key and checked five topics per pair on two
+Alliance snapshots and one Apple case. These were selected issues, not
+random samples. The reviewers favored selection in each pair, with reservations.
+
+The additional coverage included Apple earnings and Alliance sponsorship.
+But the new Alliance B19 combined [two contributors' accounts](https://lists.boost.org/archives/list/boost@lists.boost.org/thread/J25NAZ7K3FNAFMOKNQS2BD2ESQ3PVGYW/)
+into one career history. This error was already present in the verified text.
+The two Apple packets also overstated supplier scope. The audit rejected
+four supplements and one earlier observation in the selection arm. Keep
+the audit while testing whether the verifier can distinguish speakers.
+
+## 67 · Do two first-person extracts identify one speaker?
+
+Prevent false joins without losing a documented handoff. Test short cases
+in two orders, then a second set with interviews, quotations and dates.
+
+| Metric | Existing attribution rule | Require a link between speakers |
+| --- | ---: | ---: |
+| Correct attribution decisions | 12/12 | 12/12 |
+| Model inferences | 3 | 3 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 18,464 | 23,492 |
+| Input tokens | 2,984 | 3,155 |
+| Within-worker prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 2,984 | 3,155 |
+| Lua lines in probe | 509 | 509 |
+
+In `15-speakers`, eight distinct items across three groups of four
+included the real disputed claim. The new rule recovered two extra
+partial accounts in the first order, neither in reverse. The original
+rule already avoided the false join under these conditions. Restore the
+actual neighbors and the verification tool before deciding.
+
+All completed pairs here use the clean release of Runvil Agent 67bd4ec2
+with local Core compatibility changes, built 11:20 UTC. Exclude initial
+debug controls and probes interrupted by the requested restart. Use the
+same native Gemini 4 Hydrogen, high thinking, 1,048,576-token context.
+Preserve separate ignored journals. Counts exclude inherited calls.
+
+## 68 · Reproduce the wrong attribution in its original group
+
+Keep the part-time hiring statement without splicing in another
+developer's first contribution. Use all eight original observations.
+
+| Metric | Existing attribution rule | Require a link between speakers |
+| --- | ---: | ---: |
+| Accurate accounts of observation 22 | 0/3 | 3/3 |
+| Decisions returned | 24/24 | 24/24 |
+| Model inferences | 7 | 6 |
+| Searches / fetches | 0 / 3 | 0 / 3 |
+| Output tokens | 42,257 | 51,310 |
+| Input tokens | 70,148 | 49,263 |
+| Full preceding message prefix retained | 4/4 | 3/3 |
+| Cached input / total | 36.02% | 26.67% |
+| Uncached input | 44,881 | 36,126 |
+| Lua lines in probe | 525 | 525 |
+
+The [thread](https://lists.boost.org/archives/list/boost@lists.boost.org/thread/J25NAZ7K3FNAFMOKNQS2BD2ESQ3PVGYW/)
+has distinct posts by Dmitry Arkhipov on July 14 and Braden Ganetsky
+on July 15. All three controls narrowed the sentence but kept the false
+connection between b2 and part-time Boost.Unordered work. The new rule
+kept the latter on its own in all three trials. These are repeats of
+one failure with live fetches, so the effect on unrelated sources is
+unknown. Include the tested wording in the integration run. Inspect the
+result after consolidation and audit.
+
+## 69 · Will permission to ask a question reduce overstatement?
+
+Give an uncertain inference room to remain open. Preserve a known fact
+and identify what would answer the question. Hold analysis fixed.
+
+| Metric | Current Brief and Review | Optional question |
+| --- | ---: | ---: |
+| Preferred reports | 4/4 | 0/4 |
+| Reports with a direct question, draft / final | 0 / 0 | 0 / 0 |
+| Model inferences | 8 | 8 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 189,879 | 164,290 |
+| Input tokens | 90,931 | 92,241 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 90,931 | 92,241 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+Replay immediately before Brief in `16-questions` with identical
+`record.md` bytes per pair. Three full reports used archived evidence
+and the current writing stages adapted to the older store names. The
+Alliance quick brief used the current store. One call each for Brief
+and Review per case. External reviewer research is outside these counts.
+
+Three separate reviewers received unlabeled pairs and checked sources.
+The experimenter reviewed Anthropic with the variant key visible.
+Judge indirect questions too. Both versions left issues open. Readers
+favored the original on Alliance succession and Bloomberg retention.
+The candidate incorrectly attributed missing Apple shipment data to
+[IDC](https://www.idc.com/tech-market-trends/smartphone-market-share/).
+It inferred a trend by comparing a full year with nine months at
+Anthropic. Both versions lacked the expenditure lines in the
+[amended filing](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm).
+The two problems require different remedies. The writer can avoid an
+invalid comparison. It cannot retrieve an omitted number.
+
+Reject this relaxation. Next test a shorter shared rule with a specific
+place for one question, triggered only by a gap that could change the
+verdict. Check whether the premise is true and the proposed test useful.
+
+## 70 · Require one direct question when a missing link matters
+
+Test a shorter shared writing rule. Preserve known outcomes, ask a
+neutral question and specify the observation that would decide it.
+
+| Metric | Round 69 control | Shorter rule with direct question |
+| --- | ---: | ---: |
+| Reports with a direct question, draft / final | 0 / 0 | 2 / 3 |
+| Unsupported Functional verdicts on the Apple record | 0/1 | 1/1 |
+| Model inferences | 8 | 8 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 189,879 | 169,610 |
+| Input tokens | 90,931 | 88,025 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 90,931 | 88,025 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+Same records as round 69. The Alliance question asked about funding
+while assuming newer staff take over technical work. Bloomberg offered a
+choice between several bundled explanations. In Anthropic, Review added
+a question about continuing obligations that one year of spending could
+not resolve.
+
+Apple had no question. The recorded Review decision credited new
+executives with company-wide annual results. One appointment came just
+25 days before year-end. No observation linked the individuals' newly
+assumed work to those results. Neither the question count nor the cost
+savings justifies acceptance. Next isolate a single unknown and test
+the Review decision separately on the same draft.
+
+## 71 · Ask for the most important missing fact
+
+Keep the source, scope and date instructions. Replace repetitive
+missing-data advice with one question and one way to answer it.
+
+| Metric | Round 69 control | Single unknown |
+| --- | ---: | ---: |
+| Direct questions in drafts / reports | 0 / 0 | 4 / 4 |
+| Unsupported Functional verdicts on the Apple record | 0/1 | 1/1 |
+| Model inferences | 8 | 8 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 189,879 | 162,491 |
+| Input tokens | 90,931 | 90,908 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 90,931 | 90,908 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+All four record comparisons in `16-questions/compare.py one` passed.
+The Alliance asks whether contributions covered expenses. Compare the
+contribution line specifically, since total revenue can include other
+income. Anthropic asks for full-year cash flow before year-end. A
+completed nine-month period could already answer a narrower question.
+Bloomberg asks how much surplus is retained, presupposing some surplus.
+[Commitments](https://citylab.bloomberg.org/people/patti-harris/) also
+do not establish cash paid in a given year. Apple asks about attrition
+while leaving the more important causal claim in the verdict.
+
+A neutral-looking question can coexist with the unsupported statement
+it should replace. Test removal of the claim at the point of judgment.
+A useful replacement should admit a negative or zero answer and name
+a feasible measurement for the period in question.
+
+## 72 · Trace a result to the person who took over the work
+
+Change just the transfer test in Review. Distinguish appointment from
+demonstrated delivery without losing documented work by a person or team.
+
+| Metric | Current Review | Explicit connection |
+| --- | ---: | ---: |
+| Correct fixture judgments | 4/4 | 4/4 |
+| Apple and Anthropic draft withdrawals | 2/2 | 2/2 |
+| Model inferences, fixtures + actual | 4 + 2 | 4 + 2 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 16,135 + 65,753 | 17,161 + 53,210 |
+| Input tokens | 5,846 + 32,477 | 5,934 + 32,521 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 38,323 | 38,455 |
+| Lua lines, fixture / full copy | 543 / 1,043 | unchanged |
+
+In `18-handoffs`, both arms distinguished a signed release and team
+delivery from coincident results and a planned handoff. The unit probe
+returns the review decision before rendering. Real replays began
+immediately before Review on the round 70 drafts. Drafts and records
+matched byte for byte. The original rule reversed its earlier Apple
+judgment. Both arms kept the Apple surplus separate from the unsupported
+attribution. Anthropic renewal remained unknown. No demonstrated benefit
+from adding more prose to Review. Test the earlier Synthesis decision.

@@ -899,3 +899,66 @@ and renewal. Who took over which work and delivered what? Over the same
 period and scope, what resources remained after sustaining it? Include a
 positive control with evidence for both, so a reviewer cannot pass by
 withholding every verdict.
+
+## Make a shared tool limit visible where the model chooses the tool
+
+A worker checking eight claims asked to open five pages at once. The
+implementation opened one and returned four budget warnings. A rule at
+the end of the instructions had left the scope of the budget unclear.
+
+In the tool description, say what the single call should resolve, which
+items share the limit and whether calls can run together. Keep the
+enforcement in code. Count requests attempted, pages actually returned
+and complete decisions separately. In round 64 the revised tool received
+one request per batch. One batch still exhausted its generation limit.
+
+## Count contributing observations as well as finished facts
+
+An editor can raise the number of accepted facts by splitting one
+observation into several sentences or by finding new material. Freeze
+the input IDs, exclude rejected observations and count the distinct IDs
+that still support a claim after audit. Count newly acquired sources
+separately. In round 63 four more facts survived without increasing the
+number of original observations represented.
+
+Read a sample of the links as well. A fact can cite an observation
+without preserving its decisive detail. Check whether removing that
+detail would change the answer.
+
+## Change the size of a failed retry
+
+A verification worker exhausted its generation limit on the same group
+twice. Disabling its source lookup left two of three difficult groups
+unfinished. Smaller groups finished all three and kept the source check.
+
+Retry just the failed group. Partition the original list, collect results
+in partition order and check every ID before accepting them. Bound the
+number of retries. Simulate a failure between two successful groups and
+try odd sizes and a singleton. Measure the cost of the extra lookups on
+real failures before changing the normal batch size.
+
+## Separate selecting evidence from rewriting it
+
+When an earlier stage has already corrected the wording, a later editor
+can silently reverse the correction. Let the editor select a statement
+by ID. Copy the approved wording from that ID and audit the support for
+the whole sentence, including any additional citations.
+
+Measure how many original observations survive and check a sample of
+the newly included claims against their sources. In round 66 the editor
+preserved a mistaken attribution exactly. Agreement with an intermediate
+record measured fidelity to that record. It could not establish truth.
+
+## Restore the original group before trusting an isolated example
+
+An attribution error disappeared in a four-item exercise, even after
+reversing the order. With all eight original observations and a live
+lookup, it returned in three of three controls. The shorter exercise
+tested a different decision environment.
+
+Reproduce the original neighbors, order and lookup budget. Check
+whether separate extracts from a page have the same speaker before
+linking their experiences. Preserve any useful fact within one passage.
+Include a positive control where two dated messages are signed by the
+same author. Score the meaning of the revised sentence, since even
+a decision labeled "narrow" can preserve the error.
