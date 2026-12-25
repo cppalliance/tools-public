@@ -3578,3 +3578,55 @@ Byte-for-byte reassembly and offline replay passed. Zero model calls,
 one web call, 142-character receipt. All nine section headings survived
 and no cite_note markers or CSS remained. One update link and one
 Wikidata edit icon survived outside the usual section controls.
+
+## 169 · Mark one paragraph left to right
+
+Gemini 4 Carbon low. Four exact excerpts from the stored Wikipedia
+article, a separate key with four planted errors and five supported
+controls, no retrieval. All four errors flagged. Four controls cleared.
+I omitted the roster heading, so the reviewer reasonably questioned
+the CEO title. No unchecked words. Two calls, 3,169 in, 737 out.
+
+## 170 · Restore the roster heading
+
+Only the original list heading changed. Four errors flagged, five
+controls cleared, no unchecked words. Two calls, 2,964 in, 702 out.
+The reviewer flagged “currently” but accepted “employs”. Removing the
+adverb would leave the same unsupported implication.
+
+## 171 · Hide the time claim in the verb
+
+Removed “currently”. Full coverage, five controls retained. The model
+approved “employs” against the undated row. It caught the other three
+errors. Strict whole-phrase scoring credited two because the verifier
+disputed “Five different” and cleared “people”. Its explanation counted
+four people correctly. Two calls, 2,895 in, 728 out.
+
+## 172 · Repeat the implicit time claim
+
+Same input and prompt. Three of four errors flagged, all five controls
+retained. Approved “employs” again. No unchecked words. Three calls,
+6,692 in including cache, 1,367 out.
+
+## 173 · Check the time implied by each verb
+
+Added a rule to check each verb against the time period established
+by its evidence. Same input as 171. Four of four flagged, five of five
+controls retained. The reviewer isolated “employs” and verified the
+number. Three calls, 7,078 in including cache, 1,325 out.
+
+## 174 · Repeat the verb check
+
+Same as 173. Four of four flagged and five of five controls retained.
+The reviewer marked “it employs”. Three calls, 7,105 in including cache,
+1,346 out. No missing words in either run. This tests the same example
+that motivated the instruction, so transfer is unknown.
+
+## 175 · Corrected paragraph control
+
+Attributed the headcount to the profile, removed the company-records
+attribution, counted four people and used the reported $4.43 billion.
+All eight control phrases verified. One connector, no other marks and
+nothing unchecked. Five calls, 6,120 in, 390 out. Runs 169–175 replayed
+exactly. Quotation positions and draft byte ranges checked independently.
+One Wikipedia revision measures faithfulness to those excerpts only.

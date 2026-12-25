@@ -1355,3 +1355,19 @@ In 167 Carbon kept both dates yet upgraded a Wikipedia roster to
 “company records”. Check the provenance implied by the text of a claim
 and by the link label. A hyperlink alone does not establish who supplied
 a fact. Treat an undated table as undated even next to a dated row.
+
+## Check each verb against the time its evidence establishes
+
+In 171–172 every word received a mark while “employs” silently turned
+an undated number into a current claim. In 173–174 checking verb tense
+separately retained the value and rejected the time implication. Include
+a corrected paragraph to detect excessive rejection. Spot-check accepted
+marks too. A complete ledger can contain bad judgments.
+
+## Preserve headings when copying lists into evidence
+
+In 169 a roster without its heading established names and dates but
+lost what the dates measured. Copy the column labels, units, list heading
+and time scope together with the rows. Score critical words separately
+from span boundaries. Disputing “Five different” correctly caught the
+miscount even though the key also included “people”.
