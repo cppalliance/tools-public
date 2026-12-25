@@ -2366,3 +2366,34 @@ including the later contracts in the subtotal.
 Reject the edit. The two-arm replay did not establish the cause of the
 provider cache difference. Next remove the separately repeated analyst
 interpretations in a scratch copy and inspect both writing stages.
+
+## 81 · Ask the financial Scout for two comparable figures
+
+Find cash from operations and cash capital spending in the same period.
+For a charity check contributions against total expenses. Preserve
+period labels and report the two figures separately.
+
+| Metric | Original track | Ask for both figures |
+| --- | ---: | ---: |
+| Completed matched pairs | 0/4 | 0/4 |
+| Model inferences | 18 | 18 |
+| Searches / fetches / blocked | 17 / 7 / 0 | 17 / 7 / 2 |
+| Output tokens | 37,194 | 31,921 |
+| Input tokens | 121,730 | 97,941 |
+| Full preceding message prefix retained | 14/14 | 14/14 |
+| Cached input / total | 46.43% | 47.41% |
+| Uncached input | 65,216 | 51,505 |
+| Lua lines in worker probe | 517 | 517 |
+
+The `22-cash` fixture omitted the category definitions. All eight
+failed before inference. In `22b-cash`, restore those definitions
+and verify rendered messages against each original finance worker.
+Only the track text differed in the treatment. Fresh web responses and
+provider reuse could vary.
+
+Apple found [FY2026 capital spending](https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm)
+but only quarterly operating cash. Anthropic found nine-month cash
+from operations but missed the $925 million investment line. Microsoft
+spent several observations on buybacks. The Alliance found the filing
+index but could not establish the period of a search snippet. Reject
+the longer request. Next change which statement the worker seeks first.
