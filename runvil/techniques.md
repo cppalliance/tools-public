@@ -1022,3 +1022,64 @@ after new hiring. In another restore headcount, users and response
 times while keeping a pessimistic forecast. The first should support
 decline and the second should not. Check the final prose too. An
 improved verdict can still rest beside a faulty chronology.
+
+## Check the evidence after passage selection
+
+A Scout can read a correct rule, cite the right URL and still hand the
+reviewer an excerpt that supports only half of a sentence. In Briefer
+trial 94 the excerpt kept general delegation and lost the voting rule.
+Score the individual assertions against the saved excerpt. Track source
+accuracy separately so that a selection failure is distinguishable from
+a fabricated fact.
+
+## Measure a receipt across the entire conversation
+
+In Briefer trial 95 the Scout received every chunk exactly once, yet
+the provider counted over three times the input of a single full-page
+read. Earlier messages stay in later requests. Count total input, rounds
+and distinct text separately. Check the arguments the model actually
+sent before crediting a suggested retrieval limit.
+
+## Count tool calls within each round
+
+In Briefer trial 96 seven searches fit into three model rounds. A two-hit
+limit allowed the same total text through as the previous five-hit calls.
+For a bounded read, measure the passages delivered across the whole
+section and the share of the source they cover. Model round counts alone
+can hide how much a batched request retrieved.
+
+## Keep a record of unanswered questions
+
+A fact-only handoff can contain entirely supported observations and
+still lose part of the request. In trial 97 the Scout silently dropped
+the question about the latest ejection date. Check every part of the
+request against the observations and remaining questions together.
+Keep gaps separate from assertions about the world.
+
+## Remove the decisive sentence and leave a plausible substitute
+
+A question about one named power tests more than retrieval of the
+word “delegate”. Leave the general rule available, remove the specific
+exception and ask the same question. In trials 98–99 the specific
+answer moved to the unresolved list and the separately supported vote
+survived. Check both outcomes. Abstaining on everything also loses
+useful evidence.
+
+## Keep the quote and its antecedent together
+
+A verbatim span proves a string occurred. “This” can still point to
+several candidate decisions if the reviewer loses the preceding lines.
+In trials 100–101 a real ejection rule and a false admission rule used
+the identical quote. With the source chunk, the reviewer could tell
+which power the quote concerned. Test both a correct and a substituted
+subject, and score valid facts lost alongside false claims accepted.
+
+## Test a correct claim with the wrong citation
+
+When facts share passages, identify each allowed link explicitly. Hold
+the question, claim, URL and visible passages fixed. Change just one
+link so the right text is still visible under a different ID. In trials
+102–103 Verify dropped the mislinked fact and preserved the others.
+This catches borrowing across rows that a URL check would miss.
+Sharing text saved input here, but extra reasoning outweighed the
+saving. Measure both directions before adopting it for economy.

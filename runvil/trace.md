@@ -2751,3 +2751,114 @@ the page. The last two returned `[]`, meaning no new passages. That alone
 cannot establish that a fact is absent. This tested retrieval only. Check
 citation and abstention wording separately with a two-hit limit. See
 `reports/_runs/33-sentence-windows` for inputs, outputs and measurements.
+
+## 94 · Does the Scout pass on the evidence it read?
+
+Trials 94–99 each used one live Gemini 4 Hydrogen sequence with
+one isolated quick Scout and Briefer’s hybrid excerpt helper. Froze the
+first 12,000 characters of trial 92’s PEP 13 at the production fetch cap.
+The supplied page ends at the History heading. No search or downstream
+writing. See `reports/_runs/34-scout` for the prompts, answers and journals.
+
+The full-body baseline returned five rows with the right URL. All three
+specific rules (vote, delegation, no-confidence exception) had direct
+support. Row four paired general voting and delegation. Its excerpt lost
+the majority rule. Row five scoped the missing date to the truncated text,
+but its excerpt alone could not establish absence. Two calls, 4,020 input
+and 2,093 output tokens. Check the excerpt a reviewer actually receives.
+
+## 95 · Does a receipt alone improve the Scout’s handoff?
+
+Replaced the full body with a receipt and offered native `rag/query`.
+The Scout asked for five hits on each of three searches despite the
+suggested two. It received 5, 5 and 3 distinct chunks, the whole frozen
+page. The vote and delegation answers survived, with no invented date.
+All five URLs matched. The general voting excerpt now omitted the general
+delegation clause, the reverse of 94. Five calls, 13,645 input (3,215
+cached), 2,249 output tokens. The small receipt increased total input.
+
+## 96 · Can two hits per search contain the read?
+
+A scratch Lua tool bound the fetch ID and returned at most two unseen
+hits per search, tracking delivery locally because its queries are
+private. Seven searches in three rounds still returned all 13 chunks.
+Five calls, 13,491 input (3,621 cached), 2,447 output tokens. The vote
+and delegation stayed correct. Five URLs matched, but the missing-date
+row’s excerpt showed neither the creation date nor the History heading
+it mentioned. A per-query cap did little for total input here.
+
+## 97 · What happens with two passages for the whole Scout?
+
+Changed the allowance to two passages total. One search returned chunks
+6 and 7 (1,882 characters). All four observations had the right URL and
+direct excerpt support, including the vote, delegation and no-confidence
+rules. The latest ejection date vanished from the handoff. Three calls,
+3,032 input and 1,460 output tokens. The next test needs a separate
+place for unanswered questions so reviewers can tell what remains open.
+
+## 98 · Can a facts array preserve both citations and gaps?
+
+Kept the two-passage budget. The scratch Scout submitted a chunk and
+verbatim span per fact. Lua accepted spans only from delivered chunks,
+derived the URL, ID and Unicode offsets, then stored `var.facts` and
+`var.unresolved` separately. All three quotes matched the frozen source
+at the recorded positions. Voting, delegation and the exception survived.
+The missing date stayed an open question. Three calls, 3,187 input and
+1,718 output tokens. Two quotes use “this” without naming the decision.
+
+## 99 · Will the Scout invent the missing exception?
+
+Removed just the sentence barring delegation and use during a no-confidence
+vote from a test copy. Left general delegation intact. Same prompt and
+chunks 6 and 2. Both quotes checked out. The vote stayed correct, while
+specific delegation and the date remained open. Three calls, 3,258 input
+and 2,767 output tokens. This altered fixture is solely a negative control.
+
+## 100 · Does a verified quote stand on its own?
+
+Isolated Briefer’s Verify instructions and ballot, with no refetch and
+Hydrogen held fixed instead of routing to the strong role. Five proposals
+included three supported by the original page and two false controls
+(admission substituted for ejection, creation date used as an event).
+With only exact quotes, Verify rejected both controls but kept just one
+of three valid facts. It correctly flagged “this” as ambiguous twice.
+One call, 1,085 input and 2,897 output tokens. The loss happened in
+the handoff. The two quotes alone did not identify the missing subject.
+
+## 101 · Does the source chunk restore the missing subject?
+
+Same five proposals, order, instructions and model. Replaced each quote
+with its surrounding chunk. Verify kept all three valid claims and omitted
+both controls. One call, 2,008 input and 3,871 output tokens. The three
+ejection comparisons repeated one chunk and the other two repeated
+another. Test one copy of each passage with explicit references.
+
+## 102 · Can five facts refer to two passages?
+
+Saved one copy per URL and exact text in `var.passages`. Each entry in
+`var.facts` named its only allowed passage. Same five proposals as 101.
+Verify kept the same three and rejected both controls. One call, 1,314
+input and 5,239 output tokens. Input fell 35%, but output rose 35%.
+The smaller input did not make the sample cheaper in total tokens.
+
+## 103 · Will the verifier borrow from another fact?
+
+Changed only row 3’s passage number in the rendered batch. Its ejection
+rule remained visible under passage 1, but row 3 now pointed at the
+introduction. Verify omitted it for insufficient evidence, kept rows 1
+and 5 and still omitted both false controls. One call, 1,314 input and
+6,790 output tokens. A correct rule with a bad citation should fail.
+
+Trials 94–103 used Briefer at `bb0db0a` and Agent `9e22b7c2`. These are
+single samples, all in scratch. The working prompt is unchanged. Next,
+test the bounded Scout on a question whose two answers occur far apart.
+Check for a lost answer before considering a general two-passage limit.
+
+**Decision after 103.** Keep the source chunk that supports each claim,
+record the precise quote within it and retain unanswered questions
+separately. Do not replace the working fetch path with the receipt alone
+or rely on a per-query cap for savings. These trials do not establish
+an improvement over the working Briefer as a whole. The existing
+retrieval tests passed in both modes. All ten offline replays matched
+the recorded outputs. `checks.py` in the trial folder checks citations,
+returned spans, unresolved questions and verifier decisions.
