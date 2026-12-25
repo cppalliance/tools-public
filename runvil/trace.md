@@ -1744,3 +1744,38 @@ changed only the start of Brief to report the restored subject and test count.
 The 71 calls in its summary were inherited. The probe ran offline.
 This establishes that development can use the journal when the prefix is
 compatible. It does not establish that arbitrary prompt revisions can share it.
+
+## 62 · Return execution control to Runvil
+
+Accept a text request, retain the evidence and analysis in the store, and let
+the debugger pause or resume the run. Preserve both handoffs exactly.
+
+| Metric | Round 59 separate invocations | One journal, two pauses |
+| --- | ---: | ---: |
+| Quick Alliance report and intact handoffs | 1/1 | 1/1 |
+| Model inferences | 62 | 66 |
+| Searches / fetches | 22 / 17 | 22 / 17 |
+| Output tokens | 246,063 | 266,009 |
+| Input tokens | 322,624 | 377,446 |
+| Full preceding message prefix retained | — | 34/35 continuations |
+| Cached input / total | 26.00% | 24.14% |
+| Uncached input | 238,745 | 286,314 |
+| Lua lines in working prompt | 1,223 | 1,165 |
+
+The user requested removal of the scope arguments. On `master` after
+`d48cc60`, removed `stage`, `packet`, `analysis`, their dispatch and the two
+import paths. The working file now has 1,165 Lua lines of 2,568 (45.4%).
+All six interface tests passed. It accepted plain text and a text object,
+rejected missing text and rejected each former option.
+
+`11-debugger/alliance/run.sqlite` run 1 paused before Analyze at 929.
+Continue 1 produced run 2, which paused before Brief at 1,250. Continue 2
+produced run 3. The three portions used 54, 10 and two new calls. Analysis
+and writing made zero web calls. Five research files and both analysis files
+survived their boundaries byte for byte. Stored and returned reports matched.
+The report kept an Indeterminate verdict and correctly limited the financial
+gap to the available evidence. These were fresh searches, so the cost
+difference cannot be attributed to the interface. In particular the editor
+had to resubmit missing subject fields and the audit kept only 17 of 32
+proposals. Next isolate whether URL paths lead the editor to restore qualifiers
+the verifier removed.
