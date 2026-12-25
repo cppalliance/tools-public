@@ -1451,7 +1451,7 @@ A gap in the record leaves that part open.
 1. `Terminal` - Active decline, a broken knowledge tradition and no one with effective power to arrest the decline.
 2. `Cargo Cult` - The ceremony persists while its promised function or underlying understanding has demonstrably disappeared.
 3. `Abandoned` - An institution that once worked now decays on inherited routines. Evidence from the last three years shows a failure to adapt to new conditions.
-4. `Degrading` - Practitioners still maintain the core function, but observed losses of capability, resources or legitimacy outpace renewal. Show that the imbalance persists beyond an isolated setback.
+4. `Degrading` - Practitioners still maintain the core function, but observed losses of capability, resources or legitimacy outpace renewal. Trace one sustained net loss in the work itself. Compare what was lost with what replaced it, on the same measure across comparable periods. Missing proof of recovery leaves the balance unknown. Several risks together cannot substitute for that comparison.
 5. `Functional` - Who exercised effective control? What skilled work did newer practitioners take over? What did continued delivery consume, and how did renewal more than cover it? Answer all three from observed results.
 6. `Indeterminate` - The evidence cannot establish a prognosis. Name the decisive missing observation.
 

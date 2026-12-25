@@ -1008,3 +1008,17 @@ as one claim after a correction. Reject or narrow any label that no
 longer follows. Inspect both the new information recovered and valid
 claims lost on unchanged inputs. A second model vote can vary even
 when the text is identical.
+
+## Use the same measure to test decline and recovery
+
+A judgment of decline can sound well supported because several risks
+point in the same direction. Those risks can coexist with growth or
+successful replacement. Ask which capacity, resource or outcome shrank
+after replacement and compare it across like periods. If replacement
+is unknown, the net balance remains open.
+
+Hold the level of initial loss fixed. In one fixture continue the loss
+after new hiring. In another restore headcount, users and response
+times while keeping a pessimistic forecast. The first should support
+decline and the second should not. Check the final prose too. An
+improved verdict can still rest beside a faulty chronology.

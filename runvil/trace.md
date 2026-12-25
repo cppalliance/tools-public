@@ -2642,3 +2642,36 @@ of a correction. The two shortened Microsoft and Anthropic claims with
 stale period labels were still rejected. Do not add the new pass yet.
 Test a smaller change in which each proposed supplement records one
 event with its own date, then check it against a known negative case.
+
+## 90 · Does the corrected verdict survive the writer?
+
+Keep the OpenAI packet fixed through Synthesis, Brief and Review.
+Test whether asking for one sustained net loss changes the final
+judgment without removing the evidence of risk.
+
+| Metric | Original path | Net-loss test |
+| --- | ---: | ---: |
+| Final prognosis | Degrading | Indeterminate |
+| Direct questions in summary | 0 | 1 |
+| Model inferences | 3 | 3 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 63,482 | 56,084 |
+| Input tokens | 51,488 | 51,160 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 51,488 | 51,160 |
+| Lua lines | 1,197 | 1,197 |
+
+In `30-net-loss/full`, continue the first of the two matched candidate
+decisions from round 87. Totals include its Synthesis call once, with
+the same evidence file as `20-wide/openai`. The candidate retained the
+risk discussion and asked what monitoring detected after July. It still
+misstates who notified whom. [OpenAI's timeline](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)
+describes an internal alert on July 19. The later question also needs
+a denominator or comparison before interpreting any change in detection.
+
+Accept the narrower decline rule based on the observed distinction
+between missing recovery evidence and sustained loss. It does not
+repair event attribution. The execution copy regenerated from the
+candidate exactly matched the replayed prompt. The original nine reports
+and their ratings remain frozen at c68144f.
