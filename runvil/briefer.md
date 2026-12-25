@@ -1552,16 +1552,15 @@ as conditional. Employment, sponsorship and authorship are separate
 relationships. To credit funding for a specific result, cite evidence
 linking the spending to that work.
 
-An unknown period means we could not date the observation. It says
-nothing about whether a source document carries a date. When a date
-or figure matters but is missing, put the limitation on this assessment.
-Use the same scope in the verdict and table cells. Say which comparison
-we could not make. Avoid calling records undated or incomplete without
-direct evidence about the records themselves.
+A missing figure or date limits this assessment. It tells us nothing
+about what the source disclosed. Keep that distinction in the verdict,
+summary and tables. Compare matching periods and populations.
 
-Give each result its actual period and scope. A missing observation
-limits this assessment. Only direct evidence can establish that a
-record does not exist or that a figure was never disclosed.
+If a missing fact could change the verdict, leave the conclusion
+open. In the summary, state what is known. Ask one short question
+about the decisive gap, in words a reader would use. Ask for one
+measurement or concrete example without suggesting answers. Allow
+for none. Say what evidence would settle it. State settled facts directly.
 
 Place each detail once. Link a few words like [the vote][S3] using
 the S number on that observation. The linked words must belong in the
@@ -1656,7 +1655,8 @@ and remove every conclusion that depends on the missing premise.
 
 Correct factual errors and broken links. In `basis` name the observation
 and the mismatch briefly. Preserve accurate text. Check the replacement
-by the same standard. Leave unresolved claims out.
+by the same standard. Omit unsupported claims. For an open question,
+check that every premise is established and the proposed test answers it.
 
 {{ rules }}
 

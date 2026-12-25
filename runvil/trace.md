@@ -2223,3 +2223,35 @@ against a loss plus no transfer, ignoring mixed outcomes. Review tried
 23 edits, exceeding its limit of 20. The corrected attempt consumed an
 extra 39,965 input tokens. Reject the suggested alternatives. Test a
 single request for an observation and investigate the edit limit.
+
+## 77 · Request one measurement or example without suggesting answers
+
+Preserve the revised verdict and ask a reader-facing question about
+the most consequential gap. Do not supply a list of alternatives.
+
+| Metric | Round 76 control | Ask for an observation |
+| --- | ---: | ---: |
+| Unsupported Functional judgments | 0/4 | 0/4 |
+| Summaries containing a direct question | 0/4 | 4/4 |
+| Questions asking for a single observation | 0/4 | 3/4 |
+| Model inferences | 8 | 8 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 156,475 | 159,579 |
+| Input tokens | 90,705 | 91,355 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 0% | 0% |
+| Uncached input | 90,705 | 91,355 |
+| Lua lines in replay copies | 1,043 or 1,165 | unchanged |
+
+Reused the same four Synthesis decisions in `19-verdict`. Within
+each pair the rendered records matched. Apple asked for a result
+someone delivered after a handoff. The Alliance asked how much it
+received. Contributions alone cannot show cost coverage. Anthropic
+asked what portion of the next year's commitments free cash flow covers.
+The periods would have to match. Bloomberg still asked for either a
+surplus or a handoff. Several answers listed more evidence than needed.
+
+Adopt this version for broader evaluation. Replacing doubtful judgments
+requires the earlier Synthesis test too. The improvement is a clearer
+description of what is at issue. These cases do not demonstrate higher
+factual accuracy from the writing rule alone.
