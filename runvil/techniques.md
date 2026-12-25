@@ -1327,3 +1327,31 @@ bounded replacement attempts. Keep the search budget separate from the
 readable-page target. Test the links against the actual fetched URL set
 and audit support separately. A browser save, a downloaded body and a
 Markdown extract have different sizes even when the article is the same.
+
+## Measure retained paragraphs separately from URL and citation cost
+
+In 162 the whole article fit under 40,000 characters once link destinations
+moved out of the prose. The citation metadata took another 20,159 characters.
+Keep a lookup from each marker to its note. A linked source is a lead until
+its contents have been read. Test exact reassembly before judging a writer.
+
+## A complete read can still omit lists
+
+Compare the extracted headings and lists with the DOM. In 163 the character
+limit was gone, but Readability still dropped the succession lists. In 164
+the independent extraction kept those lists. Keep source IDs and link
+destinations outside sentences. Keep dated and undated measures distinct.
+
+## Count people separately from appointments
+
+Trial 165 counted four individuals in five CEO terms as five people,
+even with high effort. Inspect totals the writer added to lists. When
+the source enumerates terms, report the terms or count distinct people
+separately. Check new numbers even if the surrounding names are correct.
+
+## Distinguish source identity from reported content
+
+In 167 Carbon kept both dates yet upgraded a Wikipedia roster to
+“company records”. Check the provenance implied by the text of a claim
+and by the link label. A hyperlink alone does not establish who supplied
+a fact. Treat an undated table as undated even next to a dated row.

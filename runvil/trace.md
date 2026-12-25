@@ -3507,3 +3507,74 @@ nonempty article paragraphs after whitespace normalization. A browser save
 was 870,580 bytes and the downloaded response was 614,730. Embedded style
 text accounted for 159,169 additional bytes, tags another 96,110. The rest
 differed by 571 bytes. File size alone exaggerated the content difference.
+
+## 162 · Measure a full Wikipedia article before writing
+
+Local DOM baseline on the 614,730-byte response from 161. The prior
+40,000-character extract stopped inside the edit link at Controversies.
+The independent extractor kept all 64 paragraphs, removed controls,
+indexed 328 unique URLs and mapped 152 inline citations to 138 notes.
+Article text with compact links used 28,865 characters. Including source
+notes beside their sections took 49,024. Two pieces of 36,604 and 12,420
+characters reassembled exactly. No writer or independent verification.
+
+## 163 · Save full Readability output privately
+
+Runvil MCP fetched the Bloomberg L.P. page into article.md. One tool call,
+zero model calls. A 134-character receipt described 83,042 characters
+(83,076 bytes) of Markdown. The edit buttons were gone. The source still
+had runs of broken footnote links. Readability omitted the dedicated
+senior leadership lists even though the tool returned all its output.
+
+## 164 · Two writers on the complete DOM baseline
+
+The first schema check rejected undeclared nested fields before inference.
+Declared the fields and kept the notes, marker map and URL table outside
+the writers' prose. Input slices were 19,816 and 7,707 characters.
+Two calls used 6,734 input and 6,893 output tokens including reasoning.
+Six main sections, 16,958 characters, 18 article links plus two credit
+links. Offline replay matched. The introduction juxtaposed an undated
+headcount with dated revenue. Links were to one revision, with no
+independent checks. No paired trial measured a hallucination effect.
+
+## 165 · Raise only writer effort from lowest to high
+
+Same Hydrogen model and instructions as 164. The two stored inputs were
+byte-identical. Both runs used 6,734 input tokens and replayed exactly.
+High used 29,327 output tokens including 24,237 reasoning, versus 6,893
+including 3,262. Summed model time rose from 25.3 to 111.7 seconds.
+The report grew from 2,320 to 3,330 whitespace tokens excluding URLs,
+with 30 article links versus 18. High labeled the undated headcount
+explicitly. Both preserved the Grauer date conflict, the reported 2008
+price, the 2011 dismissal and the partial 2013 survival. High introduced
+“five chief executives” by counting Michael Bloomberg twice. One pair
+does not establish a general effect. Keep the production setting unchanged.
+
+## 166 · Test the explicit MediaWiki article region
+
+The first direct rendering recovered the senior leadership lists and
+removed the inline cite_note runs. The 107,195 characters included
+style rules from the page. Rejected this extraction. Extended the DOM
+filter and regression fixture to cover style, script and maintenance
+blocks before the Markdown renderer.
+
+## 167 · Gemini 4 Carbon at low effort
+
+Same instructions and byte-identical writer inputs as 164 and 165.
+Two calls, 6,734 input tokens, 4,878 output, 53.5 seconds summed model
+time. The joined draft had 3,207 whitespace tokens excluding URLs and 27
+article links. It kept the Grauer conflict, the reported price, the
+leadership sequence and the partial 2013 case outcome. It avoided the
+five-CEO count. It also called the article's list “company records” and
+used an undated headcount as current. Offline replay matched. This is
+a useful drafting candidate. No general quality or cost ranking from
+one page, and no independent source verification.
+
+## 168 · Full store read with Lua fanout
+
+After the style filter, the complete MediaWiki region used 83,728
+characters. Three workers read 39,936, 7,040 and 36,752 characters.
+Byte-for-byte reassembly and offline replay passed. Zero model calls,
+one web call, 142-character receipt. All nine section headings survived
+and no cite_note markers or CSS remained. One update link and one
+Wikidata edit icon survived outside the usual section controls.
