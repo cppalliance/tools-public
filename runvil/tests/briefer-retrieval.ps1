@@ -13,6 +13,19 @@ $end = $prompt.IndexOf("## Great Founder Theory`n")
 if ($start -lt 0 -or $end -le $start) { throw "Expected Briefer library section" }
 $library = $prompt.Substring($start, $end - $start)
 
+# Exercise the actual editor and verifier callbacks without a model.
+$editor = $prompt.IndexOf('local web = lib.offer_web(4, 2, seen')
+$editorEnd = $prompt.IndexOf('local fact = lib.schema({', $editor)
+$verify = $prompt.IndexOf('local checked, fetched, extra =')
+$verifyEnd = $prompt.IndexOf('lib.ballot(item,', $verify)
+# Retain the generated tool handles for direct calls from the test.
+$handles = @'
+local lib, callbacks = {}, {}
+for key, value in pairs(require("/Lib")) do lib[key] = value end
+function lib.offer(name, desc, fields, fn)
+  callbacks[name] = tools.adhoc({name=name, description=desc, parameters=lib.schema(fields)},fn)
+end
+'@
 $fixture = @'
 ---
 name: briefer-retrieval-fixture
@@ -44,11 +57,62 @@ local url = "https://example.org/disclosure"
 local old = "In 2024 Delta reported revenue of $31.2 million."
 local correction = "In 2025 Delta reported revenue of $13.2 million, not $31.2 million. Delta North was a separate firm."
 local body = item == "2024" and old or correction
-local sources, seen = json.array(), {}
+local sources, seen, pages = json.array(), {}, {}
 lib.record_page(sources, seen, "https://example.org/redirect",
-  "url: "..url.."\ntruncated: false\nextraction: readability\n\n"..body, var.source_index)
+  "url: "..url.."\ntruncated: false\nextraction: readability\n\n"..body, var.source_index, pages)
+local web = {sources=sources, pages=pages}
+local excerpt = assert(lib.support(web, url, "amount", body))
+assert(excerpt.page == body and excerpt.quote == body and excerpt.quote_start == 1)
+assert(not var.hybrid or excerpt.document == sources[1].id)
+assert(not lib.support(web, url, "wrong source", item=="2024" and correction or old))
+assert(not lib.support(web, url, "blank", "  "))
 assert(seen[url] and seen["https://example.org/redirect"])
 return json.encode(sources)
+```
+
+## Shared sources
+
+```lua
+if var.hybrid then
+  -- TEST_HANDLES
+  local seen, checks, notes = {}, {}, {}
+  -- EDITOR_CALLBACKS
+  assert(web.before_web())
+  local result = json.decode(tools.call(callbacks.evidence_leads, {query="Delta 2025 revenue correction"}))
+  assert(#result.passages == 2 and web.before_web())
+  messages:assistant("Read the cached correction.")
+  assert(not web.before_web())
+  local number
+  for _, p in ipairs(result.passages) do
+    if p.text:find("2025") then number = p.passage end
+  end
+  assert(number)
+  local cite = {passage=number, fact="Delta reported $13.2 million for 2025.",quote="$999"}
+  tools.call(callbacks.cite_passage, cite)
+  assert(#checks == 0)
+  cite.quote = "not $31.2 million"
+  assert(tools.call(callbacks.cite_passage,cite) == "Observation 1")
+  assert(checks[1].excerpt.document == var.second[1].id)
+  assert(checks[1].source == "https://example.org/disclosure")
+  assert(checks[1].excerpt.page:find("Delta North"))
+  assert(not next(seen) and web.fetches == 0 and web.searches == 0)
+end
+```
+
+## Verify
+
+```lua
+if var.hybrid then
+  -- TEST_HANDLES
+  local item = {{id=1,source="https://example.org/disclosure",fact="Delta 2025 revenue",
+    excerpt={document=var.first[1].id}}}
+  -- VERIFY_CALLBACKS
+  local response = json.decode(tools.call(callbacks.read_source,{id=1}))
+  assert(#response.cached == 1 and response.cached[1].document == var.first[1].id)
+  assert(response.cached[1].page:find("2024") and not response.cached[1].page:find("2025"))
+  assert(tools.call(callbacks.read_source,{id=1}):find("Read the cached passages",1,true))
+  assert(not fetched)
+end
 ```
 
 ## Editor
@@ -76,8 +140,24 @@ local function receive(body)
     "url: "..url.."\ntruncated: false\nextraction: plain\n\n"..body, var.source_index)
 end
 if var.hybrid then
-  local leads = json.decode(lib.leads("sources",fact)).untrusted_leads
+  local passages = {}
+  local leads = json.decode(lib.leads("sources", fact, passages)).passages
   assert(#leads == 2 and leads[1].url == url and leads[2].url == url)
+  assert(#json.decode(lib.leads("sources",fact,passages)).passages == 0)
+  for _, lead in ipairs(leads) do
+    local hit = passages[lead.passage]
+    local quote = "not $31.2 million"
+    if hit.id == var.second[1].id then
+      assert(lib.matches(hit,quote))
+      local evidence = lib.passage(hit,quote)
+      assert(evidence.document == var.second[1].id and evidence.page == lead.text)
+      assert(evidence.chunk == 1 and evidence.quote == quote)
+    else
+      assert(not lib.matches(hit,quote))
+    end
+    assert(not lib.matches(hit," ") and not lib.matches(hit,"$100 million"))
+  end
+  assert(not lib.matches(passages[8],"unknown"))
   assert(not lib.check_urls({url}, seen))
   assert(not next(lib.excerpt(mine, url, fact)))
 end
@@ -107,6 +187,17 @@ assert(not next(lib.excerpt(hits, alias, "zoology")))
 
 mine = json.array()
 receive(string.rep("Cost was €123 in September. ",320))
+local quote = "Élodie reported €123 (net) for June."
+local body = string.rep("🧭",2100)..quote..string.rep("ø",2100)
+local web = {pages={[url]={body=body}}, sources={}}
+local exact = assert(lib.support(web,url,"June amount",quote))
+assert(exact.quote_start == 2101 and exact.quote_end == 2100+utf8.len(quote))
+assert(exact.page:find(quote,1,true) and utf8.len(exact.page)==1900)
+assert(not lib.support(web,url,"invented","€999"))
+assert(not lib.support(web,url,"oversize",body))
+local search = {pages={},sources=hits}
+assert(lib.support(search, alias, "Delta forecast", "").snippets)
+assert(not lib.support(search, alias, "Delta forecast", "unseen page"))
 local long = lib.excerpt(mine, url, "September cost €123")
 assert(long.page:find("€123") and utf8.len(long.page) <= 1900)
 return json.encode({mode=args.text, isolated=true, paraphrase=paraphrase.page ~= nil,
@@ -114,6 +205,11 @@ return json.encode({mode=args.text, isolated=true, paraphrase=paraphrase.page ~=
 ```
 '@
 
+$fixture = $fixture.Replace('-- TEST_HANDLES', $handles)
+$fixture = $fixture.Replace('-- EDITOR_CALLBACKS', $prompt.Substring($editor,$editorEnd-$editor))
+$fixture = $fixture.Replace('-- VERIFY_CALLBACKS', $prompt.Substring($verify,$verifyEnd-$verify))
+& $Runvil $source --check --offline --no-keyring --input '{"text":"fixture"}'
+if ($LASTEXITCODE -ne 0) { throw "Briefer default check failed" }
 $modes = if ($LexicalOnly) { @('lexical') } else { @('lexical','hybrid') }
 foreach ($mode in $modes) {
     $inputJson = @{text="fixture"; retrieval=$mode} | ConvertTo-Json -Compress

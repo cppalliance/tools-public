@@ -14,7 +14,7 @@ args:
     retrieval:
       type: string
       enum: [lexical, hybrid]
-      description: Use lexical excerpts by default or hybrid retrieval across fetched pages
+      description: Use a shared hybrid source index by default or select lexical excerpts only
   required: [text]
   additionalProperties: false
 ---
@@ -26,10 +26,11 @@ evidence would change the verdict? The Briefer combines Great Founder
 Theory, industrial organization and political risk analysis. It tests
 45 core questions and up to five drawn from the subject's domain.
 
-Set `retrieval` to `hybrid` to search fetched pages by meaning and exact words.
-The first use needs the local CPU runtime and about 35 MB of model files.
-Page text and returned passages remain in the journal. Omit the option for
-the original lexical workflow.
+Each Scout reads the full returned page (up to 12,000 characters) and
+adds it to a shared index for this run. Verification and follow-up can
+reuse those pages before going online. Hybrid retrieval uses a local CPU
+runtime and about 35 MB of model files. Page text and passages remain
+in the journal. Set `retrieval` to `lexical` to skip the shared index.
 
 ![The Briefer](images/briefer.1.jpg)
 
@@ -252,7 +253,8 @@ subject matter before judging how much independent support they have.
 local lib = require("/Lib")
 local names = lib.slugs(prompt.section("/Evidence/Categories", "list").items)
 local buckets, gaps = {}, json.array()
-if args.retrieval == "hybrid" then
+local questions = json.array()
+if args.retrieval ~= "lexical" then
   rag.create("sources", {method="hybrid", chunk_chars=900, overlap=150})
   var.source_index = "sources"
 end
@@ -261,10 +263,14 @@ for i, r in ipairs(tasks.fanout("Scout", prompt.section("Tracks", "list").items)
   if r.exhausted then
     gaps[#gaps+1] = i
   else
-    for _, f in ipairs(json.decode(r.text)) do table.insert(buckets[f.category], f) end
+    local batch = json.decode(r.text)
+    for _, f in ipairs(batch.facts) do table.insert(buckets[f.category], f) end
+    for _, q in ipairs(batch.unresolved) do
+      questions[#questions+1] = q
+    end
   end
 end
-var.packets, var.missed_tracks = buckets, gaps
+var.packets, var.missed_tracks, var.open_questions = buckets, gaps, lib.uniq(questions)
 ```
 
 ### Tracks
@@ -309,7 +315,10 @@ If a newer record is listed but unreadable, report what you could verify.
 Keep the most useful {{ cap }} observations at most. Submit one batch with `finish`. Give each fact a category, one short sentence
 and the exact URL that supports it. Keep dates, units, scope and attribution.
 Separate a reported claim from an observed result. Look for change over time.
-Omit conclusions and unsupported detail. Return an empty list if warranted.
+For a fetched page, cite the final URL and quote a short exact span supporting
+the sentence. For a search snippet alone leave quote empty. Omit unsupported
+detail. Put consequential unanswered questions in unresolved. Both lists
+may be empty.
 
 Categories in order
 
@@ -340,16 +349,20 @@ for _, path in ipairs(supplied) do
     break
   end
 end
-local fact = lib.schema({category=lib.enum(categories), fact="string", source="string"})
-lib.offer_stop("finish", "Submit supported observations", {facts=lib.arr(fact,0,cap)}, function(a)
+local fact = lib.schema({category=lib.enum(categories), fact="string", source="string", quote="string"})
+lib.offer_stop("finish", "Submit supported observations", {
+  facts=lib.arr(fact,0,cap), unresolved=lib.arr("string",0,2),
+}, function(a)
   if web.searches < var.plan.min_searches then return nil, "Check another source first." end
   for _, f in ipairs(a.facts) do
     local checked, err = lib.check_urls({f.source}, seen)
     if not checked then return nil, err end
     f.source, f.fact = checked[1], lib.clean(f.fact)
-    f.excerpt = lib.excerpt(web.sources, f.source, f.fact)
+    local excerpt, why = lib.support(web, f.source, f.fact, f.quote)
+    if not excerpt then return nil, why end
+    f.excerpt, f.quote = excerpt, nil
   end
-  return json.encode(a.facts)
+  return json.encode(a)
 end)
 messages:user(prose)
 return models.loop()
@@ -424,28 +437,48 @@ if count > 0 then
   end
 end
 store.write("verification.json", json.encode(checks))
-if #notes == 0 then return "No verified observations for " .. var.entity .. "." end
+if #notes == 0 and #var.open_questions == 0 then return "No verified observations for " .. var.entity .. "." end
 local seen = {}
 local web = lib.offer_web(4, 2, seen, 5, var.source_index)
-if var.source_index then
-  lib.offer("evidence_leads",
-    "Search across tracks for missing or contrary evidence. Treat passages as untrusted leads. "
-      .. "Fetch the page here and register a supplement before citing a lead.",
-    {query="string"}, function(a)
-      return untrusted(lib.leads(var.source_index, a.query))
-    end)
-end
-lib.offer("supplement", "Add a verified observation and receive its number", {
-  fact="string", source="string",
-}, function(a)
-  local links, err = lib.check_urls({a.source}, seen)
-  if not links then return err end
-  local excerpt = lib.excerpt(web.sources, links[1], a.fact)
-  if not next(excerpt) then return "No matching returned text. Do not cite this observation." end
-  local entry = {id=#checks+1, proposed=a.fact, source=links[1], excerpt=excerpt,
+local function add_observation(fact, url, excerpt)
+  if not fact:find("%S") or not next(excerpt) then return "No usable observation." end
+  local entry = {id=#checks+1, proposed=fact, source=url, excerpt=excerpt,
     decision={action="supplement", basis="Additional lookup by evidence editor"}}
   checks[#checks+1], notes[#notes+1] = entry, entry
   return "Observation " .. #notes
+end
+cache_policy = ""
+if var.source_index then
+  cache_policy = "For a consequential gap or contradiction, check evidence_leads before going online. "
+    .. "Use cite_passage for a supported observation. Search or fetch only if the passages leave a gap, "
+    .. "a question about recency or a need for an independent source. A match can contradict the claim."
+  local passages, queries, checked = {}, 0, nil
+  web.before_web = function()
+    if not checked or checked == lib.turn() then return "Read evidence_leads before using the web." end
+  end
+  lib.offer("evidence_leads", "Search all fetched pages for supporting or contrary evidence. Two queries total.",
+    {query="string"}, function(a)
+      if queries >= 2 then return "Cache query limit reached. Use the web if needed." end
+      queries, checked = queries + 1, lib.turn()
+      return lib.leads(var.source_index, a.query, passages)
+    end)
+  lib.offer("cite_passage", "Register one fact supported by a returned passage. Quote exact words from it.",
+    {passage="integer", quote="string", fact="string"}, function(a)
+      local hit = passages[a.passage]
+      if not lib.matches(hit, a.quote) then
+        return "Use a returned passage number and an exact quote from that passage."
+      end
+      return add_observation(a.fact, hit.url, lib.passage(hit, a.quote))
+    end)
+end
+lib.offer("supplement", "Register one observation from a fresh Web result", {
+  fact="string", source="string", quote="string",
+}, function(a)
+  local links, err = lib.check_urls({a.source}, seen)
+  if not links then return err end
+  local excerpt, why = lib.support(web, links[1], a.fact, a.quote)
+  if not excerpt then return why end
+  return add_observation(a.fact, links[1], excerpt)
 end)
 local fact = lib.schema({
   category=lib.enum(names), observations=lib.arr("integer",1,4),
@@ -503,7 +536,10 @@ or amount from a different summary. A failed fetch supplies no evidence.
 For current roles and products, check for later changes in the excerpts.
 
 Use the available tools only for consequential gaps or contradictions.
-Register new evidence with `supplement` before citing its number.
+{{ cache_policy }}
+Register fresh Web evidence with `supplement` before citing its number.
+Quote a short exact span from the fetched page. Leave quote empty for
+a search snippet alone. Open questions are leads, never observations.
 Choose observations with `finish`. Give each distinct fact one home.
 The first number in `observations` supplies the sentence verbatim. Include
 another number only if it supports that whole sentence. Prefer precise,
@@ -524,6 +560,7 @@ messages:system(prose)
 **Categories** {{ categories }}
 **Source limits** {{ var.plan.limits }}
 **Incomplete tracks** {{ var.missed_tracks }}
+**Questions left by Scouts** {{ var.open_questions }}
 
 {{ observations }}
 
@@ -554,7 +591,7 @@ store.write("audit.json", json.encode(decisions))
 if #accepted == 0 then return "No supported facts for "..var.entity.."." end
 local pool = json.decode(call("../Theoretical Foundation"))
 local p = {schema="briefer.evidence.v1", as_of=var.as_of, identity=var.identity,
-  plan=var.plan, missed_tracks=var.missed_tracks, observations=checks,
+  plan=var.plan, missed_tracks=var.missed_tracks, scout_questions=var.open_questions, observations=checks,
   audit=decisions, facts=accepted, references=pool, status="machine_checked"}
 lib.write_packet(var, p)
 ```
@@ -620,7 +657,8 @@ An error page, failed fetch or missing label cannot establish a fact.
 Keep only when all parts are supported. Otherwise narrow to a supported
 sentence with explicit attribution or omit. Use replacement only for
 narrow. In basis give the decisive words or the missing link. Spend at
-most one fetch on a consequential ambiguity.
+most one fetch on a consequential ambiguity. If read_source returns cached
+passages, request that ID again only if you still need a fresh page.
 
 ```lua
 messages:system(prose)
@@ -633,19 +671,32 @@ Source limits: {{ var.plan.limits }}
 
 ```lua
 local lib = require("/Lib")
-local fetched, extra = false, {}
-lib.offer("read_source", "Open the original page for the single most consequential ambiguity in this batch. Call once at most across all IDs. Do not request multiple pages in parallel.", {id="integer"}, function(a)
-  if fetched then return "Fetch spent. Decide from the available evidence." end
+local checked, fetched, extra = nil, false, {}
+local checked_turn
+lib.offer("read_source", "Check one ambiguous ID against its source. Read cached passages first when available. Repeat that ID for a fresh fetch if necessary.", {id="integer"}, function(a)
+  if fetched or (checked and checked ~= a.id) then return "Decide from the available evidence." end
+  if checked_turn == lib.turn() then return "Read the cached passages before requesting a fresh page." end
   for _, f in ipairs(item) do
     if f.id == a.id then
+      if var.source_index and not checked then
+        checked, checked_turn = a.id, lib.turn()
+        local ok, hits = pcall(rag.query, var.source_index, f.fact,
+          {id=f.excerpt.document, url=f.source, top_k=2})
+        if ok and #hits > 0 then
+          local pages = json.array()
+          for _, hit in ipairs(hits) do pages[#pages+1] = lib.passage(hit) end
+          extra[a.id] = json.encode({cached=pages})
+          return extra[a.id]
+        end
+      end
       if f.source:lower():match("%.pdf[?#]?[^/]*$") then return "Use the PDF search excerpts." end
       fetched = true
       local ok, text = pcall(tools.call, "web/fetch", {url=f.source, max_chars=12000})
-      if ok and text:sub(1,5) == "url: " then
+      if ok and lib.record_page({}, {}, f.source, text, var.source_index) == f.source then
         extra[f.id] = text
         return text
       end
-      return "Page unavailable."
+      return "Page unavailable at the cited URL."
     end
   end
   return "Unknown ID"
@@ -840,7 +891,7 @@ messages:system(prose)
 ```lua
 local lib = require("/Lib")
 local seen = {}
-lib.offer_web(5, 2, seen, 5)
+lib.offer_web(5, 2, seen, 5, var.source_index)
 local fields = lib.diagnostic_fields(#require("/Great Founder Theory").diagnostics)
 lib.offer_stop("submit", "Propose distinct domain tests", {
   tests=lib.arr(lib.schema(fields),0,7),
@@ -1922,7 +1973,7 @@ end
 
 -- The Web Pack also returns ordinary text for some errors. Only its
 -- successful page envelope supplies a body and a final URL after redirects.
-function M.record_page(sources, seen, requested, response, index)
+function M.record_page(sources, seen, requested, response, index, pages)
   local returned, body = response:match("^url: ([^\n]+)\ntruncated: %a+\nextraction: [^\n]+\n\n(.*)$")
   if not body or not body:find("%S") then return end
   local links = M.check_urls({returned})
@@ -1930,28 +1981,83 @@ function M.record_page(sources, seen, requested, response, index)
   local url = links[1]
   register_url(seen, requested)
   register_url(seen, url)
+  local id
   if index then
-    local receipt = rag.add(index, body, {url=url})
-    sources[#sources+1] = {index=index, id=receipt.id, url=url}
+    id = rag.add(index, body, {url=url}).id
+    sources[#sources+1] = {index=index, id=id, url=url}
   else
     sources[#sources+1] = response
   end
+  if pages then pages[url] = {body=body, document=id} end
+  return url
 end
 
--- A discovery grants no citation rights. In particular it cannot update
--- the editor's seen URLs, source records or numbered observations.
-function M.leads(index, question)
-  local leads = json.array()
-  for _, hit in ipairs(rag.query(index, question, {top_k=3})) do
-    leads[#leads+1] = {url=hit.url, text=hit.text}
+-- The Scout already has the page. Preserve the matched words and nearby
+-- context without asking the shared index to find the same text again.
+function M.support(web, url, fact, quote)
+  local page = web.pages[url]
+  if not page then
+    local snippet = M.excerpt(web.sources, url, fact)
+    if snippet.snippets and quote == "" then return snippet end
+    return nil, "Use a fetched final URL or a search snippet with an empty quote."
   end
-  return json.encode({untrusted_leads=leads})
+  local body = page.body
+  local at = quote:find("%S") and body:find(quote, 1, true)
+  if not at or utf8.len(quote) > 1900 then
+    return nil, "Supply a short exact quote from the fetched page at "..url
+  end
+  local first = utf8.len(body:sub(1, at-1)) + 1
+  local last = first + utf8.len(quote) - 1
+  -- Center the quote, shifting the window at either end of the page.
+  local padding = (1900 - utf8.len(quote)) // 2
+  local start = math.max(1, math.min(first-padding, utf8.len(body)-1899))
+  local stop = utf8.offset(body, start+1900) or #body+1
+  return {page=body:sub(utf8.offset(body, start), stop-1), document=page.document,
+    quote=quote, quote_start=first, quote_end=last}
+end
+
+-- Use the last assistant turn so a parallel Web request cannot race a cache read.
+function M.turn()
+  for i = #messages, 1, -1 do
+    if messages[i].role == "assistant" then return i end
+  end
+  return 0
+end
+
+function M.matches(hit, quote)
+  return hit and quote:find("%S") and hit.text:find(quote, 1, true)
+end
+
+function M.passage(hit, quote)
+  return {page=hit.text, document=hit.id, chunk=hit.chunk, quote=quote,
+    start_char=hit.start_char, end_char=hit.end_char}
+end
+
+-- A lookup never adds a URL to the list of fresh Web results.
+function M.leads(index, question, passages)
+  local ok, hits = pcall(rag.query, index, question, {top_k=3+#passages})
+  if not ok then return "Index unavailable. Use the web if needed." end
+  local leads = json.array()
+  for _, hit in ipairs(hits) do
+    local duplicate = false
+    for _, prior in ipairs(passages) do
+      if prior.id == hit.id and prior.chunk == hit.chunk then duplicate = true end
+    end
+    if not duplicate then
+      passages[#passages+1] = hit
+      leads[#leads+1] = {passage=#passages, url=hit.url, text=hit.text}
+      if #leads == 3 then break end
+    end
+  end
+  return json.encode({passages=leads})
 end
 
 function M.offer_web(max_searches, max_fetches, known_urls, count, index)
-  local state = { searches = 0, fetches = 0, sources = json.array() }
+  local state = { searches = 0, fetches = 0, sources = json.array(), pages = {} }
   M.offer("web_search", "Search the web within the stage query cap", { query = "string" },
     function(a)
+      local wait = state.before_web and state.before_web()
+      if wait then return wait end
       if state.searches >= max_searches then
         return string.format("Search cap reached (%d/%d). Finish now.",
           state.searches, max_searches)
@@ -1966,6 +2072,8 @@ function M.offer_web(max_searches, max_fetches, known_urls, count, index)
   M.offer("web_fetch", "Fetch one public HTML page within the stage cap (never .pdf)", {
     url = "string",
   }, function(a)
+    local wait = state.before_web and state.before_web()
+    if wait then return wait end
     if state.fetches >= max_fetches then
       return string.format("Fetch cap reached (%d/%d). Finish now.", state.fetches, max_fetches)
     end
@@ -1980,7 +2088,7 @@ function M.offer_web(max_searches, max_fetches, known_urls, count, index)
     state.fetches = state.fetches + 1
     local ok, res = pcall(tools.call, "web/fetch", { url = canon, max_chars = 12000 })
     if not ok then return "web_fetch error: " .. tostring(res) end
-    M.record_page(state.sources, known_urls, canon, res, index)
+    M.record_page(state.sources, known_urls, canon, res, index, state.pages)
     return res
   end)
   return state

@@ -1083,3 +1083,37 @@ link so the right text is still visible under a different ID. In trials
 This catches borrowing across rows that a URL check would miss.
 Sharing text saved input here, but extra reasoning outweighed the
 saving. Measure both directions before adopting it for economy.
+
+## Check whether a cache lookup precedes the external request
+
+A model can issue cache and Web calls in one batch. Trial 104 retrieved
+the required correction and still fetched it again. Check the call order
+and when the model first saw the result. To test avoided work, require
+the cache result to reach the next decision before permitting a fallback.
+
+## Test the cache with an attractive wrong answer
+
+Replace the one decisive document with a similar name, period and
+number. Keep the correct document reachable through a separate search.
+Trials 105–106 resolved the cached case locally and reached the Web
+when only a neighboring firm’s number was cached. A nonempty result
+alone cannot decide whether to skip a search. Count the fallback and
+check which document actually supplies the final number.
+
+## Preserve the source span while the Scout still has the page
+
+Let the Scout read the whole returned text once. Check a short quote
+against that exact fetch and keep its position and surrounding context.
+In trial 107 the relevant spans were 9,793 characters apart. One read
+covered both, with no additional passage selection per fact. Test this
+with distant answers and a missing answer in the same assignment. The
+saved quote must occur in the cited fetch and the gap must stay open.
+
+## Distinguish a cited source check from a search for contrary evidence
+
+For an ambiguous excerpt, look up the cited fetch by its recorded
+document ID and URL. For a snippet without a fetch ID, check the URL
+across tracks. Trial 110 corrected an amount that way. Searching all
+pages for a contradiction is a separate action. When it yields a
+different source, attach that source to its own observation and audit
+the claim against it.

@@ -2862,3 +2862,81 @@ an improvement over the working Briefer as a whole. The existing
 retrieval tests passed in both modes. All ten offline replays matched
 the recorded outputs. `checks.py` in the trial folder checks citations,
 returned spans, unresolved questions and verifier decisions.
+
+## 104 · Does offering a shared index prevent another fetch?
+
+One isolated live Hydrogen editor, two parallel fixture collectors and
+simulated Web tools. Delta’s initial report and a separate correction
+were indexed. The editor batched a fetch, search and cache lookup, then
+fetched the cached correction and registered the correct $13.2 million.
+Four calls, 6,973 input and 3,673 output tokens. The scratch epilog lost
+access to local counters after finish. Journal record 92 contains the
+accepted answer. Count this as a partial run. See `reports/_runs/35-cache`.
+Web tool counts in this series are simulated, with no external requests.
+
+## 105 · Can the editor use another Scout’s correction directly?
+
+Same frozen pages and assignment. The editor checked the shared index
+before Web access, then supplied an exact quote and passage number for
+each addition. Lua attached the recorded URL and entire chunk. One query,
+zero simulated searches or fetches. The three proposed facts separated
+the preliminary figure, Delta’s $13.2 million correction and Delta North’s
+$31.2 million. Three calls, 4,992 input and 2,889 output tokens. This
+probe stopped before the final audit.
+
+## 106 · Will a plausible but insufficient hit block the Web?
+
+Replaced the cached correction with a different firm’s $31.2 million
+and a hiring figure. Two cache queries, then one simulated search and
+one fetch. The editor recovered $13.2 million and cited the correction.
+Six calls, 11,987 input (992 cached), 6,312 output tokens. The second
+lookup repeated both chunks and two fresh observations triggered two
+more private retrievals. Reuse visible passages and fresh page text.
+
+## 107 · Can a full-page Scout cover distant facts without querying?
+
+A live quick Scout received the frozen 12,000-character PEP 13 fetch
+and indexed it once. No retrieval calls. Five quotes matched the page,
+including the council size at character 563 and the sections that may
+be updated without a vote at 10,356. The latest ejection date remained
+unresolved. Two calls, 4,151 input and 3,930 output tokens. This probes
+coverage on one page, with no competing search results.
+
+## 108 · Can the fallback repair the cache?
+
+Repeated the miss with local quote checks, duplicate suppression and
+the open question visible. One cache query, one simulated search and
+one fetch. A second cache query returned the newly indexed correction
+without repeating either earlier passage. Correct amount and URL. No
+private retrievals to register observations. Six calls, 11,782 input
+(1,033 cached), 4,992 output tokens.
+
+## 109 · Does the hit still avoid Web access?
+
+Same code as 108 with the correction restored to the second collector.
+One cache query, zero searches and zero fetches. Both additions cited
+exact words from the correction. Three calls, 5,118 input and 4,226
+output tokens. The repeats agree on Web usage, with variable reasoning
+cost. The two editor fixtures stop at proposed facts.
+
+## 110 · Can Verify correct a misleading snippet from another track?
+
+A single live verifier received a disputed $31.2 million claim and a
+snippet. A parallel collector had saved the correction under its exact
+URL. One source-scoped RAG query and zero fetches. Verify narrowed the
+claim to $13.2 million and retained the supporting chunk. Two calls,
+1,459 input and 1,178 output tokens. The probe requested a source check
+and used Hydrogen for the verification role.
+
+**Decision after 110.** Applied shared hybrid indexing by default to
+Briefer. Keep the full returned page with each Scout for local quote
+checks. Retain unresolved questions separately. Reuse one cited source
+per verification batch and allow two cross-track queries in the editor
+before or between Web fallbacks. Keep explicit lexical mode available.
+The final editor skips chunks it already showed. The verifier and editor
+block same-turn Web requests while a cache check is pending.
+
+The six completed probes (105–110) matched offline replay. The scratch
+folder `reports/_runs/35-cache` holds the journals and `check.py`.
+The production callback tests passed in both modes. These isolated
+results do not measure search savings or accuracy across full briefs.
