@@ -3792,7 +3792,7 @@ resolved to indexed pages, 302 distinct destinations summed by company.
 No unlinked body paragraphs. These checks do not measure factual accuracy.
 Five independent reviewers sampled all eight sections per company, using
 197 for Nintendo. They recorded 391 checks of claims or related groups.
-The 15 reviewed editions have 120 sections, 52,808 words and 1,624 links.
+The 15 reviewed editions have 120 sections, 52,791 words and 1,624 links.
 See each Audit.md for corrections and limits. These are sampled checks.
 
 Through draft, Bloomberg fell from 365,975 input tokens in 176 to 59,318
