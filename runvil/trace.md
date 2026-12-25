@@ -2332,3 +2332,37 @@ this assessment. They provide no evidence of nondisclosure. The gain
 in round 66 measures survival into the evidence packet. The final prose
 still needs a separate attribution check. Next test whether specifying
 a matched pair of financial observations helps the original Scout.
+
+## 80 · Does checking each relationship rescue the headline?
+
+Review identical numbered drafts from the first completed full cases.
+Ask whether a qualifier applies to both subjects and who is eligible for
+a rate. Require the headline and the explanation to agree.
+
+| Metric | Fresh Review control | Check the relationship |
+| --- | ---: | ---: |
+| Unsupported Apple retention headline removed | 0/1 | 0/1 |
+| Bloomberg registration overstatement removed | 0/1 | 0/1 |
+| Anthropic June balance date restored | 0/1 | 0/1 |
+| Model inferences | 3 | 3 |
+| Searches / fetches | 0 / 0 | 0 / 0 |
+| Output tokens | 72,019 | 71,739 |
+| Input tokens | 53,016 | 53,139 |
+| Within-section prefix opportunity | N/A | N/A |
+| Cached input / total | 31.62% | 0% |
+| Uncached input | 36,253 | 53,139 |
+| Lua lines | 1,197 | unchanged |
+
+In `23-relationships`, replay just Review from the original full jobs.
+The Anthropic and Apple records, drafts and numbered inputs matched
+within each pair, as did Bloomberg's. Apple's candidate explained the
+share of current buyers more accurately. It still used the share to
+argue retention. Both versions assigned two Bloomberg registrations
+to one regulator. Both left Anthropic's June balances next to later
+contracts with the filing date in the period column. Neither restored
+the missing cutoff. The initial full report had gone further, explicitly
+including the later contracts in the subtotal.
+
+Reject the edit. The two-arm replay did not establish the cause of the
+provider cache difference. Next remove the separately repeated analyst
+interpretations in a scratch copy and inspect both writing stages.
