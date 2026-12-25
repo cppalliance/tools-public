@@ -1432,3 +1432,31 @@ The final review repair worked on two recorded drafts. The combined
 revision still needs a fresh run from intake through review. The first
 question to revisit is whether the report can name the observation
 that supports each part of its verdict and leave the rest open.
+
+## 51 · Can a reviewer correct a mixed fiscal year?
+
+25 December 2026. This experiment used the separate Runvil Agent copy of `prompts/briefer.md` (SHA-256 prefix `da81ecb3308f`) with local Core `ccdd28ca` and Gemini 4 Hydrogen. The working prompt in this directory differs and was left alone. See `runvil-agent/prompts/briefer-hydrogen-experiment.md` and `runvil-agent/prompts/briefer-cpp-alliance-report.md`.
+
+The eight original reports used 1,738 model calls. Gemini counted 20,817,036 of 32,488,632 input tokens as cached. We inspected the recorded native requests. Of 790 continuations, 718 retained the provider prefix and 72 lost the leading blank turns. The respective token hit rates were 73.3% and 0.95%. A separate two-call probe held the opening request constant and crossed the two layouts between trial labels. The cache hit followed the stable layout on cold openings.
+
+Use the C++ Alliance report to test three claims. Does the year match the revenue figure? Does the asset ratio establish cash runway? Does a procurement change predict a particular language investment? E13 already paired 2024 revenue with 2025 expenses. The [annual series](https://projects.propublica.org/nonprofits/organizations/822439331) shows that 2025 revenue fell slightly.
+
+| Change | Replay boundary | Observation |
+|---|---|---|
+| Permit qualified factual prose | Brief | Both changed drafts and both controls retained the wrong year. |
+| Challenge the predicted consequence | Review | Softened the language shift but retained the fiscal error. |
+| Check the period against the source | Review | Both pages returned HTTP 403. The reviewer qualified runway and kept the wrong figure. |
+| Require observable consequences while retaining the opposite branch | Synthesis | Both samples produced three forecasts, including an unsupported account of the alternative outcome. |
+| Require disproof under the same trigger and remove unsupported figures after failed retrieval | Synthesis, then Brief and Review | Two syntheses omitted the long-term language pivot. Two reviews of one draft dropped the disputed figures. Neither recovered the correct revenue. |
+
+The trial journal under `prompts/_work/hydrogen-replay` used 34 new Briefer calls across all branches. Only the fifth variant reached a new complete report from Synthesis. The checked report restores the missing figures through separate editorial work. It is not a model success on retrieval.
+
+Next, test period matching when a readable table and a blocked page describe the same entity. Preserve the correct facts when a single measurement fails. Use a different subject before adopting the forecast change.
+
+### Check the first tool continuation
+
+Using the same V5 draft, the two recorded Review attempts sent identical opening requests and had no cache hits on their second calls. Holding the existing blank pair stable across the first tool response preserved that opening request. Gemini then reported 17,190 cached tokens out of 22,066. This diagnostic used two additional live calls and stopped there. The 34 writing calls above exclude it and the 28 short two-call cache probes. The full experiment left both Core and the production prompts unchanged.
+
+### Locate the first unsupported join
+
+On the original Alliance record, Scout 0.2 received an undated $5,847,914 search excerpt at record 223. Its finding at 1,038 grouped that amount with 2025 expenses. Consolidate 0.10 attached fiscal 2025 to the group at 1,578. Classify repeated that assignment at 1,855. Check the period where the figure first enters the evidence packet. Later agreement between summaries is not independent evidence.

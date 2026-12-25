@@ -827,3 +827,21 @@ keep rejecting disagreements. Replay the failure with one changed key.
 
 A high cache hit rate on repeated failed attempts is a cost signal.
 Check completed work before interpreting reuse.
+
+## Check prefix reuse at the provider boundary
+
+The Runvil journal can retain every message while the provider receives a different opening. Match each continuation to the previous round in its task. Compare the system text, tools, settings and ordered messages in the recorded provider requests. Count cached input separately. A thought signature demonstrates that the request carried that field. It cannot tell you whether the provider reused any computation.
+
+In one Hydrogen run series the adapter inserted a blank user and model pair on the first turn and dropped it on the next. Two adjacent user messages coalesced before reaching the provider. A two-call probe with a fixed local tool exposed the change cheaply. Keep the first provider request identical, swap the layouts between trial labels and separate already-warm openings. A durable fix belongs in the adapter and needs tests for later turns and parallel tool results.
+
+## Give a forecast a way to fail
+
+Hold the trigger fixed. Ask what a reader could observe by a deadline that would contradict the predicted consequence. A sponsor handoff followed by an independently shipped release tests a claim about transition friction. No handoff leaves the claim open.
+
+Check the tool schema and report renderer as well as the prose. Asking for disproof in prose while collecting a story for the opposite branch still invites speculation. Reject a threshold that has no basis, or label it as a proposed test.
+
+## Give failed retrieval a specific consequence
+
+Ask the reviewer to locate the year, measure and value together. When a page is blocked, name exactly what must come out of the report. Remove unsupported precision and every dependent trend, including claims in the summary and forecasts. Keep separately supported facts. In a second pass, give the reviewer a verified source extract and test whether it can restore the lost information. Score omission and recovery separately.
+
+Compare the live suffix of each replay. A replay's usage summary can include the inherited work. Count new calls after the replay cutoff and charge a shared parent only once.
