@@ -1371,3 +1371,65 @@ lost what the dates measured. Copy the column labels, units, list heading
 and time scope together with the rows. Score critical words separately
 from span boundaries. Disputing “Five different” correctly caught the
 miscount even though the key also included “people”.
+
+## Keep the review text separate from the retrieval query
+
+Runs 176–181 produced drafts yet could not finish review because the RAG
+query exceeded 4,096 bytes. Test multilingual byte lengths independently
+of the model context. When comparing runs, stop the accounting at the
+same stage. A draft's length says nothing about supported final coverage.
+
+## Account for every round of scout context
+
+Scout input alone reached 438,700 tokens in 177. In 179 the HTML pages
+were read in full while scouts saw compact results and receipts. Their
+input fell to 86,223 tokens. Preserve the complete raw packet privately.
+Do not include search descriptions or unrelated pages in writer prompts.
+
+## Rank candidates before fetching in bulk
+
+Across the 15-company run (182–196), scouts used 181,574 input tokens
+in total. The single old Costco scout fanout used 438,700. Ask each scout
+for targeted queries, then rank short search results together. Save the
+full responses in the private packet. Give each writer passages from
+its own pages, and reviewers short local page keys. Keep the original
+destinations for publication. Compare like stages and retain the records
+so the same packet can be tested with another writer.
+
+## Measure retrieval limits in the units that enforce them
+
+A section can fit the RAG API byte limit and still overflow a 512-token
+embedding model. Bound the search string separately and test multibyte
+text. Large hybrid builds also stalled in this panel. Lexical retrieval
+with known page IDs completed the work. The retrieval fixture still
+favours hybrid for paraphrases. This result applies to reviewing known
+pages. Open-ended semantic search needs its own evaluation.
+
+## Audit shared events across sections
+
+In 204 one source said A acquired B and another reversed the parties.
+The two sections each agreed with their local evidence. A similar problem
+in 194 involved two representatives in the same case. Check actor, action,
+object, date and case identity together across sections. Resolve differences
+with dated primary records. When that fails, preserve the disagreement or
+write only what both accounts support. Measure supported details lost as
+well as conflicts removed.
+
+## Separate support, freshness and source quality
+
+All 1,561 links in 182–196 pointed to collected pages. The independent
+reviews still found a quarter treated as a year, later court actions
+missing from summaries, and a trade article overstating a chair’s tenure.
+For material facts, sample against independent originals, record the
+period and publication date, and check later entries in the same case.
+Publish the scope and gaps in that sample. A count of working links
+cannot serve as a factual accuracy score.
+
+## Compare models on identical packets
+
+Trials 202–204 kept writer messages fixed. Neon Low spent 3.76 times
+Carbon Low’s output tokens with fewer words and the same summed count
+of distinct pages cited. It handled some qualifications well and repeated
+contradictions elsewhere. Compare actual claims and missing qualifications
+before paying for a larger reasoning budget. The three trials provide no
+ranking for search quality or for other subject types.

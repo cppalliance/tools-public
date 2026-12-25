@@ -58,18 +58,27 @@ for i,r in ipairs(tasks.fanout("Scout",tracks)) do
   assert((r.text:find(args.guidance,1,true)~=nil)==(i==2))
   assert((r.text:find("example.org/lead",1,true)~=nil)==(i==8))
 end
-local callbacks={}
-lib.offer=function(name,desc,fields,fn) callbacks[name]=fn end
-local sources=lib.offer_web(1,1,{})
-local search=callbacks.web_search({query="record"})
-assert(callbacks.web_fetch({url="https://example.org/filing.PDF?date=2025"}):find("HTML"))
+local sources=lib.gather(1,1,{})
+local search=sources.search({query="record"})
+assert(sources.fetch({url="https://example.org/filing.PDF?date=2025"}):find("HTML"))
 assert(sources.fetches==0)
-local blocked=callbacks.web_fetch({url="https://example.org/blocked"})
+local blocked=sources.fetch({url="https://example.org/blocked"})
 assert(blocked:find("403") and sources.readable==0 and sources.fetches==1)
-local page=callbacks.web_fetch({url="https://example.org/document"})
-assert(#sources.raw==3 and sources.readable==1 and #page>5000 and page:find("Last line.",1,true))
-assert(sources.raw[1]:find(search,1,true) and sources.raw[3]:find(page,1,true))
+local page=sources.fetch({url="https://example.org/document"})
+assert(#sources.raw==3 and sources.readable==1 and #page<300 and page:find("Saved",1,true))
+assert(sources.raw[3]:find("Last line.",1,true) and #sources.raw[3]>5000)
+assert(not page:find("Last line.",1,true) and sources.urls[1]=="https://example.org/document")
+assert(search:find("The entire result.",1,true) and not search:find("extra_snippets",1,true))
+assert(sources.raw[1]:find("extra_snippets",1,true))
+assert(lib.prefix("café",4)=="café" and lib.prefix("café delta",4)=="café")
 assert(sources.pages["https://example.org/document"])
+sources.candidate("https://example.org/document","duplicate")
+sources.candidate("https://example.org/file.pdf?x=1","not readable")
+assert(#sources.candidates==1)
+assert(sources.fetch({url=sources.candidates[1]}):find("limit"))
+local q=lib.query("A"..string.rep("文🙂",1400).."Z")
+assert(#q<=400 and utf8.len(q) and q:sub(1,1)=="A" and q:sub(-1)=="Z")
+assert(lib.query("short")=="short")
 local a,b="https://example.org/alpha_(firm)","https://example.org/beta"
 local pages={}
 rag.create("sources",{method="lexical"})
@@ -77,7 +86,18 @@ pages[a]=rag.add("sources","Alpha opened in 2018.",{url=a}).id
 pages[b]=rag.add("sources","Beta opened in 2024.",{url=b}).id
 local parts=lib.split("# Alpha\n\n## History\n[Alpha opened]("..a..") in 2018.\n\n## Change\n[Beta opened]("..b..") in 2024.")
 assert(#parts==2)
-local check=lib.check("Verify",parts[1],pages)
+local check,keys=lib.check("Verify",parts[1],pages)
+assert(#keys==1 and keys[1]==a and check:find("[Alpha opened](P1)",1,true))
+assert(lib.expand("[term](P1)",keys)=="[term]("..a..")")
+assert(not lib.publish("## History\n"..lib.expand("[invented](P9)",keys),pages))
+local with_extra,extended=lib.check("Verify",parts[1],pages,{url=b,text="Beta opened in 2024."})
+assert(#extended==2 and extended[2]==b and with_extra:find("P2 "..b,1,true))
+local fallback=lib.fallback("Alpha opened",pages)
+assert(#fallback>0 and fallback[1]==a)
+local long_text=string.rep("Résumé — 2024. ",800).."[Alpha]("..a..")"
+local checked=lib.check("Verify",long_text,pages)
+assert(checked:find("Résumé — 2024.",1,true) and checked:find("[Alpha](P1)",1,true))
+assert(#checked>#long_text-#a)
 assert(check:find("Alpha opened in 2018.",1,true) and not check:find("Beta",1,true))
 assert(lib.publish(parts[1],pages) and lib.publish(parts[2],pages))
 assert(not lib.publish("## History\n[A](https://example.org/missing)",pages))
@@ -91,12 +111,12 @@ return "Eight Scout assignments, source isolation and report links passed."
 
 '@
 $fixture = (Get-PromptSpan $prompt '---' "## Prepare`n") + $fixture + "`n`n" + $prompt.Substring($prompt.IndexOf("### Tracks`n"))
-$fixture = $fixture.Replace("messages:user(prose)`nmodels.loop()`nassert(web.searches", "messages:user(prose)`ndo return prose end`nassert(web.searches")
+$fixture = $fixture.Replace("local task=prose", "local task=prose`ndo return prose end")
 $fixture = $fixture.Replace('local M = {}', @'
 local M = {}
 local tools=setmetatable({call=function(name,args)
-  if name=="web/search" then return '{"results":[{"url":"https://example.org/document","description":"The entire result."}]}' end
-  assert(name=="web/fetch")
+  if name=="web/search" then return '{"results":[{"url":"https://example.org/document","description":"The entire result.","extra_snippets":["extra text"]}]}' end
+  assert(name=="web/fetch" and args.full==true and not args.max_chars)
   if args.url:find("blocked") then return "HTTP 403" end
   return "url: https://example.org/document\ntruncated: false\nextraction: text\n\nFirst line.\n"..string.rep("Full body. ",500).."Last line."
 end},{__index=tools})

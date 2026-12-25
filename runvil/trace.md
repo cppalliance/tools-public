@@ -3630,3 +3630,229 @@ All eight control phrases verified. One connector, no other marks and
 nothing unchecked. Five calls, 6,120 in, 390 out. Runs 169–175 replayed
 exactly. Quotation positions and draft byte ranges checked independently.
 One Wikipedia revision measures faithfulness to those excerpts only.
+
+## 176 · Bloomberg L.P. baseline
+
+Normal depth, Gemini 4 Carbon, eight tracks. Count words without Markdown
+destinations using Unicode word tokens. Through first draft, 365,975 input
+tokens including 284,827 for scouts. Fifteen distinct indexed pages, seven
+truncated fetches, 4,086 draft words. Verification failed when a section
+exceeded the 4,096-byte RAG query limit. No publishable output.
+
+## 177 · Costco baseline
+
+Same setup. 549,385 input tokens through draft, 438,700 for scouts.
+Eleven distinct pages, 12 truncated fetches, 4,197 draft words. Same
+verification failure. Recovered both drafts from the recorded replies.
+
+## 178 · Bloomberg with private page storage and eight writers
+
+Scouts received condensed search results and receipts. The store kept
+full responses, the hybrid index received cleaned bodies and each writer
+used its track’s sources. 120,095 inputs through draft, 76,174 for scouts,
+22 distinct pages and 5,014 draft words. No truncated fetches. The old
+section query failed in review. Fresh searches differ across runs.
+
+## 179 · Costco with track writers
+
+129,960 input tokens through draft including 86,223 for scouts, 22 pages,
+5,704 draft words. No truncated fetches. Same query failure.
+
+## 180 · Nintendo with track writers
+
+107,691 input tokens through draft, 68,284 for scouts. 23 pages, 4,911
+draft words. Same query failure. Section length alone can break review.
+
+## 181 · ASML with track writers
+
+137,050 input tokens through draft, 88,843 for scouts. 21 pages, 5,414
+draft words. Same query failure. For 182 onward, bound the retrieval
+query at UTF-8 boundaries while retaining the whole section for review.
+Batch candidate selection separately from fetching.
+
+## 182 · Southwest Airlines
+
+Normal depth, Gemini 4 Carbon. Trials 182–196 used eight live scouts per
+company. Hybrid indexing stalled on large packets and the LEGO review
+also hit the embedding limit. Retained the scout records and resumed
+writing and checking from those captured pages with lexical retrieval.
+Inputs and outputs count the completed stages once. Exclude abandoned
+work and independent audits. Page counts are distinct URLs per company.
+The original reports and the reviews are separate under
+`reports/_runs/42-dossiers/` locally.
+
+8/8 sections, 3,735 words, 20/20 pages cited, 106 links. 105,691 input
+tokens (12,845 scout), 20,517 output.
+The review restored baggage exemptions and separated preliminary settlement
+approval from a final outcome.
+
+## 183 · LEGO Group
+
+8/8 sections, 3,619 words, 21/24 pages cited, 111 links. 88,054 input tokens
+(11,304 scout), 18,127 output.
+A trade story described a 50-year chairmanship. The succession record
+supports a career duration. A cited claim can still be wrong.
+
+## 184 · Shopify
+
+8/8 sections, 3,786 words, 23/23 pages cited, 116 links. 106,354 input
+tokens (12,237 scout), 20,800 output.
+The review separated an amended filing from the earlier period it describes
+and removed a changing portal count.
+
+## 185 · Adobe
+
+8/8 sections, 3,439 words, 20/20 pages cited, 112 links. 91,226 input tokens
+(10,656 scout), 19,299 output.
+The court record advanced beyond the proposed order. A proceedings page
+needs a check for later entries.
+
+## 186 · Deere & Company
+
+8/8 sections, 4,085 words, 17/18 pages cited, 120 links. 94,516 input tokens
+(11,866 scout), 20,742 output.
+The review separated construction from forestry equipment and restored a
+condition on executive compensation.
+
+## 187 · Spotify
+
+8/8 sections, 3,701 words, 21/21 pages cited, 100 links. 101,161 input
+tokens (13,068 scout), 22,108 output.
+The privacy proceeding required a later appeal ruling. Treat a scraping
+group’s volume claim as an attribution.
+
+## 188 · Hermès
+
+8/8 sections, 4,453 words, 23/23 pages cited, 139 links. 102,105 input
+tokens (11,432 scout), 21,643 output.
+The review recovered a missing region in the sales breakdown. Conflicting
+Saint-Louis staffing figures remain unresolved.
+
+## 189 · MercadoLibre
+
+8/8 sections, 3,247 words, 19/21 pages cited, 91 links. 93,336 input tokens
+(13,032 scout), 17,761 output.
+The proxy and annual report changed executive start dates and the status of
+Mercado Shops. A copied anchor repeated part of a sentence.
+
+## 190 · TSMC
+
+8/8 sections, 4,012 words, 22/23 pages cited, 105 links. 102,132 input
+tokens (13,062 scout), 20,692 output.
+The review found a quarterly HPC share presented as annual. Period and
+denominator belong with every percentage.
+
+## 191 · FedEx
+
+8/8 sections, 2,767 words, 16/19 pages cited, 61 links. 100,350 input tokens
+(10,989 scout), 17,311 output.
+The review distinguished the scope of the Freight transactions and updated
+closing and court status.
+
+## 192 · Airbnb
+
+8/8 sections, 3,241 words, 19/19 pages cited, 91 links. 98,310 input tokens
+(12,190 scout), 16,877 output.
+An annual report note qualified a shareholder proponent’s description of the
+voting sunset. Name the speaker.
+
+## 193 · Bloomberg L.P.
+
+8/8 sections, 3,516 words, 20/22 pages cited, 106 links. 99,594 input tokens
+(11,978 scout), 16,341 output.
+Two pages reversed the parties to the same acquisition. Section checks could
+see different accounts of the payment.
+
+## 194 · Costco
+
+8/8 sections, 2,917 words, 23/23 pages cited, 84 links. 104,410 input tokens
+(12,670 scout), 17,779 output.
+The review identified successive representatives of one email case. Counting
+the names as separate cases doubled it.
+
+## 195 · Nintendo
+
+7/8 sections, 3,065 words, 19/19 pages cited, 101 links. 85,284 input tokens
+(10,770 scout), 16,284 output.
+No governance section. Retry an empty track once, then search the collected
+pages for relevant evidence. See 197.
+
+## 196 · ASML
+
+8/8 sections, 3,491 words, 19/21 pages cited, 118 links. 97,051 input tokens
+(13,475 scout), 19,946 output.
+The audit distinguished payroll staff from temporary personnel and
+found conflicting third-party dates for High-NA adoption.
+
+**Panel result, 182–196.** 119/120 sections and 53,074 words across 15
+companies. Median 3,516 words and 99,594 input tokens. The 389 searches
+and 454 fetch calls yielded 316 distinct indexed pages summed by company,
+32,837,559 characters and no recorded truncations. All 1,561 inline links
+resolved to indexed pages, 302 distinct destinations summed by company.
+No unlinked body paragraphs. These checks do not measure factual accuracy.
+Five independent reviewers sampled all eight sections per company, using
+197 for Nintendo. They recorded 391 checks of claims or related groups.
+The 15 reviewed editions have 120 sections, 52,808 words and 1,624 links.
+See each Audit.md for corrections and limits. These are sampled checks.
+
+Through draft, Bloomberg fell from 365,975 input tokens in 176 to 59,318
+in 193. Costco fell from 549,385 in 177 to 56,262 in 194. Both comparisons
+use fresh searches, so the differences include changes in source material.
+
+## 197 · Nintendo
+
+8/8 sections, 3,422 words, 17/18 pages cited, 113 links. 72,451 input tokens
+(10,411 scout), 15,177 output.
+Fresh end-to-end run with retry, lexical fallback and short verifier page
+keys. Governance returned. The review caught a future event presented as
+past.
+
+## 198 · Bloomberg L.P.
+
+7/8 sections, 2,725 words, 17/21 pages cited, 96 links. 79,215 input tokens
+(12,253 scout), 12,003 output.
+Fresh end-to-end run. The people track had only forum material and the
+writer declined it. A full track count is not guaranteed.
+
+## 199 · LEGO Group on GPT-5.4 Nano Low
+
+Stopped after the model clarification. Excluded from scoring.
+
+## 200 · Adobe on GPT-5.4 Nano Low
+
+Stopped after the model clarification. Excluded from scoring.
+
+## 201 · Bloomberg L.P. on GPT-5.4 Nano Low
+
+Stopped after the model clarification. Excluded from scoring.
+
+## 202 · LEGO Group on Gemini 4 Neon Low
+
+Same eight writer inputs as Carbon Low in 183. Writing and review only. 8/8
+sections, 2,938 words, 22 pages cited, 95 links. 68,874 input and 60,041
+output tokens versus 16,164 output on Carbon. Both models repeated the same
+trade story’s chairmanship error.
+
+## 203 · Adobe on Gemini 4 Neon Low
+
+Same eight writer inputs as Carbon Low in 185. Writing and review only. 8/8
+sections, 3,024 words, 20 pages cited, 92 links. 71,614 input and 60,796
+output tokens versus 17,303 output on Carbon. Neon preserved a nonbinding
+qualification but gave conflicting complaint months.
+
+## 204 · Bloomberg L.P. on Gemini 4 Neon Low
+
+Same eight writer inputs as Carbon Low in 193. Writing and review only. 8/8
+sections, 3,057 words, 19 pages cited, 88 links. 81,507 input and 62,420
+output tokens versus 15,207 output on Carbon. Neon repeated both directions
+of a takeover in consecutive sections. The sources disagree.
+
+**Matched pilot, 202–204.** Verified identical messages for 24 paired
+writers. Each reviewer saw its own model’s draft. Neon used 221,995 input
+and 183,257 output tokens including 142,146 reported reasoning tokens.
+Carbon used 233,414 input and 48,674 output with no reasoning breakdown.
+Both cited 61 pages summed across companies. Neon wrote 9,019 words
+against Carbon’s 10,574. Keep Carbon Low for now. All 20 saved finished
+runs reproduced their reports offline. The final prompt wording also asks
+reviewers to link existing words without duplicating them. Static and
+offline tests passed after this last wording change. No live retest.
