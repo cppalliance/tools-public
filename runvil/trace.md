@@ -2675,3 +2675,48 @@ between missing recovery evidence and sustained loss. It does not
 repair event attribution. The execution copy regenerated from the
 candidate exactly matched the replayed prompt. The original nine reports
 and their ratings remain frozen at c68144f.
+
+## 91 · Does a fresh Microsoft report preserve the financial pair?
+
+Repeat the normal request from scratch with only the financial Scout
+track changed. Check the matched-period cash test in the final report.
+
+| Metric | Round 82 Microsoft | Statement first |
+| --- | ---: | ---: |
+| Operating cash and investment matched in final | 0/1 | 0/1 |
+| Accepted facts | 53 | 53 |
+| Model inferences | 86 | 87 |
+| Searches / fetches / blocked fetches | 50 / 30 / 5 | 50 / 28 / 3 |
+| Output tokens | 556,327 | 508,177 |
+| Input tokens | 787,749 | 778,931 |
+| Full preceding message prefix retained | 40/41 | 43/44 |
+| Cached input / total | 31.25% | 31.35% |
+| Uncached input | 541,612 | 534,716 |
+| Lua lines | 1,197 | unchanged |
+
+The initial Microsoft case had one output-limit retry. The new run
+in `27-holdout/fresh-microsoft` had none. All 43 citations resolved
+to saved evidence or references. The report used the current segment
+names. It reported a $20 billion change in investment but left the
+latest quarter's total unverified. [Microsoft's earnings materials](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1)
+give $58 billion in cash from operations and $39.4 billion in cash
+capital investment, leaving $18.6 billion in free cash flow. Neither
+report makes this comparison. The earlier isolated Scout had found
+a different, annual pair. The change did not generalize in round 86
+or repeat here. Reject the new search wording.
+
+### Where to resume
+
+The last accepted prompt change is 6d6a7af. It tightens the decline
+test. Use `20-wide/evaluation.md` in the ignored run archive to find
+the frozen reports and independent reviews. The only verdict retested
+through final writing after the cohort was OpenAI, with the identical
+packet. Its corrected judgment survived, with a disputed chronology
+still present. The separate Microsoft search experiment used the
+cohort prompt with one changed research track.
+
+Keep evaluating coverage separately from overstatement. A useful next
+test would give the verifier a proposed filing date, two extra conditions
+and an incomplete excerpt. Check whether the date survives without the
+conditions, and whether the period label still agrees. Include a case
+where the date belongs to a different filing.
