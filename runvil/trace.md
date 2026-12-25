@@ -3303,3 +3303,207 @@ governing agreement. Test an unrelated institution before claiming
 general improvement. Scratch reports and journals are under
 `reports/_runs/37-rewrite`. Use `tests/briefer-audit.py` on a full
 journal. Lexical and hybrid offline evidence fixtures passed.
+
+## 141 · Restore diagnostic coverage on a frozen record
+
+Reused the 36 observations from 140. Live discovery admitted three extra
+tests alongside the 45 core tests. Ten findings survived. 24 model calls,
+134,494 input and 63,119 output tokens. The adapter still changed the
+instructions around the tests. Discarded as a reproduction.
+
+## 142 · Run the original analysis text
+
+Copied the analysis and helper from Git. Two literature proposals,
+seven evaluation batches and five challenges. Stopped during Compounds
+when the restoration plan changed. Partial totals of 19 calls, 141,007
+input and 177,983 output. No final report.
+
+## 143 · Exercise intake and the attempted adapter together
+
+Eight Scouts received the full question across tracks. Stopped during
+research. 79 calls, 751,745 input and 121,993 output at the checkpoint.
+No valid brief. The terminated journals for 142 and 143 may still say
+running. Scratch material for 141–145 lives under `reports/_runs/37-rewrite`.
+
+## 144 · Check the Git restoration through planning
+
+Restored the prompt and fixture directly from 1fd2331 in 073a4f6.
+Stopped the live Bloomberg request before Research. Intake separated
+the entity and guidance. The only search was “Bloomberg L.P.”. The
+plan classified the institution and assigned four areas of focus.
+Four calls, 5,068 input and 1,593 output.
+
+## 145 · Inspect every Scout message before inference
+
+Rendered eight messages from 144's plan. Only track 2 received the
+authority focus. All eight carried the public source restriction.
+Zero new model calls. Lexical and hybrid fixtures passed. The narrow
+production changes in 29d4f50 allow an observation to keep its qualifier,
+challenge assumptions of continuity and reject placeholder anchors.
+The renderer fixture includes valid year links and invalid source labels.
+
+### What to keep from the rewrite
+
+The four full Bloomberg runs in 134–140 improved how we checked a
+succession question. They also lost the breadth that made the report useful.
+Keep intake and light identity search, independent tracks, the original
+theory and all 45 diagnostics, the admission rule for up to five domain
+tests, conditional sections, forecast horizons and audit. Verify the
+entire contract before comparing prose or counting lines of Lua.
+
+- Keep a supported observation when one clause needs narrowing. Trial
+  134 lost 24 of 35 entries. Preserve the original wording for inspection.
+- Budget readable pages separately from attempts. Seven of eleven
+  attempts failed in 135. Read tool rejections, avoid failed URLs and
+  consult cached passages before spending another search.
+- Check the inference after checking the link. All 37 published IDs in
+  136 resolved, yet the conclusion outran the authority evidence. Ask
+  whether every observation could hold while the conclusion fails.
+- Freeze the evidence to compare writers. The citation cap in 139 made
+  a narrow answer shorter. It gives no reason to shrink a full diagnosis.
+  Anchor links on the words they support. Count independent witnesses,
+  since several pages can repeat one statement.
+- Keep present control, delegated work and future plans separate. Require
+  evidence for continuity as well as change. Test one decision at a time.
+
+The research and writer experiments remain hypotheses for smaller tests.
+Only the limited edits described in 145 followed the restoration.
+
+## 146 · Set up a one-diagnostic Bloomberg packet
+
+Manually checked 11 dated entries against ten public pages, including
+a separate philanthropy, a roadmap and two accounts from one article.
+The initial argument schema failed validation. After correction the
+model replied but the writer tried to store a nil loop result. One
+call, 1,570 input and 1,694 output. No scored answer. Files for 146
+onward live under the ignored `reports/_runs/38-live-player` directory.
+
+## 147 · Ask Live Player directly
+
+Same packet, original diagnostic, direct inference. One call, 1,566
+input and 1,894 output, 8.8 s. The answer blurred a roadmap into a
+current capability and used an appointment as evidence of current
+tenure. It did leave the division of authority open. Exact offline replay.
+
+## 148 · Record who controls the company and each candidate action
+
+Four calls, 9,688 input and 4,731 output, 22.6 s. Four action records.
+The notes preserved beta status and unknown personal involvement.
+The writer still merged domain and novelty. The cloud comparison cited
+only entry 11 in the tool record, omitting the baseline in entry 1.
+Exact offline replay. The added steps cost more and exposed an error
+we could inspect. One run per condition cannot establish a quality gain.
+
+## 149 · Require separate evidence of the earlier practice
+
+Four calls, 10,251 input and 4,799 output. All four records supplied
+baseline IDs. The writer used detached references and the renderer
+rejected the draft. More importantly, it invented an earlier obligation
+to build interpretation software. Entry 1 establishes cloud availability.
+The control record also inferred a personal appointment and continuous
+authority. Keep the failed draft and tool records for audit.
+
+## 150 · Ask about a decision in ordinary prose
+
+Four calls, 18,109 input and 21,539 output tokens, 94.8 s. The control
+notes distinguished a reported majority stake from a legal veto and an
+announcement from a personal choice. The writer still credited the founder
+with making the appointment. Set the diagnostic aside.
+
+## 151 · Retire the subject-specific report draft before execution
+
+The task changed to an independent collector accepting any subject.
+Automatic approval review stopped the old run. Zero model calls, no result.
+Subsequent collector trials are under `reports/_runs/39-factual-report`.
+
+## 152 · One researcher followed by section reviewers
+
+The first standalone CollectEvidence run accepted Bloomberg L.P. as its
+only input. Four sections. A soft suggestion to read three to six pages
+led to 13 indexed copies during research. 15 calls, 406,874 input and
+60,977 output tokens. A reviewer requested a specific follow-up search.
+
+## 153 · Budget the single research loop
+
+Six calls, 16,030 input and 3,807 output, 19.5 s. The short report had
+three sections and depended heavily on reference profiles. The experiment
+lacked the eight original research assignments. Retired this version.
+
+## 154 · Restore the eight original Scout assignments
+
+Copied the tracks and Scout from 29d4f50. Supplied name, distinguishing
+description and guidance separately. The first query was the name alone.
+Track 2 received the ownership question. All eight received identity and
+public source limits. Eight Scouts submitted 34 observations. Just 13 had
+a fetched passage, so 21 snippet leads disappeared before writing. Three
+section checks, 12 links to seven pages, 345 whitespace tokens with URLs
+removed. Current ownership disappeared. 42 calls, 196,942 input and
+29,773 output. Exact replay.
+
+## 155 · Can the eight cached responses answer the omitted question?
+
+No live model or web calls. The combined ownership and leadership query
+missed the majority shareholder in its first five passages. A focused
+owner query found it at ranks two and three, both from the same page.
+
+## 156 · Give one writer the complete eight-track packet
+
+Retained the original track questions and split the assignments as before.
+Replaced Scout observation submission with automatic recording. All 23
+search and fetch responses appeared verbatim in 168,036 characters.
+Five fetches reported truncation upstream. The single writer saw 40,405
+input tokens and produced five sections. Three survived publication.
+One section used years as anchors and one included unavailable sources.
+A whole-section rejection discarded useful paragraphs. Changed the check
+to permit years and isolate invalid paragraphs. 38 calls, 137,785 input
+and 20,693 output tokens. The raw Wikipedia infobox leaked HTML twice.
+
+## 157 · Reproduce the mixed HTML table in the Web Plugin
+
+Readability preserved complex tables verbatim. The rebuilt library returned
+no HTML tags on the Bloomberg L.P. Wikipedia page. Row labels, linked
+owners and the CEO survived. Over 5,000 redundant alignment spaces still
+consumed the fetch budget. Compact Markdown rows outside code fences.
+
+## 158 · Test the two Web tools through the rebuilt Agent
+
+No model calls. The article body reached 40,000 characters with truncation
+declared. No HTML tags detected. The separate download wrote 614,730 bytes
+of original HTML. Both requests used the same public URL. These measure
+different representations and cannot give a compression ratio.
+Web Plugin 94f0bfa passed 188 tests.
+
+## 159 · Repeat the complete packet after conversion changes
+
+Eight Scouts, all 24 responses preserved, 147,029 characters. Three
+truncated pages. Of eight fetch attempts, three PDFs and one HTTP 403
+left four readable sources. Six drafted sections, two omitted by review.
+Four sections, 358 whitespace tokens excluding URL text, 14 links to
+four fetched pages. Ownership now appeared. Competition and regulatory
+coverage disappeared. 41 calls, 141,355 input and 19,490 output tokens.
+Offline replay matched. Measure readable sources per track as well as
+the total size of the packet.
+
+## 160 · Count readable pages and filter PDF search hits
+
+The standalone collector now takes subject, description and guidance.
+Normal depth, eight original tracks. Search omitted direct PDF results.
+Among 122 returned hits across 29 searches there were no .pdf URLs.
+The Scouts made 18 fetch attempts. Each Scout obtained two readable pages.
+All 45 Scout search and fetch responses were present verbatim in the
+285,777-character packet. Six pages had upstream truncation flags.
+The writer received 71,025 input tokens. Eight sections survived eight
+reviewers with 18 private retrieval calls. The resulting 26 links resolve
+to 14 distinct fetched URLs. Length increased from 358 to 1,222 whitespace
+tokens excluding URL text. 41 calls, 245,084 input and 28,342 output tokens.
+Offline replay matched. Coverage improved. More depth, changed instructions,
+new web results and filtering moved together, so no isolated accuracy claim.
+The collector, both Briefer retrieval fixtures and 189 Web Plugin tests passed.
+
+## 161 · Compare a saved page with the downloaded response
+
+Local only. Two copies of Wikipedia revision 1392762531 had 64 identical
+nonempty article paragraphs after whitespace normalization. A browser save
+was 870,580 bytes and the downloaded response was 614,730. Embedded style
+text accounted for 159,169 additional bytes, tags another 96,110. The rest
+differed by 571 bytes. File size alone exaggerated the content difference.

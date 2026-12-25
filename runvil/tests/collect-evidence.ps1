@@ -1,0 +1,107 @@
+#Requires -Version 7.2
+# Run the real Scout templates and section checks without a model or network.
+[CmdletBinding()]
+param([string]$Runvil = 'runvil')
+$ErrorActionPreference = 'Stop'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$path = Join-Path $root 'CollectEvidence.md'
+$prompt = (Get-Content -Raw -LiteralPath $path).Replace("`r`n", "`n")
+$original = (Get-Content -Raw -LiteralPath (Join-Path $root 'briefer.md')).Replace("`r`n", "`n")
+function Get-PromptSpan([string]$body, [string]$start, [string]$end) {
+    $a = $body.IndexOf($start)
+    $b = $body.IndexOf($end, $a)
+    if ($a -lt 0 -or $b -le $a) { throw "Missing $start or $end" }
+    $body.Substring($a, $b-$a)
+}
+$scout = Get-PromptSpan $original "### Tracks`n" "### Scout`n"
+if ($scout -cne (Get-PromptSpan $prompt "### Tracks`n" "### Scout`n")) {
+    throw 'Research tracks diverged from Briefer'
+}
+$caller = @'
+---
+name: evidence-caller
+description: Check the single-argument subprompt interface
+runvil: 0
+prompts: [CollectEvidence.md]
+---
+# Calling prompt
+
+## Call
+
+```lua
+return execute("CollectEvidence.md", {subject=" "})
+```
+'@
+$callFile = Join-Path ([IO.Path]::GetTempPath()) ("collect-" + [guid]::NewGuid() + ".md")
+try {
+    Set-Content -LiteralPath $callFile -Value $caller
+    $result = & $Runvil $callFile --include-dir $root --offline --no-keyring
+} finally {
+    Remove-Item -LiteralPath $callFile
+}
+if ($LASTEXITCODE -ne 0 -or $result -notmatch 'Which subject') { throw 'Child call failed' }
+
+$fixture = @'
+## Research
+
+```lua
+local lib=require("/Lib")
+var.entity=args.subject
+var.as_of=sys.when
+var.identity={domain="Services",summary=args.description}
+var.plan={depth="quick",min_searches=1,max_searches=2,limits={"public only"},
+  sources={"https://example.org/lead"},tracks={["2"]={focus=args.guidance}}}
+local tracks=prompt.section("/Research/Tracks","list").items
+assert(#tracks==8)
+for i,r in ipairs(tasks.fanout("Scout",tracks)) do
+  assert(r.ok and r.text:find(args.description,1,true) and r.text:find("public only",1,true))
+  assert((r.text:find(args.guidance,1,true)~=nil)==(i==2))
+  assert((r.text:find("example.org/lead",1,true)~=nil)==(i==8))
+end
+local callbacks={}
+lib.offer=function(name,desc,fields,fn) callbacks[name]=fn end
+local sources=lib.offer_web(1,1,{})
+local search=callbacks.web_search({query="record"})
+assert(callbacks.web_fetch({url="https://example.org/filing.PDF?date=2025"}):find("HTML"))
+assert(sources.fetches==0)
+local blocked=callbacks.web_fetch({url="https://example.org/blocked"})
+assert(blocked:find("403") and sources.readable==0 and sources.fetches==1)
+local page=callbacks.web_fetch({url="https://example.org/document"})
+assert(#sources.raw==3 and sources.readable==1 and #page>5000 and page:find("Last line.",1,true))
+assert(sources.raw[1]:find(search,1,true) and sources.raw[3]:find(page,1,true))
+assert(sources.pages["https://example.org/document"])
+local a,b="https://example.org/alpha_(firm)","https://example.org/beta"
+local pages={}
+rag.create("sources",{method="lexical"})
+pages[a]=rag.add("sources","Alpha opened in 2018.",{url=a}).id
+pages[b]=rag.add("sources","Beta opened in 2024.",{url=b}).id
+local parts=lib.split("# Alpha\n\n## History\n[Alpha opened]("..a..") in 2018.\n\n## Change\n[Beta opened]("..b..") in 2024.")
+assert(#parts==2)
+local check=lib.check("Verify",parts[1],pages)
+assert(check:find("Alpha opened in 2018.",1,true) and not check:find("Beta",1,true))
+assert(lib.publish(parts[1],pages) and lib.publish(parts[2],pages))
+assert(not lib.publish("## History\n[A](https://example.org/missing)",pages))
+assert(not lib.publish("## History\n[Source 1]("..a..")",pages))
+assert(not lib.publish("## History\nNo evidence",pages))
+local kept=lib.publish("## History\nIn [2018]("..a..").\n\n[Bad](https://example.org/missing)",pages)
+assert(kept and kept:find("2018",1,true) and not kept:find("Bad",1,true))
+assert(not lib.publish("OMIT",pages))
+return "Eight Scout assignments, source isolation and report links passed."
+```
+
+'@
+$fixture = (Get-PromptSpan $prompt '---' "## Prepare`n") + $fixture + "`n`n" + $prompt.Substring($prompt.IndexOf("### Tracks`n"))
+$fixture = $fixture.Replace("messages:user(prose)`nmodels.loop()`nassert(web.searches", "messages:user(prose)`ndo return prose end`nassert(web.searches")
+$fixture = $fixture.Replace('local M = {}', @'
+local M = {}
+local tools=setmetatable({call=function(name,args)
+  if name=="web/search" then return '{"results":[{"url":"https://example.org/document","description":"The entire result."}]}' end
+  assert(name=="web/fetch")
+  if args.url:find("blocked") then return "HTTP 403" end
+  return "url: https://example.org/document\ntruncated: false\nextraction: text\n\nFirst line.\n"..string.rep("Full body. ",500).."Last line."
+end},{__index=tools})
+local rag={add=function() return {id="test-document"} end,context=rag.context,query=rag.query}
+'@)
+$request = '{"subject":"Alpha","description":"The ferry service. Exclude the railway.","guidance":"Who appoints its board?"}'
+$fixture | & $Runvil - --offline --no-keyring --input $request
+if ($LASTEXITCODE -ne 0) { throw 'Evidence fixture failed' }

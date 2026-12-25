@@ -1285,3 +1285,45 @@ describes the same decision, population and time before asking which
 better explains it. Track whether an assertion comes from an instrument,
 a participant or a third-party interpretation. Repeated publication of
 the same spokesperson’s statement still supplies one account.
+
+## Ask who could stop a particular decision
+
+Trials 147–149 exposed three separate questions. Who controls the firm?
+Who holds an operating title? Who proposed, approved or executed this
+action? Require a named source and date for each answer. A reported owner
+and a product release together leave the owner’s involvement unknown.
+
+## Check both sides of an adaptation claim
+
+Ask separately whether the organization crossed a business boundary
+and whether it responded unusually within that boundary. Record the
+older practice, the new situation, the response and the strongest
+ordinary explanation. A reference for the old product does not prove
+a feature was absent. Trial 149 supplied two real sources and invented
+what customers previously had to build. Verify the comparison itself.
+
+## Measure what crosses each research stage
+
+In 154 only 13 of 34 Scout observations reached the writer. In 156 all
+23 search and fetch responses reached it. Those checks expose different
+failure modes. Keep the raw responses and the report separately. Measure
+readable pages, represented tracks and supported sections after review.
+A long packet can still leave a track empty. In 159 half the page attempts
+were unusable, including three PDF documents and one HTTP 403.
+
+## Inspect the rendered source before tuning retrieval
+
+When a broad ownership query missed a row, a narrower query found it in
+the same index. Check the stored body for actual row labels and readable
+values. Escaped markup, large table padding and duplicated pages can
+absorb most of a character budget. Inspect truncation flags separately
+from omissions made by the writer or the citation checker.
+
+## Count usable sources per track before diagnosing the writer
+
+In 159 three PDFs and one refusal left four readable responses. In 160
+each track reached two by excluding identifiable PDF links and allowing
+bounded replacement attempts. Keep the search budget separate from the
+readable-page target. Test the links against the actual fetched URL set
+and audit support separately. A browser save, a downloaded body and a
+Markdown extract have different sizes even when the article is the same.
