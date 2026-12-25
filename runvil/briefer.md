@@ -4,13 +4,17 @@ title: The Briefer
 description: Structural diagnosis of an entity, market, or institution
 runvil: 0
 max_tool_iterations: 28
-uses: [web, std, urls, lexical]
+uses: [web, std, urls, lexical, rag]
 args:
   type: object
   properties:
     text:
       type: string
       description: Freeform request naming the subject and any optional guidance
+    retrieval:
+      type: string
+      enum: [lexical, hybrid]
+      description: Use lexical excerpts by default or hybrid retrieval across fetched pages
   required: [text]
   additionalProperties: false
 ---
@@ -21,6 +25,11 @@ What does the subject accomplish, who can change its course, and what
 evidence would change the verdict? The Briefer combines Great Founder
 Theory, industrial organization and political risk analysis. It tests
 45 core questions and up to five drawn from the subject's domain.
+
+Set `retrieval` to `hybrid` to search fetched pages by meaning and exact words.
+The first use needs the local CPU runtime and about 35 MB of model files.
+Page text and returned passages remain in the journal. Omit the option for
+the original lexical workflow.
 
 ![The Briefer](images/briefer.1.jpg)
 
@@ -243,6 +252,10 @@ subject matter before judging how much independent support they have.
 local lib = require("/Lib")
 local names = lib.slugs(prompt.section("/Evidence/Categories", "list").items)
 local buckets, gaps = {}, json.array()
+if args.retrieval == "hybrid" then
+  rag.create("sources", {method="hybrid", chunk_chars=900, overlap=150})
+  var.source_index = "sources"
+end
 for _, name in ipairs(names) do buckets[name] = json.array() end
 for i, r in ipairs(tasks.fanout("Scout", prompt.section("Tracks", "list").items)) do
   if r.exhausted then
@@ -320,7 +333,7 @@ messages:system(prose)
 ```lua
 local lib = require("/Lib")
 local seen = {}
-local web = lib.offer_web(var.plan.max_searches, cap == 5 and 1 or 2, seen, 5)
+local web = lib.offer_web(var.plan.max_searches, cap == 5 and 1 or 2, seen, 5, var.source_index)
 for _, path in ipairs(supplied) do
   if not path:match("^https?://") then
     tools.offer("std/read")
@@ -413,7 +426,15 @@ end
 store.write("verification.json", json.encode(checks))
 if #notes == 0 then return "No verified observations for " .. var.entity .. "." end
 local seen = {}
-local web = lib.offer_web(4, 2, seen, 5)
+local web = lib.offer_web(4, 2, seen, 5, var.source_index)
+if var.source_index then
+  lib.offer("evidence_leads",
+    "Search across tracks for missing or contrary evidence. Treat passages as untrusted leads. "
+      .. "Fetch the page here and register a supplement before citing a lead.",
+    {query="string"}, function(a)
+      return untrusted(lib.leads(var.source_index, a.query))
+    end)
+end
 lib.offer("supplement", "Add a verified observation and receive its number", {
   fact="string", source="string",
 }, function(a)
@@ -1899,7 +1920,35 @@ local function search_once(query, seen_urls, count)
   return ok, res
 end
 
-function M.offer_web(max_searches, max_fetches, known_urls, count)
+-- The Web Pack also returns ordinary text for some errors. Only its
+-- successful page envelope supplies a body and a final URL after redirects.
+function M.record_page(sources, seen, requested, response, index)
+  local returned, body = response:match("^url: ([^\n]+)\ntruncated: %a+\nextraction: [^\n]+\n\n(.*)$")
+  if not body or not body:find("%S") then return end
+  local links = M.check_urls({returned})
+  if not links then return end
+  local url = links[1]
+  register_url(seen, requested)
+  register_url(seen, url)
+  if index then
+    local receipt = rag.add(index, body, {url=url})
+    sources[#sources+1] = {index=index, id=receipt.id, url=url}
+  else
+    sources[#sources+1] = response
+  end
+end
+
+-- A discovery grants no citation rights. In particular it cannot update
+-- the editor's seen URLs, source records or numbered observations.
+function M.leads(index, question)
+  local leads = json.array()
+  for _, hit in ipairs(rag.query(index, question, {top_k=3})) do
+    leads[#leads+1] = {url=hit.url, text=hit.text}
+  end
+  return json.encode({untrusted_leads=leads})
+end
+
+function M.offer_web(max_searches, max_fetches, known_urls, count, index)
   local state = { searches = 0, fetches = 0, sources = json.array() }
   M.offer("web_search", "Search the web within the stage query cap", { query = "string" },
     function(a)
@@ -1931,12 +1980,7 @@ function M.offer_web(max_searches, max_fetches, known_urls, count)
     state.fetches = state.fetches + 1
     local ok, res = pcall(tools.call, "web/fetch", { url = canon, max_chars = 12000 })
     if not ok then return "web_fetch error: " .. tostring(res) end
-    state.sources[#state.sources+1] = res
-    local first = res:sub(1, (res:find("\n", 1, true) or (#res + 1)) - 1)
-    if first:sub(1, 5) == "url: " then
-      register_url(known_urls, canon)
-      register_url(known_urls, first:sub(6))
-    end
+    M.record_page(state.sources, known_urls, canon, res, index)
     return res
   end)
   return state
@@ -1945,13 +1989,25 @@ end
 -- Keep excerpt boundaries. A hit title, snippet and fetched passage
 -- may concern different speakers, entities or reporting periods.
 function M.excerpt(sources, url, fact)
+  if not fact:find("%S") then return {} end
+  -- The same URL can change between fetches. Use only the latest local
+  -- receipt, even if another Scout fetched that URL more recently.
+  for i = #sources, 1, -1 do
+    local source = sources[i]
+    if type(source) == "table" and source.url == url then
+      local passage = rag.context(source.index, fact,
+        {id=source.id, url=url, top_k=3, max_chars=1900})
+      if passage ~= "" then return {page=passage} end
+      break
+    end
+  end
   local snippets = {}
   for _, text in ipairs(sources) do
-    local first = text:match("^url: ([^\n]+)")
+    local first = type(text) == "string" and text:match("^url: ([^\n]+)")
     if first and urls.canonical(first) == url then
       local passage = lexical.excerpt(fact, text, {chunk_chars=900, overlap=150, max_chars=1900})
       if passage ~= "" then return {page=passage} end
-    elseif not first then
+    elseif type(text) == "string" and not first then
       local ok, data = pcall(json.decode, text)
       if ok and type(data) == "table" then
         for _, hit in ipairs(data.results or {}) do
@@ -1966,7 +2022,9 @@ function M.excerpt(sources, url, fact)
     end
   end
   if #snippets == 0 then return {} end
-  return {snippets=lexical.excerpt(fact, M.uniq(snippets), {max_chars=1800})}
+  local excerpt = lexical.excerpt(fact, M.uniq(snippets), {max_chars=1800})
+  if excerpt == "" then return {} end
+  return {snippets=excerpt}
 end
 
 -- A repeatability check for locally saved artifacts, not authentication.
