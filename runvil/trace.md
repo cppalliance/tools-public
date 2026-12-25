@@ -3193,3 +3193,113 @@ of one and language chosen after seeing the entries. It establishes
 that the facts were retrievable. Generalization to unseen questions
 remains open. Trials 125–133 replayed exactly in
 `reports/_runs/36-conclusion`. No production change.
+
+## 134 · First full rewrite, from a live search to an edited brief
+
+Scratch in `reports/_runs/37-rewrite`, starting at 1fd2331. Same quick
+Bloomberg L.P. request for 134–136. How much authority has Michael
+Bloomberg handed over? Distinguish succession from control, customer
+dependencies and business challenges in under 650 words. All roles
+used gemini/gemini-4-hydrogen. Checked the design against 111–133.
+Three Scouts, exact quotes, raw RAG before a single follow-up, separate
+reviewers, whole supported record, neutral thesis and questions, then
+a citation editor. Reduced fenced Lua from 1,345 to 268 lines.
+
+Nine searches, eleven fetch attempts, nine pages indexed, 35 entries.
+Eleven passed. Twenty-four partial entries were dropped in full.
+The follow-up added nothing. All 11 cited IDs mapped to their five
+source URLs but the editor turned a local omission into a false claim
+that public accounts do not identify the CEO.
+[Reuters reported the appointment](https://www.investing.com/news/stock-market-news/bloomberg-lp-names-vlad-kliatchko-ceo-in-top-level-overhaul--the-information-3158355).
+The report spent space on founding trivia. 663 whitespace tokens with
+headings and citations. 40 model calls, 414,942 input (278,787 cached),
+103,234 output tokens. Fail on the pivotal question.
+
+## 135 · Keep the supported part and ask for appointment records
+
+The verifier could narrow a claim while preserving the original for
+audit. Added a specific appointment search, tightened the editor and
+used the model’s lowest effort for quick research, verification and
+writing where supported. Nine searches, eleven fetch attempts, only
+four pages indexed. Three of six entries survived as submitted, three
+were narrowed. All six IDs resolved to three URLs. The report was
+more cautious about what was missing but still lacked the appointment.
+It treated a chair vacancy as a stronger indicator than warranted.
+Seven failed fetches used up most of the page budget and the follow-up
+repeated a failed URL. 22 calls, 80,572 input (21,827 cached), 16,165
+output. Sources and settings changed together. This is not a speed
+benchmark.
+
+## 136 · Recover inaccessible pages and make quote retries visible
+
+A Scout can try up to four additional URLs within a fixed attempt
+budget when fetches fail. Follow-up inherits failed URLs. Pass a local
+page number rather than retyping a URL. Give explicit rejection feedback
+and ask Scouts to read receipts before finishing. Restored default Scout
+effort. Nine searches, 16 fetch attempts, eleven readable copies. The
+follow-up recovered four cached entries. 43 raw queries. Of 40 entries
+24 were accepted unchanged and 16 narrowed. Checked all quote offsets
+and 37 used IDs pointing to nine unique URLs. Adjacent citation labels
+now render as independent Markdown links.
+
+The report identified the CEO and the appointment year, but asserted
+that control had not changed on the strength of titles and ownership.
+It presented historical market share as current and bundled incomparable
+estimates. 661 whitespace tokens including citations and headings. 41
+calls, 421,950 input (258,375 cached), 72,413 output. All three full
+runs replayed exactly. Freeze this record to isolate the writer.
+
+## 137 · Freeze all 40 observations and check the opening independently
+
+Reused the exact scope, numbered evidence and original quotations from
+136. Two fresh calls, no searches. Revised the thesis and questions,
+asked the editor to test continuity as rigorously as change and restored
+the default writing and editing effort. 12,905 input and 24,649 output
+tokens. Report distinguished the appointment from a final veto. All 23
+references mapped to nine URLs. Still crowded at 545 whitespace tokens.
+A long sentence attached the founder’s age to the departing chairman.
+The report overstated a comparison site's product ranking. Replayed
+exactly. Preserve the conclusion check but cut side issues.
+
+## 138 · Does an explicit Web ban survive intake?
+
+Ran the revised intake live with a notes-only request and no notes.
+Stopped in one call, zero searches, zero fetches and no downstream
+sections. 367 input and 175 output tokens. Offline replay matched.
+
+## 139 · Let the quick writer select a small set of observations
+
+Same frozen 40 observations as 137. Asked for a short lead, explicit
+subjects, one example per issue, one final question and at most ten
+different cited observations for quick briefs. Two calls, 12,825 input,
+22,611 output. No new research. Ten IDs mapped to eight URLs, 403
+whitespace tokens, down from 545. Correctly attributed the CEO appointment
+and left independent decision rights open. The age attached to the
+right person this time. Still joined two appointment claims under one
+explanation and turned one customer’s practical switching difficulty
+into an absolute. Offline replay matched.
+
+## 140 · Fresh end-to-end check of the installed Briefer
+
+Same Bloomberg question, new live research. The installed prompt matched
+the tested file byte for byte. 617 lines including 309 fenced Lua lines,
+down from 2,774 and 1,345. Nine searches, 17 fetch attempts, eleven
+indexed versions. Of 36 observations, 29 passed unchanged and seven
+were narrowed. Three follow-up observations came from cached passages.
+39 local lookups. 44 calls, 436,290 input (261,411 cached), 85,725 output
+including 71,440 reasoning, 243 seconds elapsed. Offline replay matched.
+
+The 483 whitespace tokens including headings and references in the body
+answered the appointment question, attributed the company’s position
+and left voting terms open. The editor removed the draft’s inference
+that a leadership change in 2014 demonstrated revocability. All ten
+citations resolved to the correct five pages. The audit checked every
+source span, restricted lookup, repair and indexed entry. It cannot
+validate a publisher’s interpretation. The brief still treated future
+transition plans and current voting power as competing explanations
+when both could hold. The pricing comparison relied on secondhand
+figures and the chair and control analysis would benefit from a
+governing agreement. Test an unrelated institution before claiming
+general improvement. Scratch reports and journals are under
+`reports/_runs/37-rewrite`. Use `tests/briefer-audit.py` on a full
+journal. Lexical and hybrid offline evidence fixtures passed.

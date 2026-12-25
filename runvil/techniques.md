@@ -1233,3 +1233,55 @@ effects but neither surfaced either entry for a broad comparison. In
 Inspect the stored entries before paying to collect the same facts
 again. When testing this tactic, hold returned text volume constant
 and use questions written without seeing the answers.
+
+## Count useful clauses lost during verification
+
+Trial 134 dropped an entire statement about control because the Scout
+added a date and motive that the quote could not support. It lost 24
+of 35 entries as partial. Preserve the original, test removing the
+unsupported modifier and check the repair against the same quote.
+Inspect the final editor too. It broadened a statement about what the
+writer saw into a false statement about public reporting.
+
+## Budget page failures independently from evidence
+
+In trial 135 a Scout spent its whole allowance on inaccessible URLs.
+The follow-up repeated one of those URLs. Inspect how many pages
+returned readable bodies per track. Retry with other public outlets
+within a finite attempt budget. Check the save receipts too. An
+unsuccessful non-stop tool that returned nil and an error left a blank
+receipt in the journal.
+
+## Test continuity as well as change
+
+In 136 the appointment and ownership facts came through. The writer
+and editor still asserted that control had stayed the same. Require
+evidence of the right in question before and after the event, or a
+decision demonstrating who exercised it. When neither is available,
+check that the answer distinguishes unresolved authority from unchanged
+authority. Count the key inferences separately from valid citations.
+
+## Check who each modifier describes after editing
+
+In 137 a sentence about two people moved an age onto the wrong person.
+Both source IDs were real. Compare each subject, predicate and qualifier
+in the final text with its citation. Narrowing how much evidence the
+writer must cover can leave room for separate sentences.
+
+## Separate how many observations are collected from how many are published
+
+On the same 40 observations, trials 136, 137 and 139 cited 37, 23 and
+10 respectively. Selecting a small number of useful examples at the
+writing stage kept the appointment and the unresolved control question.
+The full record remained available to the editor. Check the omitted
+counterexamples too. These runs changed multiple instructions and
+writing effort. The count alone cannot measure support.
+
+## Test whether competing interpretations can coexist
+
+Trial 140 framed a future ownership plan and present voting control
+as rival explanations. They can both be true. Check that each side
+describes the same decision, population and time before asking which
+better explains it. Track whether an assertion comes from an instrument,
+a participant or a third-party interpretation. Repeated publication of
+the same spokesperson’s statement still supplies one account.
