@@ -1117,3 +1117,39 @@ across tracks. Trial 110 corrected an amount that way. Searching all
 pages for a contradiction is a separate action. When it yields a
 different source, attach that source to its own observation and audit
 the claim against it.
+
+## Return to original passages when writing and reviewing
+
+These are published research leads and preprint findings, separate from
+the Briefer trials. In Briefer at `672bafc`, `write_packet` saves the
+supporting text with the observations in `evidence.json`. The writer and
+reviewer read a shorter record built from fact sentences, labels and URLs.
+A qualification lost during compression may be invisible to both.
+
+- [STORM, §4 and Appendix C.3](https://arxiv.org/html/2402.14207v2)
+  found unsupported inferences and inaccurate paraphrases in generated
+  articles. Check the link a writer adds between two supported facts.
+- [WebWeaver, §§3.2–3.3](https://arxiv.org/html/2509.13312v1)
+  links outline sections to evidence collected during search. Resolve
+  a known citation by ID. Reserve semantic search for evidence still
+  missing or a reason to challenge a conclusion.
+- [Who Is the Agent to Blame?, Table 3](https://arxiv.org/pdf/2608.24306#page=9)
+  replaced researcher notes with single-document passages in AI-Q.
+  Across 50 English tasks, mean citation recall rose from 64.5% to 69.7%
+  and precision from 87.6% to 94.1%. The overall quality score barely
+  moved. These model-judged results cover one system.
+- [Quantifying Claim Smoothing, Tables 4 and 6](https://arxiv.org/pdf/2610.35793#page=8)
+  tested two different interventions. Full cited texts plus instructions
+  to preserve scope reduced overstatement on the authors’ measure.
+  Separately, selected supporting and challenging evidence improved
+  revision scores with much less context than full documents.
+- [Chain-of-Verification, Table 3](https://arxiv.org/pdf/2309.11495#page=7)
+  motivates reconstructing an answer independently before comparing
+  it with the proposed claim. Count correct facts lost in revision too.
+
+For a small live test, take one consequential conclusion from a real Web
+search. Give two reviewers the same draft and instructions. Give only
+the second reviewer the original passages linked to that conclusion,
+including any corrections recorded during verification. Score missing
+citations, unsupported clauses, lost qualifications and valid facts
+removed. Change the search strategy only in a separate test.
