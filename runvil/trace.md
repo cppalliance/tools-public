@@ -2720,3 +2720,34 @@ test would give the verifier a proposed filing date, two extra conditions
 and an incomplete excerpt. Check whether the date survives without the
 conditions, and whether the period label still agrees. Include a case
 where the date belongs to a different filing.
+
+## 92 · Will a fetch receipt lead the model to the right passages?
+
+One live Gemini 4 Hydrogen probe on [PEP 13](https://peps.python.org/pep-0013/).
+The ad hoc `fetch_page` queued 197 lines (13,911 characters) in a hybrid
+index. The next model request contained a 292-character receipt pointing
+to `rag_query`. Both answers about voting and delegation had exact quotes
+in the cited chunks (7 and 8). The model left the ejection date unverified
+but claimed the entire page omitted it after seeing only 81% of the text.
+
+Keep the proxy in scratch. Six queries returned 28 chunks, 15 distinct.
+Repeated and overlapping passages totaled 24,711 characters. The model
+asked for four or six hits despite the suggested two. Next, test a hard
+two-hit limit on the same page and check both citations and the scope of
+the abstention. See `reports/_runs/32-rag-proxy`, journal run 1.
+
+## 93 · Can one passage carry the rule and its exceptions?
+
+Reused trial 92’s frozen PEP 13 Markdown and six recorded queries offline
+with the same hybrid settings (900 characters, 150 overlap). In fresh
+sections, sentence expansion took mid-word cuts among returned passages
+from 18 to zero. The first hit (chunk 6, characters 4646–5548) held the
+two-thirds rule, five-voter example, delegation ban and no-confidence
+exception together. The old first hit stopped after “In addition,”.
+
+With one shared section, 28 hits (13 repeats) became 15 distinct hits
+and 24,711 passage characters fell to 14,645. The fourth query exhausted
+the page. The last two returned `[]`, meaning no new passages. That alone
+cannot establish that a fact is absent. This tested retrieval only. Check
+citation and abstention wording separately with a two-hit limit. See
+`reports/_runs/33-sentence-windows` for inputs, outputs and measurements.
