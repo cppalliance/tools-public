@@ -1153,3 +1153,83 @@ the second reviewer the original passages linked to that conclusion,
 including any corrections recorded during verification. Score missing
 citations, unsupported clauses, lost qualifications and valid facts
 removed. Change the search strategy only in a separate test.
+
+## Distinguish the date of a notice from the date it mentions
+
+A page can point to results current as of February without dating
+when the notice appeared. In Briefer trials 112–113 the writer admitted
+the posting date was open while still imposing an unsupported upper
+bound. Check the whole sentence, including “by” and “as of”. Distinguish
+the event, its measurement period, the publication and any later edit.
+
+## Bind known documents and keep lookup questions short
+
+In 114, writing the intended URL in a semantic query still returned
+another document twice. Pass the source ID as a filter. Even with that
+filter in 115, asking about the warning, sample size, tools and perception
+together missed the perception figure. Separate unrelated evidence needs.
+A retrieval miss should not erase a previously located passage. Preserve
+a direct reference to it when one exists.
+
+## Keep search syntax out of a passage lookup
+
+In trials 118–121, queries with a site name, URL fragments and paper
+IDs matched bibliographic text. One footer even linked a different
+survey with a tempting headline figure. Check where a hit sits within
+the returned page. Compare the unadorned candidate sentence against
+search phrases at a fixed passage budget, and count both missing
+evidence and unrelated results cited by the writer.
+
+## Separate the retrieval hypothesis from the writing question
+
+In 122–123 the same evidence produced different trade-offs. The writer
+who saw a conjecture about switching costs repeated its threshold language.
+The blind writer was more restrained but lost requested measurements.
+Keep candidate statements available to retrieval. Test whether a neutral
+question naming the desired comparison can preserve detail without
+supplying a conclusion. Compare the two writers on identical passages.
+
+## Ask what can be measured and specify the comparison
+
+On identical passages, trial 124 kept the candidate hidden but asked
+for each cohort’s estimate and uncertainty. That recovered the numbers
+dropped in 122 without the unsupported threshold in 123. These questions
+were hand-written. Check whether a generated question gives the same
+benefit. Inspect claims about absent evidence separately. A writer may
+know only that a detail is missing from the passages it received.
+
+## A quote check and a support check catch different errors
+
+In 125–126 two previously observed overclaims paired with real quotes
+would pass a literal match. Independent reviewers flagged both as only
+partially supported. Keep the source URL, exact span and surrounding
+passage available during review. Count independently checkable claims
+per row too. Every new sentence was tagged compound even with one
+tool call per fact. Avoid deduplicating across independent sources in
+a way that discards provenance.
+
+## Keep the uncertainty attached to the estimate
+
+Trial 127 split cohorts while keeping their intervals. Trial 128’s
+reviewer labeled those pairs compound. Removing intervals would improve
+that score while weakening the evidence. Check whether the estimate
+still identifies the cohort, measure, direction and uncertainty.
+With a fixed entry budget, also track which observations disappear.
+
+## Separate sentence count from evidence coverage
+
+Trials 129–131 changed only the sentence instruction. Permitting extra
+sentences brought back the original interval and qualifications, with
+69% more words in the same number of entries. Both variants passed
+the same model’s support checks. Score coverage, unsupported clauses
+and retrieval separately. A sentence boundary alone does not keep
+unrelated observations apart.
+
+## Distinguish a missing observation from a missed retrieval
+
+In 132 both supported-fact indexes contained the measured and perceived
+effects but neither surfaced either entry for a broad comparison. In
+133 two targeted local questions ranked each first in both indexes.
+Inspect the stored entries before paying to collect the same facts
+again. When testing this tactic, hold returned text volume constant
+and use questions written without seeing the answers.

@@ -2940,3 +2940,256 @@ The six completed probes (105–110) matched offline replay. The scratch
 folder `reports/_runs/35-cache` holds the journals and `check.py`.
 The production callback tests passed in both modes. These isolated
 results do not measure search savings or accuracy across full briefs.
+
+## 111 · Can a real Scout packet expose an overstatement worth testing?
+
+Two live Hydrogen Scouts each searched the Web and opened one supplied
+METR primary source. [The original study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+returned 12,000 characters (truncated). [The February update](https://metr.org/blog/2026-02-24-uplift-update/)
+returned 11,942 (complete). All ten quotes matched their source spans.
+One observation put the warning on the old page as of February, but
+the cited text dates the newer results and gives no posting date for
+the warning. Four calls, 10,829 input and 9,251 output tokens.
+
+The next comparisons hold those real pages and Scout notes fixed.
+They isolate one conclusion with excerpts of the Briefer writing and
+review instructions, bypassing the full pipeline and intermediate audit.
+Check the reversal verdict, measurement dates, measured versus perceived
+impact, both cohorts and intervals, limitations, warning date and
+claim-level citations. The later trials reuse these live results unless
+otherwise noted. Files are in `reports/_runs/36-conclusion`.
+
+## 112 · What survives a conclusion written from Scout notes?
+
+One live Hydrogen inference on the ten notes from 111, with source IDs
+and no original text. 1,228 input and 12,166 output tokens including
+11,808 reasoning. Correctly withheld a reliable reversal, distinguished
+the perceived 20% gain from the 19% increase in time, and kept both
+cohorts and intervals. The final sentence called the warning dated as of
+February while also leaving its addition date open. The source dates
+the results. The label overstates the evidence even with a citation.
+
+## 113 · Does WebWeaver-style passage selection repair the date?
+
+Linked three outline topics to eight observations by ID and added the
+original paragraphs containing their quotes. Same question, model,
+notes and instructions. One call, 2,044 input and 6,041 output tokens.
+Kept the main verdict, both estimates and intervals. Still claimed the
+warning existed as of February. The extra 816 input tokens did not fix
+this unsupported date. This isolates the evidence links with a fixed
+outline, without reproducing WebWeaver’s full planning loop.
+
+## 114 · Can an Argus-style map direct two checks?
+
+A [Navigator-style pass](https://arxiv.org/html/2605.16217v1) mapped
+gaps across the notes, chose two local queries and reconciled the hits
+before a fresh writer saw only its compact map. Three calls, 5,883 input
+and 15,633 output tokens. Both queries returned only S2, even though one
+named S1 in the query text. The writer lost the perception figure and
+study dates, and labeled a confidence interval 95% without that level in
+the passages. The reversal stayed open. This was a prompted adaptation
+on two pages, without Argus training or parallel Web expansion.
+
+## 115 · Will independent answers prevent the warning-date error?
+
+A [factored verification pass](https://arxiv.org/pdf/2309.11495)
+planned questions from the draft, then answered each in isolation with
+two URL-specific hits before revising. Four extra calls, 4,760 input and
+17,220 output tokens. It separated the results date from the warning date.
+The 367-character question on S1 retrieved chunks 1 and 4, missing the
+20% perception figure. The revision lost it and the sample sizes.
+The verdict and both cohort intervals survived.
+
+## 116 · Can a separate citation editor keep the useful detail?
+
+Following [Anthropic’s citation step](https://www.anthropic.com/research/multi-agent-research-system),
+a separate editor saw the 112 draft and both fetched texts. It could
+narrow unsupported clauses. One extra call, 5,617 input and 22,658
+output tokens (22,279 reasoning). It kept the verdict, original perception
+and cohort figures, and left the warning date open. This was the most
+complete repair in this sample. Some citations still covered several
+clauses. No new searches in 112–116. None of these small adaptations
+measures the performance of the originating system.
+
+## 117 · What emerges from the raw research through all core lenses?
+
+One analyst saw the actual search results and two returned pages from
+111 with all 45 core lens definitions. No verified fact table or earlier
+draft. It accounted for 45 IDs, proposing technology disruption, adverse
+selection, Goodhart’s law and switching costs as lines of inquiry. It
+suggested a transition in tools and possible dependence on AI, neither
+established by the study. One call, 10,210 input and 5,595 output tokens.
+The candidates and queries remain private to retrieval.
+
+## 118 · Do the analyst’s queries recover its evidence?
+
+For each candidate, used its two short queries (support and limits)
+against each source, taking one fresh passage per query and source.
+Sixteen local hybrid lookups, no Web or model calls. All 16 selected
+spans matched the page offsets. Three lenses retrieved the update’s
+bibliographic chunk. The technology packet omitted both the 19%
+slowdown and later point estimates. The selection packet missed the
+survey percentage. Search strings included URL fragments and paper IDs.
+Preserve these packets for a blind versus visible comparison.
+
+## 119 · What does the writer see with no candidate?
+
+Four fresh writers each saw one lens definition and four original
+passages. No proposed explanation, retrieval query, Scout note or vote.
+The technology paragraph missed the measured change and included a
+different survey from the page footer. The selection paragraph identified
+lower pay, and the measurement paragraph distinguished perception from
+elapsed time. The switching paragraph declined to infer lock-in. Four
+calls, 4,277 input and 20,006 output tokens including reasoning.
+
+## 120 · Does revealing the explanation help on the same text?
+
+Changed only candidate visibility. The technology and measurement
+paragraphs again used the footer survey. The writers still left switching
+costs open and did not recover the omitted later estimates. No clear
+advantage from hiding candidates on these weak packets. Four calls,
+4,534 input and 18,777 output tokens.
+
+## 121 · Use each candidate sentence directly as a local query
+
+Two hits per document for each candidate. Eight lookups, zero inference
+or Web calls. Same four passages per lens as a budget. The technology
+packet recovered the original 19% and both follow-up estimates. No
+bibliographic chunk in any packet. The measurement packet now included
+concurrent work. Selection still missed the survey percentage. Query
+wording and allocation both changed, so the gain cannot be attributed
+to either alone.
+
+## 122 · Hide the candidate and give the writer the lens and passages
+
+The switching paragraph described possible reliance without claiming a
+measured switching cost. The measurement paragraph identified simultaneous
+work and avoided inferring deliberate gaming. The technology paragraph
+dropped both follow-up estimates despite receiving them. It joined a 19%
+result and a 20% description of the same trial into a fictitious range.
+Four calls, 4,257 input and 18,694 output tokens, including reasoning.
+
+## 123 · Reveal the candidate with the same recovered passages
+
+The technology writer now kept both later estimates, but labeled them
+2026 results without distinguishing the measurement period. The switching
+paragraph echoed a tolerance threshold for developers in general. The
+cited passage documents refusals to participate under a study condition.
+It does not measure that threshold. Four calls, 4,514 input and 23,045
+output tokens. Same model, question format and passages. These are single
+outputs, so the contrast is suggestive.
+
+## 124 · Ask a specific question without revealing the candidate
+
+Replaced the four general lens instructions with hand-written questions.
+Kept 121’s passages and 122’s isolation. Four calls, 4,227 input and
+22,139 output tokens including 21,597 reasoning. Asking for each cohort’s
+estimate and uncertainty recovered all three estimates and intervals.
+Asking what switching costs could be quantified elicited an explicit
+gap. No invented threshold or range. The measurement writer still said
+2026 results were absent, citing the notice that points to updated
+results. That packet lacked the estimates. A local gap became a claim
+about the research. All 14 trials replayed exactly. Checked source spans,
+packet equality, candidate visibility and citation IDs in
+`reports/_runs/36-conclusion`. Single topic, one sample per condition,
+no production change.
+
+## 125 · Will one tool call per fact produce atomic claims?
+
+Gave two fresh workers one fetched page each from 111. Each invoked
+`record_fact(fact, citation)` five times and finished. The handler bound
+the page URL, checked the literal quote and recorded byte offsets. The
+parent merged the arrays into `var.facts`. All ten quotes matched. No
+same-source exact sentence duplicates. Four calls, 18,194 input (5,311
+cached), 7,534 output tokens including reasoning. The notice date stayed
+open. One sentence covered the original estimate, both follow-up cohorts
+and all three intervals. A tool call per sentence did not isolate claims.
+No new Web calls. The same two pages and live model were reused.
+
+## 126 · Can independent reviewers catch errors with genuine citations?
+
+Mixed ten sentences from 125 with two earlier problem claims, the
+warning date from 111 and the threshold clause from 123. Both controls
+had real source quotes. Queried the raw index once per sentence for
+two same-page passages. Two independent workers reviewed six rows each,
+with no control labels. Both controls were marked partial. All ten
+fresh sentences were rated supported and all ten were flagged as
+compound. Two calls, 7,973 input and 8,603 output tokens. This checks
+source agreement. The reviewers used the same model and no other
+publisher. The two controls are diagnostic examples, not an error rate.
+
+## 127 · Keep the interval with a single cohort
+
+Kept the ten-row budget and asked for one observation or one cohort
+estimate per row. Added a 28-word limit. Both workers finished with
+five exact matches and no retries. Total sentence length dropped from
+454 to 207 whitespace-separated words. Both later estimates kept their
+intervals and direction as changes in task time. The earlier 19% now
+appears twice, once per source, while the initial forecast, later sample
+sizes and pay change disappeared. Four calls, 21,478 input (5,415
+cached), 10,497 output tokens. Shorter rows did not make collection
+cheaper here. Some still combine observations.
+
+## 128 · Review the shorter rows with the same controls
+
+Same two reviewers by role, fresh contexts and same 12 local queries
+as 126. Both controls were again partial. All ten new entries passed
+the model’s support check. It tagged eight as compound, including an
+estimate with its interval. Two calls, 7,643 input and 9,419 output
+tokens. The compound flag conflates qualifications with separable
+claims. It is a poor acceptance test on its own.
+
+## 129 · Require exactly one sentence per entry
+
+Repeated the two-page extraction with the same five-entry budget per
+page. No word limit. Kept the ad hoc tool description neutral for the
+paired run. Ten single sentences, 363 words, 3,591 quoted characters.
+Both later intervals survived in separate rows. The first study’s
+interval, pay change, returning count and concurrent timing caveat
+did not. Four calls, 23,616 input (5,325 cached) and 12,817 output.
+The longest sentence was 64 words.
+
+## 130 · Allow additional sentences for details or qualifications
+
+Changed just the sentence instruction from 129. Four of ten entries
+used a second sentence, all on the follow-up page. The missing interval,
+returning count, pay change and concurrent timing caveat appeared.
+Total length rose to 613 words and 6,170 quoted characters. One sentence
+still grouped all three estimates, and one reached 76 words. Three calls,
+11,452 input (2,290 cached) and 11,975 output. Different numbers of
+chat rounds make these token counts a weak cost comparison. Same live
+model, tools, questions and pages. No additional Web requests.
+
+## 131 · Check support without giving reviewers the prompt variant
+
+Shuffled all 20 entries into four batches of five. Each row included
+its own quote and two raw same-page RAG hits. All 20 quotes matched
+their byte spans. The reviewers marked 10/10 supported in each version.
+They tagged 7/10 strict and 10/10 flexible entries compound. Both kept
+the original observed slowdown distinct from perceived improvement.
+Four calls, 13,870 input and 12,488 output tokens. One paired sample
+with the same model family cannot establish equal error rates. The
+visible gain was coverage, with more text per entry.
+
+## 132 · What can a writer retrieve from supported entries alone?
+
+Indexed each arm’s ten accepted entries separately, one document per
+entry with URL and a key back to the original quote. Three questions
+per index, three hits per question, no inference or Web. For cohort
+timing 129 returned the later estimates but missed the original. 130
+ranked the combined estimates first. For selection, both retrieved
+the general caveat but only 130 supplied the pay and timing issues.
+For perceptions compared with actual performance, neither retrieved
+the row with perceived speedup or the original measured result.
+Three hits also exposed more words in the longer arm.
+
+## 133 · Split the missed comparison into two local questions
+
+Same indexes. Asked separately about expected and perceived speedup
+and actual time to complete issues. Four queries, no model or Web
+calls. The relevant entry ranked first in all four lists, F4 for
+perception and F3 for measured time. This used two searches instead
+of one and language chosen after seeing the entries. It establishes
+that the facts were retrievable. Generalization to unseen questions
+remains open. Trials 125–133 replayed exactly in
+`reports/_runs/36-conclusion`. No production change.
