@@ -312,11 +312,13 @@ Stay within {{ var.plan.min_searches }} to {{ var.plan.max_searches }} searches.
 Open a page where a missing qualification could change the conclusion.
 If a newer record is listed but unreadable, report what you could verify.
 
-Keep the most useful {{ cap }} observations at most. Submit one batch with `finish`. Give each fact a category, one short sentence
-and the exact URL that supports it. Keep dates, units, scope and attribution.
+Keep the most useful {{ cap }} observations at most. Submit one batch
+with `finish`. Give each fact a category and the exact URL that supports it.
+Keep one observation per entry. Use another sentence when needed to
+preserve a qualification. Keep dates, units, scope and attribution.
 Separate a reported claim from an observed result. Look for change over time.
 For a fetched page, cite the final URL and quote a short exact span supporting
-the sentence. For a search snippet alone leave quote empty. Omit unsupported
+the entire entry. For a search snippet alone leave quote empty. Omit unsupported
 detail. Put consequential unanswered questions in unresolved. Both lists
 may be empty.
 
@@ -1692,7 +1694,10 @@ and qualifications of the source. Check who can act, what actually
 happened and whether the evidence establishes cause.
 
 Could the observations all be true while a conclusion is false?
-Find the hidden assumption. For a comparison, name what each number
+Find the hidden assumption. If the record cannot establish a change,
+check whether it can actually establish continuity. An appointment
+alone cannot tell us who holds a veto.
+For a comparison, name what each number
 measures. Keep valuation, actual cost and balances distinct. Cut a
 comparison that depends on an unknown quantity, even in a forecast.
 
@@ -1735,8 +1740,8 @@ check that every premise is established and the proposed test answers it.
 Replace whole lines by number in one call. Supply only changed lines,
 without numbers in the text. An empty replacement deletes the line.
 Keep the opening verdict on one line without links. Preserve the section order.
-For temporary links like [source 7][S7], anchor the link in the sentence
-where possible. Submit an empty list
+Replace temporary labels like [source 7][S7] with words from the
+sentence, such as [the appointment][S7]. Submit an empty list
 if the draft holds up. If an edit fails, retry from the original draft.
 
 ```lua
@@ -2361,6 +2366,9 @@ function M.finish(v, draft, edits, date, model, withdraw)
   local body = draft:gsub("%[([^%[%]\n]+)%]%[S(%d+)%]", function(label, n)
     local url = v.links["S"..n]
     if not url then problem = "Unknown source S"..n
+    elseif label:lower():match("^%s*source%s*%d*%s*$")
+        or label:match("^%s*[SsEeFf]%d+%s*$") or label:match("^%s*%d%d?%d?%s*$") then
+      problem = "Anchor S"..n.." on meaningful words from the sentence."
     elseif used[url] then problem = "Duplicate source S"..n
     else
       used[url] = true
@@ -2368,7 +2376,7 @@ function M.finish(v, draft, edits, date, model, withdraw)
     end
   end)
   if problem then return nil, problem end
-  if body:find("%[[SsEe]%d*%]") or body:find("][",1,true) then
+  if body:find("%[[SsEeFf]%d*%]") or body:find("][",1,true) then
     return nil, "Check unresolved references. Use [words][S3]."
   end
   if next(v.links) and not next(used) then return nil, "Cite the supporting sources" end

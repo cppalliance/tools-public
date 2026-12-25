@@ -200,6 +200,28 @@ assert(lib.support(search, alias, "Delta forecast", "").snippets)
 assert(not lib.support(search, alias, "Delta forecast", "unseen page"))
 local long = lib.excerpt(mine, url, "September cost €123")
 assert(long.page:find("€123") and utf8.len(long.page) <= 1900)
+-- Check the actual final renderer, including the generated audit.
+local v = {entity="Delta", identity={domain="Manufacturing"}, synthesis={},
+  headings={"Executive Summary","The Subject","The Landscape","Structural Assessment",
+    "Institutional Health","Economic Position","External Exposure","Predictions"},
+  links={S1=url}, outcomes={}, findings={}, compounds={}, compounds_killed=0,
+  orbit_actors={}, actor_candidates=0}
+local function report(link)
+  local parts = {"**Verdict:** Delivery remains uncertain."}
+  for _,name in ipairs(v.headings) do
+    parts[#parts+1] = "## "..name.."\n\n"..(name=="The Subject" and link or "Observation.")
+  end
+  return lib.finish(v, table.concat(parts,"\n\n"), {}, "2026-01-02","fixture",false)
+end
+local body = assert(report("Delta [corrected its revenue][S1]."))
+assert(body:find("Delta [corrected its revenue](<"..url..">).",1,true))
+assert(body:find("## Audit Trail",1,true) and not body:find("[S1]",1,true))
+assert(not report("Delta [source 1][S1]."))
+assert(not report("Delta [F1][S1]."))
+assert(not report("Delta [1][S1]."))
+assert(report("Delta opened in [2024][S1]."))
+assert(not report("Delta [updated its results][S1] [F4]."))
+assert(not report("Delta [updated its results][S2]."))
 return json.encode({mode=args.text, isolated=true, paraphrase=paraphrase.page ~= nil,
   chars=utf8.len(long.page), snippets=true})
 ```
