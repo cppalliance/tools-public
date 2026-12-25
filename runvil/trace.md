@@ -2285,3 +2285,15 @@ Separately, replay the captured arguments through the renderer offline.
 All 23 original edits were legal. The reduced 20 reproduced the earlier
 report exactly. Duplicate and out-of-range targets both failed.
 Remove the arbitrary limit. The renderer already bounds edits by line.
+
+## Briefer checkpoint · December 25, through round 78
+
+**I’d use these reports to prepare for a meeting. I’d still check the claim that decides the verdict before acting on it.** They explain what an organization does, who has authority and what changed. They’re less reliable when explaining why it changed or whether the organization can sustain it.
+
+**The original nine reports earned eight mixed reviews and one unreliable review.** Of 74 deliberately selected claims, 30 held up as written, 20 needed qualification, 14 were contradicted and 10 remained unresolved. Reviewers targeted consequential and suspicious claims, so these counts don’t estimate overall accuracy. The clearest failure was attributing another company’s projected deficits to Anthropic.
+
+**The best improvements happen before writing.** On the same Apple evidence, the revised analyst kept the strong earnings and stopped crediting new executives for the full year. It still recognized both documented handoffs in controlled examples. The verifier stopped merging two Boost contributors’ accounts in all three repeats. Verified observations now survive into the report more reliably, and we can replay a disputed judgment against the same saved evidence.
+
+**Open questions help when they replace the unsupported conclusion.** Permission alone produced no direct questions in four reports. Asking for one measurement or example produced four, three focused on a single gap. Bloomberg still bundled two issues.
+
+**The biggest remaining risk is missing evidence.** The Alliance pilot left finances open even though public filings showed the annual surplus falling from $2.80 million to $320,000. The fresh nine-report comparison is underway against 27 checks chosen in advance. We have evidence of specific fixes. We don’t yet have an overall improvement score.
