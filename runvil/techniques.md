@@ -1504,3 +1504,51 @@ Trial 233 cut this to three with a single URL key and reusable links. It
 also demonstrated the opposite problem, repeating one URL on several
 adjacent phrases. Count repeated links within a paragraph separately from
 coverage across paragraphs.
+
+## Require a date and a limit on each decisive observation
+
+In 234–243, furnishing only a list of E IDs let a claim about who made
+appointments in 2023 become a claim of present control. Asking for the
+observation, its date and the inference it cannot support separated these
+questions more consistently, even with earlier interpretations present.
+Check the strength of the historical verb separately. A recorded action
+is evidence of that action. It need not demonstrate ultimate authority.
+
+## Vary the handoff independently of the result
+
+In 245–248 the same hypothetical firm could renew equipment without
+known succession, or transfer authority and lose capacity. Ask who
+decided, who could do the work, and what the operation replaced. Keep
+distinct answers when the evidence differs. A favorable outcome on
+one dimension cannot supply the missing evidence for another.
+
+## Verify the reviewer too
+
+A critic can mistake planned and completed actions when both appear
+nearby. A disputed passage should be checked against the precise claim
+and its neighbors. A correct quote locator establishes only that the
+report said those words. Never subtract a critic's flag count from a
+report's fact count to infer accuracy.
+
+## Separate matching numbers from matching meanings
+
+Changing citation keys can reduce mismatched figures without fixing the
+argument. In 257 the percentage matched whereas the inference about
+legal power still outran the evidence. Check the verb, the kind of
+power and who holds it separately from the number. A numeric mismatch
+also needs inspection for rounding, derived quantities and periods.
+
+## Check the action, including tense and modality
+
+A labelled statement and a dated limit can both be right while the
+verdict silently changes the verb. In 263–264 “would help set” became
+“held top authority”. Preserve an intention as an intention all the
+way through writing. Re-read high-impact premises against the verdict
+even if a separate critic finds no problems.
+
+## Preserve the population with the measure
+
+In 270 enterprise adoption and Firefly revenue growth were each
+reported. The combined claim about enterprise Firefly revenue growth
+was unsupported. Treat a modifier as a separate factual commitment.
+The record needs to place that exact measure in that exact population.

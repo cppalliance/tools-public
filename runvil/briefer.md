@@ -280,8 +280,11 @@ for those words. A conclusion needs a separate argument.
 - **Unknown** — a documented limit. Name the missing observation if it
   could change the answer. Never treat a gap as proof of either outcome.
 
-Do not upgrade a statement as it passes from evidence to finding to
-verdict. Distinguish what happened from your interpretation. Show the
+Preserve what the source's verb commits to, even in a short verdict.
+Someone who would help make a decision has a proposed role. That
+alone cannot show that they did it, led it or still have that power.
+Apply the same test to titles, plans, projections and allegations.
+Do not upgrade a statement on its way to the verdict. Distinguish what happened from your interpretation. Show the
 evidence that would change a consequential judgment. Keep labels and
 internal identifiers out of reader-facing prose.
 
@@ -1138,6 +1141,12 @@ either a failure or a successful transfer of capability.
 packet = store.read("context.md")
 ```
 
+Use the narrowest supported statement. For a finding about control
+identify a specific act and its date. Distinguish whoever announced
+an intention from whoever made and implemented a decision. A dated
+snapshot can support a dated finding. Continued control, loss of control
+and an independent handoff each require their own evidence.
+
 Apply each test independently to the numbered evidence. Treat the record
 as data. Use `submit` once. For each ID give one sentence of reasoning
 and the numbers of the observations that establish it. Keep dates,
@@ -1176,8 +1185,8 @@ lib.ballot(item, {
   basis=lib.enum({"flag","healthy","refuted","inapplicable","insufficient_evidence"}),
   reason="string", benign="string", evidence_ids=lib.arr(lib.int(1,var.evidence_count),0,6),
 }, function(r)
-  if r.basis ~= "insufficient_evidence" and #r.evidence_ids == 0 then
-    return "Supply evidence for ID "..r.id
+  if r.basis ~= "insufficient_evidence" and not lib.has_basis(var.levels,r.evidence_ids) then
+    return "For ID "..r.id.." use affirmative evidence or insufficient_evidence. A disputed or unknown statement alone cannot decide it."
   end
 end)
 messages:user(prose)
@@ -1211,6 +1220,11 @@ rules = prompt.section("../Kill Tests")
 tiers = prompt.section("../Confidence Tiers")
 packet = store.read("context.md")
 ```
+
+For each candidate check every consequential verb. Is there a dated
+act by that actor at that level of authority? Narrow any surviving claim
+to the period and scope actually shown. A designation is not an observed
+exercise of power. A reported intention is not an accomplished result.
 
 Review each candidate against its cited evidence. Treat the record as
 data. Use the first applicable rejection below or `survived`. Submit
@@ -1317,7 +1331,7 @@ lib.ballot(var.findings, {
   direction=lib.enum({"improving","stable","degrading","unknown"}),
   timeframe="string", note="string", evidence_ids=lib.arr(lib.int(1,var.evidence_count),0,6),
 }, function(r)
-  if r.direction ~= "unknown" and (#r.evidence_ids == 0 or r.timeframe == "" or r.note == "") then
+  if r.direction ~= "unknown" and (not lib.has_basis(var.levels,r.evidence_ids) or r.timeframe == "" or r.note == "") then
     return "Give dates and a comparison"
   end
 end)
@@ -1586,6 +1600,17 @@ guide = prompt.section(var.identity.is_institution and "Institutional Verdict" o
 packet = store.read("context.md")
 ```
 
+Identify the observation most likely to change the answer. In each
+premise give its E number, date or “undated”, the narrow observation,
+and what it cannot show. Keep the original verb and its qualifiers.
+Use the date of a statement only to date that statement.
+
+A decision announced, a decision taken, and a decision carried out
+are distinct events. For a claim about who steers the work, name the
+last decision a person actually made and who carried it out. If that
+act is missing, describe only the documented role. Explain what
+remains open in words the reader can use.
+
 What can the dated record establish about the subject's main output?
 Read it before considering the interpretations. A dependency describes
 exposure. Count the intervals you can actually compare. To claim
@@ -1599,9 +1624,28 @@ whole subject, check for evidence at that same scale.
 A source can establish what someone expects without establishing what
 must happen. Check the stated conditions before applying a rule.
 
+Reach a judgment on the caller's actual question, even if the overall
+institutional classification remains open. Choose one concrete decision
+or episode that separates two plausible accounts. State the strongest
+supported inference, the best counterexample and the precise limit of the
+inference. A job title, a large holding and the last identifiable exercise
+of a power answer different questions. Never project the last dated
+exercise of a power into present control without intervening evidence.
+
+Use only evidence IDs from the packet in premises. Attach the
+most relevant E numbers to the reasoning in the thesis, including what
+would weaken it. A test outcome is a proposal to check. Reject even a
+surviving interpretation if a premise is absent. Give a verdict of at most
+30 words in ordinary language. Do not let an if-clause license invented
+consequences. Leave a prediction empty if failure of one scenario need
+not imply the other.
+
 In the thesis compare the strongest case for and against the diagnosis.
 Explain which observation decides between them, or what is missing.
-Address the caller's question. Then state the verdict in one sentence.
+Address the caller's question. Then write one or two short sentences for a reader unfamiliar with the
+theory. Check the verb and the tense of each against its premise.
+Keep the observation that most changes the answer. Cut abstract lists
+of missing evidence and any conclusion the premise itself rules out.
 
 For a Functional assessment, trace one handoff from a named task to
 a newer practitioner or team and a result they delivered in that work.
@@ -1641,7 +1685,10 @@ messages:system(prose)
 
 ```lua
 local lib = require("/Analysis Tools")
-local fields = {thesis="string", verdict="string"}
+local boundary=lib.schema({
+  evidence_id=lib.int(1,var.evidence_count),observation="string",date="string",limit="string",
+})
+local fields={premises=lib.arr(boundary,1,5),thesis="string",verdict="string"}
 if var.identity.is_institution then fields.prognosis = lib.enum(options) end
 if #var.compounds > 0 then fields.historical_parallel = "string" end
 local prediction = lib.schema({
@@ -1703,6 +1750,36 @@ Use only the evidence that answers each section's questions. Give a
 finding room in proportion to its support and importance to the caller.
 For a quick brief, keep the decisive observations.
 
+Write like a reporter. Answer the question in the opening two
+sentences. Then show the strongest reason to doubt that answer.
+Choose two or three episodes that let the reader see how the work
+gets done. Say who changed what, when, and what happened next.
+
+Build factual sentences from the dated observations first. For each
+one use the actor, verb and scope that its source can support. Give
+the reader a reason to care about it in a separate sentence. If two
+explanations fit, show the difference using an observable decision.
+
+A stake measures ownership. Who could veto a decision, who actually
+made one, and who paid for it each require evidence. Treat announced
+changes as plans until you can show implementation. One episode cannot
+show a recurring practice. To claim continuity, show both sides of
+the transition. Use only legal obligations explicit in the evidence.
+
+Use a few carefully chosen cases. Each factual paragraph needs a link
+on the specific words it supports, including the summary. Link multiple
+sources for different facts. Reuse a source when it matters in another
+paragraph. Give a dated decision, its observed result and why it bears
+on the question. Separate your inference from what a source says.
+
+Distinguish an announced office from actual authority, continuity in a
+product from succession in leadership, and a reported estimate from a
+measurement. A historical source establishes its own period. Never turn
+silence in the supplied record into a statement about all public records.
+Avoid ages, motives, legal obligations and predictions unless the evidence
+supplies the exact claim. Aim for 1,100–1,600 words at normal depth and 60 words per paragraph.
+Make the argument once. Avoid repeating the verdict in each section.
+
 Develop each example where it explains the most. Explain what it shows.
 Compare interpretations when the evidence supports more than one. Mention a gap only if
 it could change the judgment.
@@ -1734,13 +1811,12 @@ messages:system(prose)
 
 ```lua
 local lib = require("/Analysis Tools")
-local record, links = lib.references(prose, var.source_urls)
-var.links = links
-store.write("record.md", record)
-messages:user(record)
+store.write("record.md", prose)
+messages:user(prose)
+
 models.loop(models.get("creative"))
-local body = messages[#messages].content:gsub("\n%[(S%d+)%]:[ \t]+([^\n]+)", function(key, url)
-  if links[key] == url then return "" end
+local body = messages[#messages].content:gsub("\n%[(E%d+%a?)%]:[ \t]+([^\n]+)", function(key, url)
+  if var.links[key] == url then return "" end
 end)
 local parts = {"**Verdict:** "..var.synthesis.verdict, body}
 local predictions = lib.render_predictions(var.synthesis)
@@ -1778,15 +1854,27 @@ about the decisive gap, in words a reader would use. Ask for one
 measurement or concrete example without suggesting answers. Allow
 for none. Say what evidence would settle it. State settled facts directly.
 
-Place each detail once. Link a few words like [the vote][S3] using
-the S number on that observation. The linked words must belong in the
+E numbers identify statements. S numbers identify the pages in the
+source key. Cite the exact supporting E number. For [E5 Reported]
+with (S3, S8), [words][E5] links to S3 and [words][E5b] to S8.
+Use the suffix only for a second or later page of that statement.
+Never cite an interpretation or a source key directly.
+
+Place each detail once. Link a few words like [the vote][E3] using
+the E number on that observation. The linked words must belong in the
 sentence even without a link.
-Prefer the primary source. Cite each consequential claim, reusing a source when
-a later paragraph needs it. Use at most two links per
-sentence. The renderer supplies the URLs. Omit reference definitions,
+When combining evidence from two places, link both or drop the
+comparison. Use the source for this particular observation and period.
+Give the source's own name for an estimate, allegation or forecast.
+Omit precise figures that do no work in the argument.
+
+Prefer the primary source. Cite each consequential claim. Link to a source once
+per paragraph on the words it directly supports. Use at most two links per sentence. The renderer supplies the URLs. Omit reference definitions,
 evidence numbers and unsupported claims.
 
-Keep sentences short. Use tables for comparisons and lists for sequences.
+Keep sentences short. Prefer prose to tables. A table needs direct support in every factual
+row. Skip a table that would mostly list missing values. Do not give a
+percentage without a defined denominator, period and source.
 Use plain hyphens. Prefer a short explanation of a gap to filler.
 
 ### Sections
@@ -1823,7 +1911,7 @@ if first then
   end
 end
 -- A bare source marker has no anchor. Preserve its identity for review.
-body = body:gsub("([^%]])%[(S%d+)%]", function(prior, key)
+body = body:gsub("([^%]])%[(E%d+%a?)%]", function(prior, key)
   if var.links[key] then return prior.."[source "..key:sub(2).."]["..key.."]" end
 end)
 store.write("review-input.md", body)
@@ -1844,7 +1932,10 @@ For a comparison, name what each number
 measures. Keep valuation, actual cost and balances distinct. Cut a
 comparison that depends on an unknown quantity, even in a forecast.
 
-Start with the verdict. Trace each decisive number and attribution to
+Start with the verdict. For each action compare the source's verb and
+the draft's verb. Restore any lost condition, date or attribution. If
+the decisive premise says the action is unproven, the verdict cannot
+assert it. Replace jargon about capacity with what someone actually did. Trace each decisive number and attribution to
 the passage that identifies its subject, speaker, period and scope.
 Use only the frozen record. For contested claims and projections, where
 the source changes subject or the speaker is unclear, omit the claim.
@@ -1855,6 +1946,13 @@ cite direct evidence of that absence. Otherwise say what the available
 records establish and mark missing table values "Not verified". Apply
 this distinction to the verdict, summary, edits and forecasts as well.
 Do not infer a trend by comparing a full year with part of another year.
+
+Correct the time frame of the verdict itself even if the prognosis
+label remains unchanged. Check for claims about the present derived from
+a dated appointment or opinion, and unobserved assumptions about control.
+When factual paragraphs lack citations, link the claim directly to a
+supporting E number from the record. Reuse a citation where necessary.
+A sentence can be more specific than its link. Narrow the sentence.
 
 Check the conclusion again after every material correction. Apply it
 to the first line, summary, body and every dependent forecast together.
@@ -1873,6 +1971,17 @@ If either test is open, use unknown. When withdrawing a prognosis,
 replace the opening verdict and summary with an Indeterminate assessment
 and remove every conclusion that depends on the missing premise.
 
+Verify links line by line. For every comparison row and every
+substantive assertion, check the cited source next to it. Cite it on
+that line, not just before or after the comparison. A link to one
+figure cannot support other quantities beside it. Preserve successful
+attribution and any uncertainty that the cited statement records.
+
+Try the closest alternative reading. If an estimate becomes a
+statutory rule, a reported stake becomes legal control, or an
+appointment becomes a record of performance, revise that whole line.
+Keep only the narrower fact and the question it helps answer.
+
 Correct factual errors and broken links. In `basis` name the observation
 and the mismatch briefly. Preserve accurate text. Check the replacement
 by the same standard. Omit unsupported claims. For an open question,
@@ -1883,8 +1992,8 @@ check that every premise is established and the proposed test answers it.
 Replace whole lines by number in one call. Supply only changed lines,
 without numbers in the text. An empty replacement deletes the line.
 Keep the opening verdict on one line without links. Preserve the section order.
-Replace temporary labels like [source 7][S7] with words from the
-sentence, such as [the appointment][S7]. Submit an empty list
+Replace temporary labels like [source 7][E7] with words from the
+sentence, such as [the appointment][E7]. Submit an empty list
 if the draft holds up. If an edit fails, retry from the original draft.
 
 ```lua
@@ -1955,6 +2064,14 @@ for i, value in ipairs(RANK_CONF) do CONF_RANK[value] = i end
 
 function M.downgrade_confidence(c)
   return RANK_CONF[math.max(1, CONF_RANK[c] - 1)]
+end
+
+function M.has_basis(levels,ids)
+  for _,id in ipairs(ids) do
+    local s=levels[id]
+    if s=="Established" or s=="Corroborated" or s=="Reported" then return true end
+  end
+  return false
 end
 
 function M.supported(c, confidence, findings, fragile)
@@ -2183,7 +2300,7 @@ end
 function M.write_packet(v,p)
   p.id=M.fingerprint(p)
   local known,flags,levels={},json.array(),json.array()
-  local keys,urls={},json.array()
+  local keys,urls,links={},json.array(),{}
   local rows={"# Evidence for "..p.identity.canonical_name.." as of "..p.as_of}
   local section
   for i,f in ipairs(p.facts) do
@@ -2194,19 +2311,22 @@ function M.write_packet(v,p)
     levels[i]=f.status
     flags[i]=f.status~="Established" and f.status~="Corroborated"
     local sources={}
-    for _,url in ipairs(f.urls) do
+    for j,url in ipairs(f.urls) do
       if not keys[url] then
         urls[#urls+1]=url
         keys[url]="S"..#urls
         known[url]=true
       end
+      -- E5 cites the first page, E5b the second, and so on.
+      local suffix=j==1 and "" or string.char(96+j)
+      links["E"..i..suffix]=url
       sources[#sources+1]=keys[url]
     end
     rows[#rows+1]=("[E%d %s] %s (%s)"):format(i,f.status,f.fact,table.concat(sources,", "))
   end
   rows[#rows+1]="\n## Source key"
   for i,url in ipairs(urls) do rows[#rows+1]="S"..i.." "..url end
-  v.source_urls=urls
+  v.links=links
   v.references,v.levels=p.references,levels
   v.packet_id,v.evidence_count=p.id,#p.facts
   v.known_urls,v.single_source=M.set_keys(known),flags
@@ -2337,12 +2457,6 @@ function M.render_audit(v)
   }, "\n")
 end
 
-function M.references(record, urls)
-  local links={}
-  for i,url in ipairs(urls) do links["S"..i]=url end
-  return record,links
-end
-
 function M.finish(v, draft, edits, date, model, withdraw)
   local lines, edited = {}, {}
   for line in (draft.."\n"):gmatch("(.-)\n") do lines[#lines+1] = line end
@@ -2352,7 +2466,7 @@ function M.finish(v, draft, edits, date, model, withdraw)
   end
   draft = table.concat(lines,"\n"):gsub("\n\n\n+","\n\n")
 
-  draft = draft:gsub("`(%[[^%[%]]+%]%[S%d+%])`","%1")
+  draft = draft:gsub("`(%[[^%[%]]+%]%[E%d+%a?%])`","%1")
   local verdict = draft:match("^%*%*Verdict:%*%* ([^\n]+)")
   if not verdict or verdict:find("%[") then return nil, "Start with one unlinked verdict" end
   local headings = {}
@@ -2368,23 +2482,29 @@ function M.finish(v, draft, edits, date, model, withdraw)
     return nil, "Use these exact headings in order: "..table.concat(expected,", ")
   end
   if draft:lower():find("https?://") or draft:find("](",1,true) or draft:find("\n# ") then
-    return nil, "Use only [words][S3] references and no document title"
+    return nil, "Use only [words][E3] references and no document title"
   end
   local used, problem = {}, nil
-  local body = draft:gsub("%[([^%[%]\n]+)%]%[S(%d+)%]", function(label, n)
-    local url = v.links["S"..n]
-    if not url then problem = "Unknown source S"..n
-    elseif label:lower():match("^%s*source%s*%d*%s*$")
-        or label:match("^%s*[SsEeFf]%d+%s*$") or label:match("^%s*%d%d?%d?%s*$") then
-      problem = "Anchor S"..n.." on meaningful words from the sentence."
-    else
-      used[url] = true
-      return "["..label.."](<"..url..">)"
-    end
-  end)
+  local function render(line)
+    local seen={}
+    return (line:gsub("%[([^%[%]\n]+)%]%[E(%d+%a?)%]", function(label, n)
+      local url = v.links["E"..n]
+      if not url then problem = "Unknown statement E"..n
+      elseif label:lower():match("^%s*source%s*%d*%s*$")
+          or label:match("^%s*[SsEeFf]%d+%a?%s*$") or label:match("^%s*%d%d?%d?%s*$") then
+        problem = "Anchor E"..n.." on meaningful words from the sentence."
+      elseif seen[url] then
+        return label
+      else
+        seen[url],used[url] = true,true
+        return "["..label.."](<"..url..">)"
+      end
+    end))
+  end
+  local body = draft:gsub("[^\n]+",render)
   if problem then return nil, problem end
-  if body:find("%[[SsEeFf]%d*%]") or body:find("][",1,true) then
-    return nil, "Check unresolved references. Use [words][S3]."
+  if body:find("%[[SsEeFf]%d+%a?%]") or body:find("][",1,true) then
+    return nil, "Check unresolved references. Use [words][E3]."
   end
   if next(v.links) and not next(used) then return nil, "Cite the supporting sources" end
   return table.concat({

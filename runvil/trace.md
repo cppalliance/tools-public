@@ -4125,3 +4125,272 @@ thesis did not identify which premise justified each verb.
 Count a long unlinked paragraph as a non-heading block over 100 characters
 without an inline link before predictions, excluding the verdict. This
 includes questions and interpretation. Inspect the actual text.
+
+## 235 · Remove prior interpretations before synthesis
+
+Bloomberg, same evidence and options as 234, synthesis only. Withhold
+checks, findings and interactions from the message. 9,182 in, 1,134 out,
+32 s. Still asserted present ultimate control by both founders.
+
+## 236 · Give each premise a date and limit
+
+Retain interpretations. Ask for E ID, observation, date and limit before
+the verdict. 12,317 in, 1,566 out, 19 s. Located the observed leadership
+decision in 2023 and left present operational control open.
+
+## 237 · Date premises without prior interpretations
+
+9,380 in, 1,402 out, 57 s. Kept the same distinction as 236. The short
+verdict still used abstract language about private finances.
+
+## 238 · Keep finding IDs but remove the finding text
+
+Dated premises as in 236. 11,666 in, 2,251 out, 28 s. Distinguished
+reported ownership from subsequent authority. “Decisive control” was a
+stronger claim than a named appointment.
+
+## 239 · Repeat 234 without premise limits
+
+12,119 in, 1,327 out, 18 s. Again asserted present ultimate control.
+Also treated a reported tax consequence as a mandate.
+
+## 240 · Repeat 236
+
+12,317 in, 1,822 out, 103 s. Present operations left open. “Ultimate”
+overstates even the historical evidence. Latency varied with identical
+input.
+
+## 241 · Repeat 235
+
+9,182 in, 1,271 out, 17 s. This time limited the conclusion to 2023.
+Removing interpretations alone gave inconsistent results.
+
+## 242 · Repeat 237
+
+9,380 in, 1,349 out, 82 s. Kept current control unresolved again.
+
+## 243 · Repeat 238
+
+11,666 in, 1,868 out, 68 s. Kept current authority unresolved.
+On the same question all six syntheses with premise limits distinguished
+past observations from current control. Three of four without them
+asserted current founder control. These are repeats on one packet, using
+234's initial synthesis before review for the fourth comparison.
+
+## 244 · Nintendo under leadership changes
+
+Full live run. Preserve qualified inferences, make the evaluator cite an
+affirmative statement, and request dated premises in synthesis. Remove
+repeated anchors to one page within each line. 297 s, 263,006 in,
+33,663 out. 105 statements in seven evidence sections. Completed the
+45 core tests and four domain tests. Indeterminate. 2,515 words, 52 links
+to 19 pages, no repeated destination within a line. E74–76 document
+veterans explaining judgment to newcomers on one software project.
+Separate that episode from who commissioned the next console. The
+verdict's general present tense still needs work.
+
+## 245 · Appointment without transfer
+
+Fictional kiln service business. Test all 45 core questions through
+synthesis with nine supplied statements, no live research or domain
+candidates. Appointment, founder's expectation and receipts without
+costs. Indeterminate as expected. 31 s, 21,115 in, 4,800 out.
+
+## 246 · Observed transfer and renewal
+
+Same fictional business, direct evidence of delegated power, an original
+repair, delivery by successors, and a surplus after paying for a fourth
+test rig. Functional as expected. 40 s, 31,220 in, 6,701 out.
+
+## 247 · Disputed transfer
+
+Replace the transfer with conflicting testimony and redacted names.
+Keep the positive financial record. Indeterminate. Preserved the
+measured surplus while leaving the identity of the decision-maker and
+the practitioner open. 31 s, 22,772 in, 4,821 out.
+
+## 248 · Successful handoff but declining capacity
+
+Keep the transfer. Replace the surplus with cash depletion and borrowing,
+then rig breakdowns, staff departures and falling deliveries. Degrading.
+The judgment separated a real handoff from the later loss of capacity.
+115 s, 49,728 in, 9,216 out. These four cases are controlled tests of
+reasoning on supplied premises, not a measure of live collection quality.
+
+## 249 · Repeat the full diagnosis with dated premises
+
+Frozen Bloomberg packet from 232. 49 tests, seven surviving observations.
+189 s after collection, 183,943 in, 17,748 out. The 2,445-word report
+linked 21 pages 67 times without repeating one within a line. The
+verdict moved to 2023 but helping set priorities still became final
+authority. An assumed philanthropic disposal remained in a forecast.
+
+## 250 · Costco and inherited momentum
+
+Live run on the handoff from Jelinek to Vachris. 306 s, 246,162 in,
+33,750 out. 82 statements across eight sections, 45 core and three
+domain decisions. Both flagged candidates failed challenge because risk
+disclosures did not establish actual failures. Four positive results.
+2,704 words and 75 links to 18 pages. Seven long paragraphs lacked a
+link. The answer separated events during the new tenure from evidence
+that the new CEO made those choices.
+
+## 251 · Independent read of 232
+
+Carbon Low with the numbered report and source-labelled statements, no
+prior audit. 12,600 in, 994 out, 18 s. Six flags including two missing
+citations. The first objection was itself wrong. E105 specifically
+documents a restriction on journalist access while E107 discusses
+other recommendations. Verify each objection against adjacent facts.
+
+## 252 · Independent read of 233
+
+12,641 in, 844 out, 11 s. Four possible link mismatches among six flags.
+A link for 2024 revenue estimates cannot support a wider time range.
+The checker again confused the already restricted access and a plan.
+
+## 253 · Independent read of 234
+
+11,177 in, 744 out, 21 s. Six flags. Two engineering profiles became
+a claim about routine delivery. The tax discussion introduced a kind
+of tax that E47 did not specify. Links in comparisons need row support.
+
+## 254 · Independent read of Nintendo 244
+
+11,493 in, 510 out, 7 s. Four flags. E76 documents newcomers proposing
+changes and learning from development. It does not independently prove
+that they took responsibility for the finished product. An opened park
+does not disclose how its operator pays Nintendo.
+
+## 255 · Independent read of 249
+
+11,364 in, 889 out, 12 s. Six flags including two comparison rows.
+One objection explicitly reconsidered itself in the response. Flag
+counts measure review workload, not errors.
+
+## 256 · Lead with an episode
+
+Reused Bloomberg 232 at synthesis. An episode, a rival explanation
+and a request for a link on each factual line. 94 s, 42,275 in,
+6,805 out. About 2,026 words and 49 links to 20 of 21 sources. No
+long unlinked paragraphs. Two of 84 figures needed a closer look.
+
+## 257 · Cite statements directly
+
+Same starting point. The writer chose E numbers instead of page keys.
+123 s, 65,768 in, 11,308 out including a retry for two edits on one
+line. About 2,551 words, 59 links to 20 pages. Zero of 90 figures
+flagged, yet an estimated 88% holding became ultimate legal authority.
+
+## 258 · Repeat the page-key test on Nintendo
+
+From 244 at synthesis. 106 s, 54,582 in, 9,781 out. About 2,330
+words, 39 links. One long paragraph without a link. Ten of 109
+figures did not match evidence on the cited pages on that line.
+
+## 259 · Repeat the statement-key test on Nintendo
+
+From 244 at synthesis. 99 s, 37,959 in, 9,769 out. About 2,482
+words, 40 links. Four of 106 figures flagged. A useful distinction
+between a handoff on one named project and durable succession.
+Synthesis varied across 256–259. Next hold it fixed too.
+
+## 260 · Live US domestic passenger airline market
+
+Page keys. Research 56–140 s, 127 statements including four Unknown.
+49 outcomes, 13 survived. No institutional prognosis or health section.
+368 s total, 64 calls, 374,759 in, 41,990 out. About 2,662 words,
+47 links to 22 of 23 pages, one long paragraph without a link. Eight
+of 149 figures flagged. The role trace kept the collector theory-free.
+
+## 261 · Costco with page keys
+
+Froze 250 through synthesis. Writing and review took 71 s, 24,374
+in, 7,336 out. About 2,107 words, 56 links. Ten of 124 figures flagged.
+
+## 262 · Costco with statement keys
+
+Same analysis as 261. 118 s, 24,927 in, 5,537 out. About 2,144 words,
+57 links. Seven of 122 figures flagged. One long paragraph missing a
+link in each variant.
+
+## 263 · Bloomberg with page keys
+
+Froze 249 through synthesis. 86 s, 30,006 in, 9,088 out. About 2,745
+words, 63 links to 20 pages. Two of 95 figures flagged. Two long
+paragraphs without a link.
+
+## 264 · Bloomberg with statement keys
+
+Same analysis as 263. 222 s including a long wait at review,
+29,802 in, 8,807 out. About 2,374 words, 63 links to all 21 pages.
+No flags on 86 figures. Both variants overstate the authority of a
+co-founder whose role was described prospectively.
+
+## 265 · Independent read of market 260
+
+6 s, 13,563 in, 205 out. One flag. The aircraft backlog number and
+the industry comment next to it needed different sources.
+
+## 266 · Independent read of Costco 261
+
+6 s, 10,229 in, 430 out. Three link objections including a statement
+about two annual reports citing only one.
+
+## 267 · Independent read of Costco 262
+
+16 s, 10,384 in, 1,318 out. Five flags. Practices described after
+a handoff do not establish continuity through the handoff.
+
+## 268 · Independent read of Bloomberg 263
+
+7 s, 11,557 in, 550 out. Four flags including a tax claim that lost
+attribution and a single lawsuit turned into a regular practice.
+
+## 269 · Independent read of Bloomberg 264
+
+6 s, 11,056 in, 320 out. Reader reconsidered its sole flag in its
+response. It missed a material error. E75 says a co-founder would
+help set priorities. The verdict said he had demonstrably held top
+authority. The qualification in the premise failed to survive synthesis.
+
+## 270 · Live Adobe with narrower writing instructions
+
+Research 15–95 s, 105 statements (66 Established, 36 Reported,
+3 Unknown), 48 tests, ten surviving findings. 312 s total, 63 calls,
+343,023 in, 35,376 out. About 2,238 words, 46 links to 18 of 20
+pages, no long unlinked paragraphs. Both numeric flags are review
+items including a scale conversion. More important, E6 gives enterprise
+adoption and E13 gives Firefly ARR growth. The verdict incorrectly
+restricted the latter to enterprise customers.
+
+Also traced 533 statements across 232, 244, 250, 260 and 270. All
+carried their labels and links through to analysis. All cited URLs
+appeared in the fetched pages after accounting for redirects. The
+raw-number scan needed normalization of spaced thousands, relative
+dates and separate year/value pairs in a table. This tests transport
+and identifies places to read. It cannot certify the facts.
+
+## 271 · Preserve verbs, cite individual observations
+
+Reused Bloomberg 249 at synthesis. Simplified E mapping from the
+packet itself. 100 s, 41,483 in, 8,588 out. About 2,244 words, 54
+links to 20 pages, two of 74 figures flagged. The opening distinguishes
+appointments from planned help. The forecast still assumes continued
+private ownership if a particular transfer never happens.
+
+## 272 · Costco with the same constraints
+
+Reused 250 at synthesis. 94 s, 33,625 in, 7,897 out. About 2,077 words,
+50 links, no long unlinked paragraphs. Three of 107 figures flagged.
+States what changed and leaves who initiated those moves open.
+
+## 273 · Nintendo with the same constraints
+
+Reused 244 at synthesis. 125 s, 38,247 in, 11,045 out. About 2,421 words,
+48 links to all 19 pages. Five of 102 figures flagged. Four long
+paragraphs without links. Stronger direct answer about one game, still
+too broad to infer what its developers could do on other projects.
+Kept the observation keys, positive evidence requirement and instructions
+to preserve the original action. Added offline checks for system placement,
+eligibility, second-page citations and repeated destinations.

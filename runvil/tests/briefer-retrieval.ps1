@@ -18,6 +18,21 @@ $copy = Get-BrieferSpan '## Research' '## Analyze'
 if ($copy.TrimEnd() -cne $collector.Substring($collector.IndexOf("## Research`n")).TrimEnd()) {
     throw 'Briefer collection diverges from CollectEvidence.md'
 }
+$theoryStages = @('Evaluate','Challenge','Synthesis','Brief','Review')
+$levelStages = $theoryStages + @('Classify','Direction','Compounds','Challenge Compounds','Dark Influence','Verify Actors')
+foreach ($stage in $levelStages) {
+    $section = [regex]::Match($prompt, "(?ms)^#{2,3} $stage\n.+?(?=^##)").Value
+    if (!$section.Contains('messages:system(prompt.section("/Evidence Levels"))')) {
+        throw "Missing evidence levels in $stage"
+    }
+    if ($stage -in $theoryStages -and !$section.Contains('messages:system(prompt.section("/Founder Lens"))')) {
+        throw "Missing founder lens in $stage"
+    }
+}
+if ($copy.Contains('/Founder Lens') -or $copy.Contains('/Evidence Levels')) {
+    throw "Keep downstream theory and instructions out of collection"
+}
+
 $library = (Get-BrieferSpan '## Lib' '## Analyze') + (Get-BrieferSpan '## Analysis Tools' '## Great Founder Theory')
 $theory = $prompt.Substring($prompt.IndexOf("## Great Founder Theory`n"))
 $guides = Get-BrieferSpan '## Evidence Levels' '## Research'
@@ -51,6 +66,12 @@ local packet=json.decode(store.read("evidence.json")).packet
 assert(#packet.facts==5 and packet.id==var.packet_id)
 assert(#var.known_urls==2 and not var.single_source[1] and not var.single_source[2])
 assert(var.single_source[3] and var.single_source[4] and var.single_source[5])
+assert(var.links.E1==a and var.links.E2==a and var.links.E2b==b)
+assert(not var.links.E1b and not var.links.E6)
+assert(lib.has_basis(var.levels,{1}) and lib.has_basis(var.levels,{2}))
+assert(lib.has_basis(var.levels,{3,4,5}))
+assert(not lib.has_basis(var.levels,{4,5}) and not lib.has_basis(var.levels,{}))
+
 lib.context(var,{market_structure="unknown",operating_mechanism="direct_provider",
   structure_justification="Missing shares",mechanism_justification="Produces paper",overview="Paper mill"})
 local record=store.read("context.md")
@@ -116,7 +137,7 @@ local url="https://example.org/delta"
 local v = {entity="Delta", identity={domain="Manufacturing"}, synthesis={},
   headings={"Executive Summary","The Subject","The Landscape","Structural Assessment",
     "Institutional Health","Economic Position","External Exposure","Predictions"},
-  links={S1=url}, outcomes={}, findings={}, compounds={}, compounds_killed=0,
+  links={E1=url,E2=url,E2b=url.."/other"}, outcomes={}, findings={}, compounds={}, compounds_killed=0,
   orbit_actors={}, actor_candidates=0}
 local function report(link)
   local parts = {"**Verdict:** Delivery remains uncertain."}
@@ -125,15 +146,22 @@ local function report(link)
   end
   return lib.finish(v, table.concat(parts,"\n\n"), {}, "2026-01-02","fixture",false)
 end
-local body = assert(report("Delta [corrected its revenue][S1]."))
+local body = assert(report("Delta [corrected its revenue][E1]."))
 assert(body:find("Delta [corrected its revenue](<"..url..">).",1,true))
-assert(body:find("## Audit Trail",1,true) and not body:find("[S1]",1,true))
-assert(not report("Delta [source 1][S1]."))
-assert(not report("Delta [F1][S1]."))
-assert(not report("Delta [1][S1]."))
-assert(report("Delta opened in [2024][S1]."))
-assert(not report("Delta [updated its results][S1] [F4]."))
-assert(not report("Delta [updated its results][S2]."))
+assert(body:find("## Audit Trail",1,true) and not body:find("[E1]",1,true))
+assert(not report("Delta [source 1][E1]."))
+assert(not report("Delta [F1][E1]."))
+assert(not report("Delta [1][E1]."))
+assert(report("Delta opened in [2024][E1]."))
+assert(not report("Delta [updated its results][E1] [F4]."))
+assert(not report("Delta [updated its results][E9]."))
+assert(not report("Delta [updated its results][E1b]."))
+assert(not report("Delta [updated its results][E1] [E2b]."))
+assert(not report("Delta [updated its results][S1]."))
+local linked=assert(report("[One][E1] and [two][E2] and [three][E2b].\n\n[Four][E1]."))
+assert(linked:find("[One](<"..url..">) and two and [three](<"..url.."/other>).",1,true))
+assert(linked:find("[Four](<"..url..">).",1,true))
+
 return "Packet, retrieval, status, diagnostics and renderer passed for "..args.text
 ```
 '@

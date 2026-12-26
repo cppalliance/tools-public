@@ -9,7 +9,9 @@ full-page storage, passage selection, status rendering and bounded repair.
 The second checks the entire copied Research, Write, Verify and Lib span
 against [CollectEvidence.md](../CollectEvidence.md), including the code.
 It builds a frozen packet, then checks document isolation, five statuses,
-URL identity, diagnostic count and final Markdown. Neither test calls
+system instructions by stage, diagnostic count and final Markdown.
+It checks that Disputed or Unknown statements alone cannot decide a
+test and that links resolve to the right page for each observation. Neither test calls
 a live model or search service.
 
 Production collection uses the standalone collector's lexical index.
@@ -35,5 +37,8 @@ control. Under `store/0`, compare the following files.
 - `review-input.md` is the draft sent to review. `brief.md` is the final
   report. Check its links and its conclusions against the packet.
 
+In a draft, E2 links to the first page cited by statement two, E2b to
+its second page. S numbers in the packet describe the source key. The
+renderer publishes inline links and drops repeated URLs on one line.
 A matching source key confirms provenance. Whether a source supports
 the conclusion still requires reading the claim in context.
