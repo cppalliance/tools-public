@@ -4082,3 +4082,46 @@ an unnecessary gap on that reprint. The Nintendo case retained the caveat.
 The conflicting TSMC period was attributed to the outlet under Reported,
 illustrating that status choice can still vary. 29,195 in, 1,163 out,
 3.3 s median.
+
+## 232 · Briefer with the five evidence levels
+
+Live Bloomberg L.P. at normal depth, Gemini 4 Carbon Low throughout.
+Question about who steers the company and whether it can renew itself
+beyond the founder. Kept Briefer's intake, copied Research through Lib
+from CollectEvidence and converted the private labelled claims to E IDs.
+Put the five levels in analytical system messages and Great Founder
+Theory in evaluation, challenge, synthesis, writing and review.
+
+Raw packet at 45 s, automatic evidence review at 121 s, final report at
+380 s. 61 calls, 348,746 input tokens including cached context, 36,152
+output. Eight sections and 114 statements. 45 core tests plus four
+domain tests, nine findings survived. System messages contained the
+intended guides. No founder lens in the neutral collection stages.
+
+The 3,384-word report had 21 inline links but 15 long unlinked paragraphs
+before predictions. The writer could use each URL only once. The reviewer
+removed an unsourced age description but present control still outran
+dated observations. The uncertain prognosis did not fix that leap.
+
+## 233 · Reuse sources and compress the input
+
+Same 114 statements and saved domain candidates, fresh analysis through
+review. Use a single URL key and allow reuse across the document. Input
+to classification fell from 10,606 tokens to 8,405, and the seven
+diagnostic batches from 82,576 to 67,190. Across all retried stages,
+173,906 in, 16,863 out, 160 s. All 49 decisions present. 3,185 words,
+123 links to 21 pages, three long unlinked paragraphs. Still overstated
+current control. Some sentences linked one source several times.
+
+## 234 · Ask for decisive evidence and a dated answer
+
+Repeat synthesis, writing and review with the findings from 232.
+41,506 in, 7,388 out, 84 s. 2,258 words, 105 links to 21 pages, two
+long unlinked paragraphs. The synthesis still claimed current control.
+Review dated the verdict but retained a claim about overarching authority
+that exceeded the recorded assignment. Listing six E numbers alongside a
+thesis did not identify which premise justified each verb.
+
+Count a long unlinked paragraph as a non-heading block over 100 characters
+without an inline link before predictions, excluding the verdict. This
+includes questions and interpretation. Inspect the actual text.

@@ -1482,3 +1482,25 @@ per claim. Treat two distinct hosts as a minimum check on corroboration.
 Different sites can copy a single story. Check independence and whether
 each source alone supports the same fact. Never use the distribution of
 status labels as a measure of accuracy.
+
+## Keep dated observations separate from present authority
+
+The Bloomberg draft in 232 extended an appointment and a former
+employee's 2023 interpretation to present control. Say who took which
+action and when. Ask who later exercised the relevant power. Test the
+tense of the verdict independently of any overall prognosis.
+
+## Check context at the model boundary
+
+The system guidance and the evidence play different roles. Inspect the
+recorded messages, including those in fanout workers. Check for the
+framework and the five levels in the system role, and the actual numbered
+claims in the user role. Keep theory out of neutral collection.
+
+## Let the same source support different parts of the brief
+
+One global use per URL left 15 long paragraphs without citations in 232.
+Trial 233 cut this to three with a single URL key and reusable links. It
+also demonstrated the opposite problem, repeating one URL on several
+adjacent phrases. Count repeated links within a paragraph separately from
+coverage across paragraphs.
