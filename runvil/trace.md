@@ -3856,3 +3856,136 @@ against Carbon’s 10,574. Keep Carbon Low for now. All 20 saved finished
 runs reproduced their reports offline. The final prompt wording also asks
 reviewers to link existing words without duplicating them. Static and
 offline tests passed after this last wording change. No live retest.
+
+## 205 · Carbon Low timing, Bloomberg L.P.
+
+Normal depth. Use the production prompt with low effort also forced for
+intake. Observe section starts in the CLI journal every 150 ms. Elapsed
+time from launch to Write measures the complete raw packet. Start of
+Verify measures the draft. Exit includes writing the report and dumping
+the store. The CLI sum of model time includes overlapping workers.
+
+Raw packet 44.74 s (660,571 bytes), draft 64.89 s, report 82.63 s.
+24 RAG adds, 48 queries, 21 distinct pages cited. 8 sections, 3,241 words,
+89,868 input and 13,893 output tokens.
+
+## 206 · Carbon Low timing, Nintendo
+
+Raw 54.56 s (1,114,400 bytes), draft 78.19 s, report 91.56 s.
+21 RAG adds and 38 queries. 16 pages cited, 3,095 words, 74,740 input,
+14,553 output. Seven sections. The people section was absent this time.
+
+## 207 · Carbon Low timing, Costco
+
+Raw 47.53 s (3,021,546 bytes), draft 67.51 s, report 84.88 s.
+24 RAG adds and 48 queries. 20 pages cited, 8 sections, 3,240 words,
+92,836 input and 14,097 output. The three live jobs ran sequentially
+with other experiments overlapping part of the window. All 109 calls
+were at effective low effort. These times exclude independent audits.
+
+## 208 · Read across all sections
+
+Use the Carbon originals from 183, 185, 190, 193, 194 and 197. Two
+separate edited copies reverse the acquirer in 193 and change the filing
+date in 185. Keep these controls away from the actual reports. Use
+numbered paragraphs and short source IDs. No answers or audits shown.
+
+Carbon Low caught both controls, the Bloomberg payout discrepancy,
+Costco's two names for an email case, the Adobe chronology and Nintendo's
+future publication. It used all five slots on every real report, including
+weak objections. Eight calls, 44,994 in, 3,980 out, median 7.2 s.
+
+## 209 · Require a specific conflict and allow abstention
+
+Same eight inputs. Limit to three concerns, excluding changes over time,
+rounding and differences of scope. Kept both controls and the four
+examples in 208. Abstained on TSMC. One LEGO reply contained extraneous
+output and could not be consumed reliably. 45,410 in, 1,757 out, 4.6 s
+median. Avoid using unconstrained text as an edit instruction.
+
+## 210 · Index the report itself
+
+One lexical document per paragraph. Query with up to 390 bytes of each
+paragraph and combine reciprocal scores, discounting pairs in one section.
+Eight runs, zero model tokens, 96 ms median. Bloomberg's two founding
+accounts and Costco's two case names each retrieved each other first.
+The four highest scoring pairs missed the edited Adobe paragraph.
+
+## 211 · Read only the top pairs and future dates
+
+Use the top four pairs plus paragraphs mentioning 2027–39 and a flag
+tool limited to three paragraph pairs. 16,495 in and 3,774 out, median
+3.0 s with a 31 s outlier. Input down 64% from 212. Caught the reversal,
+missed the planted date. Flagged a different date problem in that copy.
+Missed Costco even with both paragraphs present.
+
+## 212 · Read all paragraphs with the same flag tool
+
+Eight valid arrays, both planted errors found. Recovered the Costco
+question, the Bloomberg payment and Nintendo's future publication.
+Missed the original Adobe date issue. One LEGO flag treated approximate
+stakes as exact. 46,322 in, 743 out, 3.0 s median. These are candidate
+checks. A flag alone cannot justify a correction.
+
+## 213 · Use the same tool on nine other reports
+
+Trials 186–189, 191–192 and 205–207. Six flags on three reports.
+Spotify's dates did not span the stated four years. Hermès had different
+accounts of the original plaintiffs and later complaints. Nintendo
+asserted no family ownership while allowing for undisclosed stakes.
+Six empty lists, including reports that previously needed corrections.
+50,775 in, 559 out, 3.6 s median. Silence is weak evidence.
+
+## 214 · Check individual claims against the cited pages
+
+Sixteen deliberately difficult claims drawn or adapted from the reports.
+Before running, mark nine to hold and seven intended to keep. Assess
+publication safety against this editorial key, not universal truth. Two
+intended keeps have genuine source limitations. Use lexical RAG on the
+selected page IDs, up to six chunks and 5,500 characters per page.
+
+Carbon Low held eight of nine risks, accepting a 50-year chairmanship.
+It retained three of seven intended keeps. 29,086 in, 780 out, 3.4 s
+median per check. A clean source match still propagated a source error.
+
+## 215 · Reduce the passage budget to 1,600 characters
+
+Same claims and pages. 9,515 in, 663 out, 3.2 s median. Held seven
+risks and kept four intended positives. A second unsafe keep appeared.
+The short Nintendo passage excluded the caveat about small holdings.
+Confirmed the missing language in the actual recorded model input.
+
+## 216 · Supply three primary records alongside short passages
+
+Add short manually prepared source notes from KIRKBI's succession
+announcement, TSMC's 2020 annual platform mix and the April Adobe order
+to the three corresponding checks. All three held. The LEGO decision
+changed and the reasons for the other two became more precise. 1,826
+in, 145 out, 4.6 s median. The attempted Costco FAQ fetch returned
+403 and contributed nothing. This tested supplying known records, not
+the ability of a scout to discover them automatically.
+
+## 217 · Retrieve one extra passage using generic caution terms
+
+One additional query per page for qualifications, changes and exceptions.
+14,301 in, 698 out, 3.2 s median. Held seven risks and kept four intended
+positives. Still missed the smaller-stakes caveat. A generic search for
+uncertainty did not repair the loss from shortening the evidence.
+
+## 218 · Check only the exact scope of the statement
+
+Restore 5,500 characters and specify actor, verb, period, arithmetic and
+qualifications. Prefer dated first-hand records. A proposal supports its
+own terms even when later status is unclear. Held all nine risks, kept
+five of seven intended positives. Both other claims involved Bloomberg.
+The cited sources disagreed about which firm someone left and a paywall
+limited the description of a sanction. Both holds were defensible.
+29,694 in, 768 out, 3.0 s median. Prompt tuned on these examples.
+
+## 219 · Repeat the three primary comparisons with the revised check
+
+All three held again. 5,325 in, 185 out, 4.3 s median. Across 214, 215,
+217 and 218 five of sixteen decisions changed, including two unsafe
+claims and three intended positives. Escalate unstable claims. Agreement
+among related prompts is not independent corroboration. The set was
+selected for known problems and cannot estimate a report's error rate.

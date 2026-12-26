@@ -1433,3 +1433,36 @@ of distinct pages cited. It handled some qualifications well and repeated
 contradictions elsewhere. Compare actual claims and missing qualifications
 before paying for a larger reasoning budget. The three trials provide no
 ranking for search quality or for other subject types.
+
+## Separate finding conflicts from resolving them
+
+The two planted errors in 208–212 show the cost of pruning a short
+report to similar paragraphs. A relevant passage may rank just outside
+the cutoff. Read the compact report once for candidate conflicts, collect
+paragraph IDs through a bounded tool and spend retrieval on resolving
+those specific issues. Keep differences of scope and time as negative
+controls. An empty flag list does not certify the report.
+
+## Time artifacts at their actual boundaries
+
+The CLI reported 238 seconds of overlapping model work in 205. The
+process finished in 83 seconds and the private packet was available to
+the writer after 45 seconds. Observe the starts of Write and Verify and
+the completion of the run separately.
+
+## Show the limit of the evidence in the sentence
+
+A source can be internally inconsistent. In 206 a summary denied any
+family stake while the text allowed for undisclosed smaller holdings.
+Reducing the retrieval budget removed that caveat in 215. Preserve the
+dated transaction, qualify what can be known about present ownership
+and avoid an absolute claim. A judge that sees only the same excerpt
+can reproduce the original error.
+
+Use the source's authority, period, independence, opposing passages and
+missing context to explain uncertainty. Reserve extra checking for facts
+that could change a conclusion. State documented events directly. Attribute
+estimates, allegations and single-source accounts. Describe meaningful
+conflicts or omit the disputed detail. A model score, a high retrieval
+rank and multiple copies of one announcement cannot establish a probability
+of truth. Measure coverage and unsafe assertions separately.
