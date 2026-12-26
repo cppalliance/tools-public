@@ -33,7 +33,10 @@ control. Under `store/0`, compare the following files.
   same claims, levels and URLs with the intake plan and proposed domain
   questions. The new packet schema is `briefer.evidence.v2`.
 - `context.md` adds classification. `analysis.json` preserves the tests,
-  outcomes, arguments and predictions. `record.md` is the writer's input.
+  outcomes, arguments and predictions in `briefer.analysis.v2`. `record.md` is the writer's input.
+- `assessment.json` links an institution's operating assessment to the
+  packet, date and E numbers that determined the label. Markets skip
+  this step. The model selects observations and Lua applies the rubric.
 - `review-input.md` is the draft sent to review. `brief.md` is the final
   report. Check its links and its conclusions against the packet.
 

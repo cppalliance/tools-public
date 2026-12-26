@@ -4394,3 +4394,628 @@ too broad to infer what its developers could do on other projects.
 Kept the observation keys, positive evidence requirement and instructions
 to preserve the original action. Added offline checks for system placement,
 eligibility, second-page citations and repeated destinations.
+
+## 274 · Eight tests per group on Bloomberg
+
+Held the 232 evidence packet fixed, ran classification through
+challenge, then stopped. 87 s, 13 calls, 120,069 in, 8,548 out.
+49 decisions, seven survived, zero incomplete.
+
+## 275 · Twelve per group on Bloomberg
+
+50 s, 11 calls, 102,121 in, 7,428 out. 48 decisions, six survived,
+zero incomplete. As in 274, succession, market alternatives, network
+effects and switching costs survived.
+
+## 276 · Sixteen per group on Bloomberg
+
+54 s, ten calls, 93,249 in, 8,814 out. 48 decisions, eight survived,
+zero incomplete. Same four common themes. Different peripheral findings.
+
+## 277 · Twelve per group on Nintendo
+
+From 244 at classification. 29 s, ten calls, 91,490 in, 6,347 out.
+49 decisions, three survived, zero incomplete. Kept the hands-on
+learning episode in the diagnostic findings.
+
+## 278 · Sixteen per group on Nintendo
+
+62 s, nine calls, 82,726 in, 7,495 out. 49 decisions, one survived,
+zero incomplete. Less context, longer wait, narrower set of findings.
+
+## 279 · Eight per group on Nintendo
+
+52 s, 13 calls, 118,045 in, 5,945 out. 49 decisions, one survived,
+zero incomplete. Domain selection varies even on the same pool.
+
+## 280 · Sixteen per group on the airline market
+
+From 260 at classification. 55 s, 11 calls, 125,807 in, 10,230 out.
+49 decisions, 11 survived, zero incomplete.
+
+## 281 · Eight per group on the airline market
+
+34 s, 15 calls, 164,275 in, 8,318 out. 49 decisions, 12 survived,
+zero incomplete. Fastest market run despite the largest input.
+
+## 282 · Twelve per group on the airline market
+
+54 s, 11 calls, 121,538 in, 8,813 out. 49 decisions, ten survived,
+zero incomplete. For all three packets taken together, 8/12/16 used
+402,389 / 315,149 / 301,782 input and 22,811 / 22,588 / 26,539 output
+tokens. Next try twelve in production. Same 45 core tests and pool
+selection procedure. Timing includes provider variance.
+
+## 283 · Forecast with a counterexample on Adobe
+
+Reused 270 at synthesis. 205 s, 49,927 in, 10,764 out. About 2,380
+words, 69 links to 19 pages, two of 80 figures flagged. The final
+verdict dropped the enterprise modifier but still credited usage-based
+tiers for growth. 51 words became 60 after review. Long regulatory
+forecast combines two assumptions.
+
+## 284 · Forecast with a counterexample on Bloomberg
+
+Reused 249 at synthesis. 161 s, 43,173 in, 8,282 out. About 2,776
+words, 57 links, three of 93 figures flagged. A forecast now discusses
+seat cancellations. The revised verdict ran 152 words and turned a
+planned seating change into a completed one. Reject this version.
+
+## 285 · Forecast with a counterexample on Costco
+
+From 250 at synthesis. 154 s, 34,784 in, 8,735 out. About 2,566 words,
+47 links, eight of 117 figures flagged. Forecast offered a counterexample
+about membership and renewal rates. Verdict ran 159 words.
+
+## 286 · Forecast with a counterexample on the airline market
+
+From 260 at synthesis. 100 s, 54,498 in, 9,772 out. About 2,474 words,
+59 links, seven of 102 figures flagged. No long paragraph missing a
+link. The verdict still ran 110 words. Keep the alternative outcome,
+shorten the task and separate the lead.
+
+## 287 · Adobe synthesis only
+
+Short decision instructions. 24 s, 13,909 in, 1,898 out. Verdict
+29 words. E56 is an expectation about individual ARR. It became an
+observed slowdown in subscriber growth. Both tense and measure changed.
+
+## 288 · Adobe synthesis with a worked example
+
+25 s, 13,973 in, 2,000 out. Verdict 28 words. Same tense error and
+the enterprise modifier returned. Drop the example.
+
+## 289 · Bloomberg synthesis with the example
+
+22 s, 11,856 in, 1,742 out. Verdict 29 words. Too strong on shared
+priority setting. “No record” exceeds what this collection could know.
+
+## 290 · Bloomberg synthesis without the example
+
+25 s, 11,792 in, 1,932 out. Verdict 30 words. Improved on the kind
+of role but still claims a plan was carried out and no public record
+exists. Keep the question about who directed the product releases.
+
+## 291 · Costco synthesis without the example
+
+20 s, 9,209 in, 1,680 out. Verdict 27 words. Identifies the handoff,
+the fee change and the delivery change. Correctly limits attribution.
+
+## 292 · Costco synthesis with the example
+
+21 s, 9,273 in, 1,548 out. Verdict 28 words. Separates later membership
+from executive decisions. Less information about what actually changed.
+
+## 293 · Nintendo synthesis with the example
+
+26 s, 10,464 in, 2,102 out. Verdict 28 words. Distinguishes software
+instruction from authority over hardware. Check how much teaching the
+interview directly describes.
+
+## 294 · Nintendo synthesis without the example
+
+25 s, 10,400 in, 1,863 out. Verdict 30 words. A list of three events
+followed by an open question. Short answers alone do not fix scope.
+
+## 295 · Adobe verdict, observations only
+
+For 295–306 blind uses selected E rows, check adds the thesis and
+limit adds only the limitations. For 295–302 read the recorded model
+replies. The scratch wrapper returned the loop status “done” until
+corrected to return the actual message.
+
+3 s, 1,118 in, 74 out, 39 words. Kept the quarterly measure and
+appointment. No invented slowdown.
+
+## 296 · Adobe with thesis
+
+4 s, 1,937 in, 74 out, 39 words. Same figure. Broader gap about
+audited revenue.
+
+## 297 · Adobe with limits
+
+4 s, 1,280 in, 68 out, 40 words. Preserved metric and effective
+date without inferring operating results.
+
+## 298 · Bloomberg, observations only
+
+4 s, 1,091 in, 53 out, 39 words. Distinguished appointment from
+subsequent rollout. Lists gaps.
+
+## 299 · Bloomberg with thesis
+
+3 s, 1,954 in, 60 out, 40 words. List of offices and unbounded
+absence claim.
+
+## 300 · Bloomberg with limits
+
+5 s, 1,282 in, 51 out, 40 words. Launch and steering separate.
+“Undisclosed” needs independent support.
+
+## 301 · Costco, observations only
+
+6 s, 1,238 in, 63 out, 40 words. The board appointment and delivery
+expansion stayed distinct. Localized the attribution gap.
+
+## 302 · Costco with thesis
+
+4 s, 2,074 in, 68 out, 40 words. Weak abstract ending about momentum.
+
+## 303 · Costco with limits
+
+4 s, 1,424 in, 58 out, 40 words. Concrete fee change, abstract inference.
+
+## 304 · Nintendo, observations only
+
+4 s, 1,072 in, 48 out, 37 words. Separated software commission and
+hardware decision.
+
+## 305 · Nintendo with thesis
+
+3 s, 2,148 in, 63 out, 39 words. Team and sales figures. “No record”
+exceeds the source scope.
+
+## 306 · Nintendo with limits
+
+4 s, 1,263 in, 67 out, 40 words. Kept hardware sales and the open
+question, lost the sharper software example.
+
+## 307 · Adobe without a word target
+
+4 s, 1,208 in, 156 out, 110 words. Preserved forecast tense and
+attribution. Too long for a verdict.
+
+## 308 · Adobe without a word target, with limits
+
+4 s, 1,370 in, 152 out, 111 words. Preserved the forecast. Too many
+products and figures in one sentence.
+
+## 309 · Bloomberg without a word target
+
+6 s, 1,181 in, 145 out, 111 words. “Still assigns” projects past
+power into the present.
+
+## 310 · Bloomberg without a word target, with limits
+
+4 s, 1,372 in, 116 out, 91 words. Preserved planned role. Reads like
+a second summary.
+
+## 311 · Costco without a word target
+
+4 s, 1,328 in, 153 out, 114 words. Four events compete for attention.
+
+## 312 · Costco without a word target, with limits
+
+7 s, 1,514 in, 167 out, 122 words. Correct attribution gap. Too long.
+
+## 313 · Nintendo without a word target
+
+6 s, 1,162 in, 173 out, 130 words. One episode broadened into a
+general claim about commissioning software.
+
+## 314 · Nintendo without a word target, with limits
+
+5 s, 1,353 in, 175 out, 125 words. Useful distinction between
+software delegation and hardware authority. Too much secondary detail.
+
+## 315 · Live Microsoft with separate verdict
+
+Research 15–101 s approximately, 128 observations, 24 cited pages,
+48 decisions, seven survived. 352 s total, 59 calls, 331,019 in,
+39,883 out. About 2,430 words, 47 links to 23 pages. No long unlinked
+paragraphs. Four of 118 figures flagged. Every observation transferred
+with its URL and level. Synthesis selected Functional. Review withdrew
+it on missing technical transfer, then foregrounded cash flow in the
+verdict about management. The old rubric conflates two questions.
+
+## 316 · Failed controlled harness
+
+Zero model calls. The early-stop wrapper inserted a return before a
+jump. Removed the jump in that wrapper only and repeated below.
+
+## 317 · Titles and missing accounts
+
+61 s, 19,116 in, 4,804 out. Fictional repair firm from 245.
+Indeterminate. Neither redacted powers nor receipts show the handoff.
+
+## 318 · Signed transfer, deliveries and surplus
+
+66 s, 26,284 in, 7,437 out. Same fixture as 246. Functional.
+Named transfer, 48 delivered repairs and cash remaining after investment.
+
+## 319 · Disputed control
+
+51 s, 20,665 in, 5,227 out. Same as 247. Indeterminate. Correctly
+separated positive operating performance from conflicting accounts
+of control.
+
+## 320 · Transfer plus net loss
+
+75 s, 45,925 in, 8,436 out. Same as 248. Degrading. Successful skilled
+handoff alongside unreplaced capacity losses. Offline replay reproduced
+315 and 317–320 plus 232, 244, 250, 260, 270–273 and 283–286.
+
+## 321 · Microsoft review only
+
+Kept the 315 draft. Moved withdrawal to Institutional Health. 45 s,
+21,153 in, 4,563 out. 47 links, five of 124 figures flagged. The
+answer now focuses on a strategic decision.
+
+## 322 · Microsoft with a new lead and body
+
+Froze synthesis from 315. 73 s, 38,454 in, 6,588 out. 52 links and
+three of 104 figures flagged. Names two leaders. Wider attribution
+than warranted warrants a check of which decisions each actually made.
+
+## 323 · Adobe with a new lead and body
+
+From 270 at synthesis. 87 s, 50,310 in, 7,542 out. 54 links, two of
+73 figures flagged. Kept the 40% quarter-on-quarter Firefly ARR figure.
+Still leaves an expectation about individual revenue sounding realized.
+
+## 324 · Live TSMC with separate review of the lead
+
+337 s, 60 calls, 352,468 in, 39,930 out. 121 observations on 24 pages
+survived the handoff. 50 tests, nine survived. About 2,783 words, 76
+links to 20 pages. One of 117 figures flagged. The old criteria again
+moved from Functional to Indeterminate during review. Next isolate
+operating evidence from the handoff, classification and review.
+
+Trials 325–389 isolate the proposed rubric on frozen packets.
+Every rating uses one independent Carbon Low call for evidence IDs.
+The program applies the rules. “Initial” and “revised” distinguish
+the first two instructions for selecting observations. E numbers
+identify evidence within each named packet. Control labels were fixed
+before running the twelve synthetic repair cases.
+
+## 325 · Initial operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E7+E16 / delivery E7+E8+E16.
+4.2 s, 8,387 in, 44 out.
+
+## 326 · Initial operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14+E44 / delivery E44.
+3.3 s, 8,419 in, 41 out.
+
+## 327 · Initial operating rubric · Costco
+
+Functional (packet 250). adaptation E3+E57 / delivery E3+E14 / handoff E13+E14+E47 / renewal E3+E14+E27+E28.
+4.8 s, 7,631 in, 62 out.
+
+## 328 · Initial operating rubric · Adobe
+
+Functional (packet 270). adaptation E1+E10+E11 / delivery E1+E11+E41.
+3.9 s, 8,945 in, 48 out.
+
+## 329 · Initial operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33+E112 / delivery E33 / renewal E41+E45.
+4.5 s, 10,576 in, 48 out.
+
+## 330 · Initial operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E7+E16 / delivery E7+E8+E16.
+3.3 s, 8,387 in, 44 out.
+
+## 331 · Initial operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14+E44 / delivery E44.
+5.8 s, 8,419 in, 41 out.
+
+## 332 · Initial operating rubric · Costco
+
+Functional (packet 250). adaptation E3+E57 / delivery E3+E14 / handoff E14+E47 / renewal E3+E14.
+3.6 s, 7,631 in, 53 out.
+
+## 333 · Initial operating rubric · Adobe
+
+Functional (packet 270). adaptation E1+E10+E11 / delivery E1+E11+E41.
+41.7 s, 8,945 in, 48 out.
+
+## 334 · Initial operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33 / delivery E33 / renewal E41+E45.
+9.7 s, 10,576 in, 44 out.
+
+## 335 · Initial operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E7+E16 / delivery E7+E8+E16.
+3.0 s, 8,387 in, 44 out.
+
+## 336 · Initial operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14+E44 / delivery E44.
+3.9 s, 8,419 in, 41 out.
+
+## 337 · Initial operating rubric · Costco
+
+Functional (packet 250). adaptation E3+E57 / delivery E3+E14 / renewal E3+E14.
+16.6 s, 7,631 in, 47 out.
+
+## 338 · Initial operating rubric · Adobe
+
+Functional (packet 270). adaptation E1+E10+E11 / delivery E1+E11+E41.
+4.5 s, 8,945 in, 48 out.
+
+## 339 · Initial operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33 / delivery E9+E33 / renewal E41+E45.
+8.5 s, 10,576 in, 46 out.
+All 15 results agreed within each of five companies. Selected rows varied.
+The handoff check mistook an earnings call and an appointment for skilled work.
+
+## 340 · Initial operating rubric · Appointment and reported winding
+
+Functional (packet 317). adaptation E7 / delivery E1.
+3.0 s, 1,652 in, 36 out.
+
+## 341 · Initial operating rubric · Transfer and surplus
+
+Functional (packet 318). adaptation E1+E6+E7 / delivery E1 / handoff E2+E6+E7 / renewal E9.
+3.3 s, 1,844 in, 48 out.
+
+## 342 · Initial operating rubric · Disputed control and working operation
+
+Functional (packet 319). delivery E1 / renewal E8.
+3.3 s, 1,816 in, 36 out.
+
+## 343 · Initial operating rubric · Transfer and net loss
+
+Degrading (packet 320). adaptation E1+E6+E7 / delivery E1 / handoff E2+E6+E7 / loss E10 / renewal E1+E8.
+3.6 s, 1,920 in, 53 out.
+
+## 344 · Initial operating rubric · Ritual without repairs
+
+Cargo Cult (expected Cargo Cult). delivery E1 / hollow E1+E2 / loss E1+E2.
+3.6 s, 1,381 in, 42 out.
+
+## 345 · Initial operating rubric · Loss of skill and authority
+
+Terminal (expected Terminal). broken E1+E4 / delivery E1 / loss E1+E2 / stalled E1+E3.
+3.9 s, 1,534 in, 45 out.
+
+## 346 · Initial operating rubric · Comparable annual output
+
+Functional (expected Functional). delivery E1 / renewal E1+E2.
+3.3 s, 1,368 in, 38 out.
+
+## 347 · Initial operating rubric · Core losses and a successful app
+
+Degrading (expected Degrading). delivery E1 / loss E1+E2.
+3.6 s, 1,450 in, 38 out.
+
+## 348 · Initial operating rubric · Persistent failed routines
+
+Abandoned (expected Abandoned). delivery E1 / loss E1+E2 / stalled E1+E3.
+3.0 s, 1,460 in, 41 out.
+
+## 349 · Initial operating rubric · Recovered outage
+
+Functional (expected Functional). delivery E1 / renewal E1+E2.
+3.9 s, 1,425 in, 38 out.
+
+## 350 · Initial operating rubric · Titles, forecasts and conflicting claims
+
+Indeterminate (expected Indeterminate). No test cleared.
+2.4 s, 1,377 in, 32 out.
+
+## 351 · Initial operating rubric · Old operations retold
+
+Indeterminate (expected Indeterminate). No test cleared.
+2.7 s, 1,379 in, 32 out.
+
+## 352 · Initial operating rubric · Two stories about one repair
+
+Functional (expected Indeterminate). adaptation E2 / delivery E1.
+4.2 s, 1,352 in, 36 out.
+False positive. One repair described twice filled both sides of the rule.
+
+## 353 · Initial operating rubric · One delivery only
+
+Indeterminate (expected Indeterminate). delivery E1.
+3.9 s, 1,303 in, 34 out.
+
+## 354 · Initial operating rubric · Disputed upgrade
+
+Indeterminate (expected Indeterminate). delivery E1.
+4.2 s, 1,371 in, 34 out.
+
+## 355 · Initial operating rubric · Expanded plant
+
+Functional (expected Functional). adaptation E1+E3 / delivery E1 / renewal E1+E2.
+2.7 s, 1,426 in, 42 out.
+Eleven of twelve matched the preregistered fixture labels. Tighten the delivery test.
+
+## 356 · Revised operating rubric · Ritual without repairs
+
+Cargo Cult (expected Cargo Cult). hollow E2 / loss E1+E2.
+3.0 s, 1,376 in, 35 out.
+
+## 357 · Revised operating rubric · Loss of skill and authority
+
+Terminal (expected Terminal). broken E4 / delivery E1 / loss E2 / stalled E3.
+10.6 s, 1,529 in, 36 out.
+
+## 358 · Revised operating rubric · Comparable annual output
+
+Functional (expected Functional). delivery E1+E2 / renewal E1+E2.
+16.0 s, 1,363 in, 37 out.
+
+## 359 · Revised operating rubric · Core losses and a successful app
+
+Degrading (expected Degrading). adaptation E3 / delivery E1+E2 / loss E1+E2.
+3.3 s, 1,445 in, 39 out.
+
+## 360 · Revised operating rubric · Persistent failed routines
+
+Abandoned (expected Abandoned). delivery E1+E2 / loss E1+E2 / stalled E3.
+1.8 s, 1,455 in, 38 out.
+
+## 361 · Revised operating rubric · Recovered outage
+
+Functional (expected Functional). delivery E1+E2 / renewal E1+E2.
+3.0 s, 1,420 in, 37 out.
+
+## 362 · Revised operating rubric · Titles, forecasts and conflicting claims
+
+Indeterminate (expected Indeterminate). No test cleared.
+3.0 s, 1,372 in, 29 out.
+
+## 363 · Revised operating rubric · Old operations retold
+
+Indeterminate (expected Indeterminate). No test cleared.
+4.5 s, 1,374 in, 29 out.
+
+## 364 · Revised operating rubric · Two stories about one repair
+
+Indeterminate (expected Indeterminate). adaptation E1.
+4.5 s, 1,347 in, 31 out.
+
+## 365 · Revised operating rubric · One delivery only
+
+Indeterminate (expected Indeterminate). adaptation E1.
+3.0 s, 1,298 in, 31 out.
+
+## 366 · Revised operating rubric · Disputed upgrade
+
+Indeterminate (expected Indeterminate). delivery E1.
+3.6 s, 1,366 in, 31 out.
+
+## 367 · Revised operating rubric · Expanded plant
+
+Functional (expected Functional). delivery E1+E2 / renewal E1+E2.
+4.8 s, 1,421 in, 37 out.
+All twelve fixtures now matched, including the duplicate repair.
+
+## 368 · Revised operating rubric · Appointment and reported winding
+
+Functional (packet 317). adaptation E7 / delivery E1.
+3.0 s, 1,647 in, 33 out.
+
+## 369 · Revised operating rubric · Transfer and surplus
+
+Functional (packet 318). adaptation E6+E7 / delivery E8 / renewal E9.
+3.0 s, 1,839 in, 37 out.
+
+## 370 · Revised operating rubric · Disputed control and working operation
+
+Indeterminate (packet 319). delivery E8 / renewal E8.
+4.5 s, 1,811 in, 33 out.
+Too conservative. The model used E8 twice and missed separate evidence of receipts and investment in E9.
+
+## 371 · Revised operating rubric · Transfer and net loss
+
+Degrading (packet 320). adaptation E6+E7 / delivery E10 / loss E9+E10.
+4.5 s, 1,914 in, 41 out.
+
+## 372 · Revised operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E16 / delivery E8.
+6.0 s, 8,380 in, 34 out.
+
+## 373 · Revised operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14 / delivery E44.
+3.6 s, 8,412 in, 35 out.
+
+## 374 · Revised operating rubric · Costco
+
+Functional (packet 250). adaptation E57 / delivery E14+E27 / renewal E14.
+3.0 s, 7,625 in, 41 out.
+
+## 375 · Revised operating rubric · Adobe
+
+Functional (packet 270). adaptation E10+E11 / delivery E11+E41.
+3.0 s, 8,938 in, 41 out.
+
+## 376 · Revised operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33+E112 / delivery E33 / renewal E41+E45.
+4.5 s, 10,569 in, 45 out.
+
+## 377 · Revised operating rubric · TSMC
+
+Functional (packet 324). adaptation E38 / delivery E83 / renewal E77.
+3.6 s, 9,902 in, 38 out.
+
+## 378 · Revised operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E16 / delivery E8.
+4.5 s, 8,380 in, 34 out.
+
+## 379 · Revised operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14+E42 / delivery E44.
+4.2 s, 8,412 in, 38 out.
+
+## 380 · Revised operating rubric · Costco
+
+Functional (packet 250). adaptation E57 / delivery E14+E27 / renewal E14.
+3.3 s, 7,625 in, 41 out.
+
+## 381 · Revised operating rubric · Adobe
+
+Functional (packet 270). adaptation E10+E12 / delivery E11.
+14.5 s, 8,938 in, 38 out.
+
+## 382 · Revised operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33+E112 / delivery E33 / renewal E41+E45.
+3.3 s, 10,569 in, 45 out.
+
+## 383 · Revised operating rubric · TSMC
+
+Functional (packet 324). adaptation E38 / delivery E83 / renewal E77.
+3.0 s, 9,902 in, 38 out.
+
+## 384 · Revised operating rubric · Bloomberg
+
+Functional (packet 232). adaptation E16 / delivery E8.
+3.0 s, 8,380 in, 34 out.
+
+## 385 · Revised operating rubric · Nintendo
+
+Functional (packet 244). adaptation E14 / delivery E44.
+8.8 s, 8,412 in, 35 out.
+
+## 386 · Revised operating rubric · Costco
+
+Functional (packet 250). adaptation E57+E59 / delivery E14 / renewal E14.
+2.7 s, 7,625 in, 41 out.
+
+## 387 · Revised operating rubric · Adobe
+
+Functional (packet 270). adaptation E10+E12 / delivery E11+E41.
+3.3 s, 8,938 in, 41 out.
+
+## 388 · Revised operating rubric · Microsoft
+
+Functional (packet 315). adaptation E33+E112 / delivery E33 / renewal E41+E45.
+10.0 s, 10,569 in, 45 out.
+
+## 389 · Revised operating rubric · TSMC
+
+Functional (packet 324). adaptation E38 / delivery E83 / renewal E77+E64.
+3.0 s, 9,902 in, 41 out.
+All six company packets agreed across three calls each. All were Functional. Most relied on secondary reporting. Test difficult real cases next. No evidence that fresh research will yield the same packet.

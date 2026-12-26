@@ -1552,3 +1552,54 @@ In 270 enterprise adoption and Firefly revenue growth were each
 reported. The combined claim about enterprise Firefly revenue growth
 was unsupported. Treat a modifier as a separate factual commitment.
 The record needs to place that exact measure in that exact population.
+
+## Vary diagnostic group size before dropping evidence
+
+Each evaluation and challenge rereads the evidence. In 274–282, twelve
+tests per group saved 21.7% of input across three packets compared with
+eight, while keeping all 45 core decisions. Sixteen saved a little more
+input and generated more output. Selection of additional tests, survival
+of individual findings and response times varied. Count coverage,
+then inspect the decisions. Survival counts alone cannot rank quality.
+
+## Check the answer independently of its reasoning
+
+The premise for Adobe in 287 preserved “would be lower”. In the
+verdict it became an observed slowdown in subscribers. A premise can
+be accurately transcribed and misused in the same response. Give a
+fresh reader only the original observations selected for the answer
+and the relevant limits, then test what it says without a draft.
+
+## Keep the verdict independent and short
+
+295–306 took about 3–6 seconds each. Showing the full thesis raised
+input cost and often prompted a sweeping claim about absent records.
+With no length target, 307–314 ran 91–130 words. Keep the original
+observations, their limits, a short word target and scope gaps to
+the episode at hand. For free-form Runvil calls read the last message
+after the loop. The loop itself can return a completion status.
+
+## Separate a judgment about the work from one about the handoff
+
+315 first selected Functional and then withdrew it for lack of a
+technical handoff. In 319 the accounts were positive while leadership
+was disputed. In 320 a successful transfer coexisted with severe losses.
+An overall operating assessment should not flip just because a reader
+cannot establish who taught the next person. Evaluate each question
+from its own observations.
+
+## Freeze the rubric before asking for a judgment
+
+The old verdict options depended on particular diagnostic clusters
+returning a flag or a healthy finding. A healthy business could be
+ineligible for Functional even before synthesis. Assess the operation
+on the dated evidence independently. Ask for supporting observations
+for observable tests and compute the rating in code. Keep the transfer
+question separate. A forecast, a title and two stories about one
+delivery cannot stand in for repeated use and a separate change.
+
+In 372–389 six company packets received the same label three times
+each. The actual E numbers sometimes differed. All were Functional.
+Use adverse and borderline controls as well. On a fixed rubric, an
+eligible operating record plus a disputed handoff can coexist. A
+missing second observation can still hide a real operating result.

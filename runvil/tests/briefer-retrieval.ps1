@@ -18,8 +18,8 @@ $copy = Get-BrieferSpan '## Research' '## Analyze'
 if ($copy.TrimEnd() -cne $collector.Substring($collector.IndexOf("## Research`n")).TrimEnd()) {
     throw 'Briefer collection diverges from CollectEvidence.md'
 }
-$theoryStages = @('Evaluate','Challenge','Synthesis','Brief','Review')
-$levelStages = $theoryStages + @('Classify','Direction','Compounds','Challenge Compounds','Dark Influence','Verify Actors')
+$theoryStages = @('Evaluate','Challenge','Synthesis','Verdict','Brief','Review')
+$levelStages = $theoryStages + @('Classify','Operating Evidence','Direction','Compounds','Challenge Compounds','Dark Influence','Verify Actors')
 foreach ($stage in $levelStages) {
     $section = [regex]::Match($prompt, "(?ms)^#{2,3} $stage\n.+?(?=^##)").Value
     if (!$section.Contains('messages:system(prompt.section("/Evidence Levels"))')) {
@@ -31,6 +31,12 @@ foreach ($stage in $levelStages) {
 }
 if ($copy.Contains('/Founder Lens') -or $copy.Contains('/Evidence Levels')) {
     throw "Keep downstream theory and instructions out of collection"
+}
+
+$operating = Get-BrieferSpan '## Operating Evidence' '## Verdict'
+if ($operating.Contains('var.findings') -or $operating.Contains('var.plan') -or
+    $operating.Contains('var.synthesis') -or $operating.Contains('context.md')) {
+    throw "Rate the dated observations independently of the caller, diagnoses and writer"
 }
 
 $library = (Get-BrieferSpan '## Lib' '## Analyze') + (Get-BrieferSpan '## Analysis Tools' '## Great Founder Theory')
@@ -79,6 +85,30 @@ for i,f in ipairs(facts) do
   assert(record:find("[E"..i.." "..f.status.."]",1,true))
   assert(record:find(f.fact,1,true))
 end
+-- The model selects evidence IDs. The same observations must always
+-- produce the same rating, regardless of the writer or diagnostics.
+local function score(changes)
+  local t={delivery={},adaptation={},renewal={},loss={},stalled={},hollow={},broken={}}
+  for k,v in pairs(changes) do t[k]=v end
+  return lib.assess(t,var.levels)
+end
+assert(score({}).prognosis=="Indeterminate")
+assert(score({delivery={1}}).prognosis=="Indeterminate")
+assert(score({renewal={1},adaptation={2}}).prognosis=="Indeterminate")
+assert(score({delivery={1},adaptation={1}}).prognosis=="Indeterminate")
+assert(not score({delivery={1,4},adaptation={3}}))
+assert(not score({loss={5}}))
+local ready=score({delivery={1},renewal={2},adaptation={3}})
+assert(ready.prognosis=="Functional" and not ready.reported)
+local limited=score({delivery={1},adaptation={3}})
+assert(limited.prognosis=="Functional" and limited.reported)
+assert(score({delivery={1},adaptation={2},loss={3}}).prognosis=="Degrading")
+assert(score({loss={2},stalled={1}}).prognosis=="Abandoned")
+assert(score({stalled={1},broken={2}}).prognosis=="Indeterminate")
+assert(score({hollow={2},loss={1},stalled={3}}).prognosis=="Cargo Cult")
+assert(score({hollow={1},loss={1},broken={2}}).prognosis=="Terminal")
+var.rating=limited
+
 local theory=require("/Great Founder Theory")
 assert(#theory.diagnostics==45 and theory.diagnostics[1].name=="Live Player")
 assert(#theory.clusters==6)
@@ -162,7 +192,13 @@ local linked=assert(report("[One][E1] and [two][E2] and [three][E2b].\n\n[Four][
 assert(linked:find("[One](<"..url..">) and two and [three](<"..url.."/other>).",1,true))
 assert(linked:find("[Four](<"..url..">).",1,true))
 
-return "Packet, retrieval, status, diagnostics and renderer passed for "..args.text
+assert(not body:find("Operating assessment",1,true))
+v.synthesis={prognosis=var.rating.prognosis,assessment=var.rating}
+local assessed=assert(report("Delta [delivered paper][E1]."))
+assert(assessed:find('prognosis: "Functional"',1,true))
+assert(assessed:find("## Institutional Health\n\n**Operating assessment** — Functional (provisional)",1,true))
+
+return "Packet, retrieval, status, diagnostics, operating rubric and renderer passed for "..args.text
 ```
 '@
 
