@@ -79,7 +79,7 @@ assert(sources.fetch({url=sources.candidates[1]}):find("limit"))
 local q=lib.query("A"..string.rep("文🙂",1400).."Z")
 assert(#q<=400 and utf8.len(q) and q:sub(1,1)=="A" and q:sub(-1)=="Z")
 assert(lib.query("short")=="short")
-local a,b="https://example.org/alpha_(firm)","https://example.org/beta"
+local a,b="https://example.org/alpha_(firm)","https://other.example/beta"
 local pages={}
 rag.create("sources",{method="lexical"})
 pages[a]=rag.add("sources","Alpha opened in 2018.",{url=a}).id
@@ -99,14 +99,46 @@ local checked=lib.check("Verify",long_text,pages)
 assert(checked:find("Résumé — 2024.",1,true) and checked:find("[Alpha](P1)",1,true))
 assert(#checked>#long_text-#a)
 assert(check:find("Alpha opened in 2018.",1,true) and not check:find("Beta",1,true))
-assert(lib.publish(parts[1],pages) and lib.publish(parts[2],pages))
-assert(not lib.publish("## History\n[A](https://example.org/missing)",pages))
-assert(not lib.publish("## History\n[Source 1]("..a..")",pages))
-assert(not lib.publish("## History\nNo evidence",pages))
-local kept=lib.publish("## History\nIn [2018]("..a..").\n\n[Bad](https://example.org/missing)",pages)
-assert(kept and kept:find("2018",1,true) and not kept:find("Bad",1,true))
+local review="## History\nEstablished [Alpha opened]("..a..") in 2018.\nReported The [second paper]("..b..") reported further work."
+  .."\n\nCorroborated Both [accounts]("..a..") [agree]("..b..") on the year."
+  .."\nDisputed The [first]("..a..") and [second]("..b..") accounts differ on the day."
+  .."\nUnknown The [register]("..a..") gives no closing date."
+local report,status,bad=lib.publish(review,pages)
+assert(report and status and bad==0)
+for _,level in ipairs({"Established","Corroborated","Reported","Disputed","Unknown"}) do
+  assert(report:find(' "'..level..'")',1,true) and status:find("**"..level.."** ",1,true))
+end
+assert(report:find('[Alpha opened]('..a..' "Established") in 2018. The',1,true))
+assert(report:find("work.\n\nBoth",1,true))
+assert(not report:find("**",1,true) and status:find("]("..a..")",1,true))
+assert(select(2,report:gsub(' "Corroborated"%)',''))==2)
+local compact,outline=lib.publish("## History\nReported [Alpha]("..a..") opened [in 2018]("..a..").",pages)
+assert(compact=='## History\n\n[Alpha]('..a..' "Reported") opened in 2018.')
+assert(outline=="## History\n\n**Reported** [Alpha]("..a..") opened in 2018.")
+local same="https://www.example.org/another"
+pages[same]="same-site"
+for _,line in ipairs({
+  "Established [A](https://example.org/missing)",
+  "Reported [Source 1]("..a..")",
+  "Unknown No evidence",
+  "Established [Good]("..a..") [12]",
+  "Unclear [date]("..a..")",
+  "[Missing status]("..a..")",
+  "Corroborated [One]("..a..") [copy]("..a..")",
+  "Corroborated [One]("..a..") [copy]("..same..")",
+  "Disputed [One]("..a..") [bad](P9)",
+  "Established [Good]("..a..") https://example.org/unlinked"
+}) do
+  local kept,marked,rejected=lib.publish(review.."\n"..line,pages)
+  assert(kept==report and marked==status and rejected==1,line)
+end
+assert(not lib.publish("## History\nEstablished "..lib.expand("[invented](P9)",keys),pages))
+assert(not lib.publish("## History\nReported [A]("..a..")\n## Extra",pages))
 assert(not lib.publish("OMIT",pages))
-return "Eight Scout assignments, source isolation and report links passed."
+local repaired=lib.review("Verify",parts[1],pages)
+assert(repaired=="## History\nReported [Alpha opened]("..a..") in 2018.")
+assert(lib.review("Find date",parts[1],pages)=="SEARCH date of opening")
+return "Eight Scout assignments, source isolation, evidence statuses and report links passed."
 ```
 
 '@
@@ -114,6 +146,11 @@ $fixture = (Get-PromptSpan $prompt '---' "## Prepare`n") + $fixture + "`n`n" + $
 $fixture = $fixture.Replace("local task=prose", "local task=prose`ndo return prose end")
 $fixture = $fixture.Replace('local M = {}', @'
 local M = {}
+local models={infer=function(prompt)
+  if prompt:find("No searches.",1,true) then return "## History\nReported [Alpha opened](P1) in 2018." end
+  if prompt:find("Find date",1,true) then return "SEARCH date of opening" end
+  return "## History\nCorroborated [Alpha opened](P1) in 2018."
+end}
 local tools=setmetatable({call=function(name,args)
   if name=="web/search" then return '{"results":[{"url":"https://example.org/document","description":"The entire result.","extra_snippets":["extra text"]}]}' end
   assert(name=="web/fetch" and args.full==true and not args.max_chars)

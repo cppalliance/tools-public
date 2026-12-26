@@ -1466,3 +1466,19 @@ estimates, allegations and single-source accounts. Describe meaningful
 conflicts or omit the disputed detail. A model score, a high retrieval
 rank and multiple copies of one announcement cannot establish a probability
 of truth. Measure coverage and unsafe assertions separately.
+
+## Attach uncertainty to the narrowest supported claim
+
+A single source may establish a transaction and leave the balance
+unknown. Separate those statements. Reported requires attribution.
+Disputed identifies the point of disagreement. Use Unknown when a
+source documents a consequential limit. A reviewer who lacks a passage
+has learned something about retrieval and little about the world.
+
+Render the dossier and its audit view from the same claims. Put the
+status in the Markdown link title and keep a labelled private copy for
+inspection. Preserve the text of repeated anchors but link a page once
+per claim. Treat two distinct hosts as a minimum check on corroboration.
+Different sites can copy a single story. Check independence and whether
+each source alone supports the same fact. Never use the distribution of
+status labels as a measure of accuracy.

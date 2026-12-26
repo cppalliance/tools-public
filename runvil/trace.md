@@ -3989,3 +3989,96 @@ All three held again. 5,325 in, 185 out, 4.3 s median. Across 214, 215,
 claims and three intended positives. Escalate unstable claims. Agreement
 among related prompts is not independent corroboration. The set was
 selected for known problems and cannot estimate a report's error rate.
+
+## 220 · Five evidence statuses
+
+Gemini 4 Carbon Low on 12 claims with the saved passages from 214 and
+five small fictional controls. Primary register, independent witnesses,
+wire reprint, conflicting dates and missing share balance each received
+the expected label. One item can support both an event and a separate
+gap. The Nintendo sale and undisclosed balance separated cleanly. The
+LEGO trade account became Reported. 27,393 in, 1,320 out, 3.4 s median.
+
+## 221 · Label the Nintendo draft from 206
+
+Recheck saved drafts against their saved RAG pages with fresh Carbon Low
+reviews. No new web searches. Keep ordinary prose in the returned Markdown
+and attach the status in link titles. Save a visibly labelled status.md
+in the private store. Count labelled lines, which can contain related facts.
+
+119 lines across seven sections, 13 Unknown. Some recorded missing
+passages rather than real uncertainty. 115 repeated destinations within
+individual lines. 31,212 in, 7,897 out, 30.2 s for review.
+
+## 222 · Label the Bloomberg draft from 205
+
+126 lines across eight sections, 18 Unknown. One section described a
+missing founding date while another gave the year. 151 duplicate links
+within lines. 38,539 in, 7,968 out, 22.2 s.
+
+## 223 · Label the Costco draft from 207
+
+101 lines across eight sections, 11 Unknown. The reviewer described
+omissions in extracts. 126 duplicate links within lines. 46,423 in,
+8,119 out, 57.8 s.
+
+## 224 · Require a documented limit, Nintendo
+
+Keep Unknown for explicit source limitations. Remove repeated links to
+the same page within a claim while preserving the words. Same draft
+and pages as 221. 138 lines, three Unknown, zero repeated destinations.
+Retained the Yamauchi caveat. Two Corroborated lines cited only one
+host each. 29,348 in, 7,121 out, 23.5 s.
+
+## 225 · Require a documented limit, Bloomberg
+
+Same inputs as 222. 110 lines. No Unknown or duplicate links. The
+spurious gap about the founding disappeared. 39,219 in, 6,135 out,
+20.3 s. Zero unknowns does not imply complete coverage.
+
+## 226 · Require a documented limit, Costco
+
+Same inputs as 223. 94 lines. No Unknown or duplicate links. Both
+Corroborated claims linked to one host each. 42,573 in, 5,917 out, 18.1 s.
+
+## 227 · Fresh Bloomberg run with the status view
+
+Full normal-depth collection at Carbon Low, including intake. Packet
+45.1 s, draft 67.2 s, finished 84.1 s. 104 lines in eight sections,
+four Unknown. No duplicate destinations within a line. 85,163 in,
+13,695 out. Three private files plus the returned report.
+
+## 228 · Check distinct hosts and shared origins, Nintendo
+
+Ask whether each independent source supports the entire fact. Require
+two distinct hosts for Corroborated, folding www aliases. Retry malformed
+sections once and record any remaining omissions in the private view.
+Same inputs as 221. 129 lines, eight Corroborated, two Disputed, four
+Unknown. Still seven sections because 206 had no people draft. 29,495
+in, 7,152 out, 19.8 s.
+
+## 229 · Check distinct hosts and shared origins, Bloomberg
+
+Recheck the draft and 22 indexed pages from 227. 108 lines across eight
+sections, five Corroborated, four Unknown. 35,182 in, 5,930 out, 19.7 s.
+The review identified limits on disclosure of private ownership.
+
+## 230 · Check distinct hosts and shared origins, Costco
+
+Same inputs as 223. 96 lines, 56 Established and 40 Reported. No
+Corroborated claims remained. 42,733 in, 6,111 out, 18.9 s.
+
+Across 228–230 all 333 labelled lines matched the returned prose and
+links, ignoring layout. Every link pointed to an indexed page. No
+malformed lines or duplicate destinations within a line. Each of 13
+Corroborated lines cited at least two hosts. Offline replay of 221–230
+reproduced all ten returned reports. These are structural checks.
+
+## 231 · Repeat the small controls with the final rubric
+
+Same 17 cases as 220. All five fictional controls again had the expected
+status, including the syndicated story. The amended instructions removed
+an unnecessary gap on that reprint. The Nintendo case retained the caveat.
+The conflicting TSMC period was attributed to the outlet under Reported,
+illustrating that status choice can still vary. 29,195 in, 1,163 out,
+3.3 s median.
