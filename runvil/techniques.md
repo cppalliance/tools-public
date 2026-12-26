@@ -1654,3 +1654,10 @@ completed closure. It did not credit a proposal, a competitor or an
 empty draft. Keep the original level and linked observation in the
 inspection note. When two routes support the same outcome, prefer
 one that can stand without Reported inputs.
+
+## Check sensitivity to ordering
+
+In 606–631, reversing and shuffling 13 saved packets and renumbering
+their observations left the rating and provisional flag unchanged
+in all 26 calls. This test holds the underlying observations fixed.
+Fresh searches can still omit decisive information.

@@ -6142,3 +6142,117 @@ rating is open. Each test permits only the bounded local check.
 expectations. Reapplied the production rules offline to the 90 saved
 results from 495–584. All matched. A copy with its label deliberately
 changed failed with a rating mismatch.
+
+## 604 · Microsoft live run
+
+Stopped at the caller's request during Brief after 444 s. No final report.
+
+## 605 · Patagonia live run
+
+Stopped at the caller's request during Compounds after 286 s. No final report.
+
+606–631 change the order and renumber E IDs on 13 saved packets. Compare each result with its original rating and provisional flag.
+
+## 606 · Reverse packet 232
+
+Functional (provisional) unchanged. 3.3 s, 8,692 in, 43 out.
+
+## 607 · Reverse packet 244
+
+Functional (provisional) unchanged. 3.3 s, 8,699 in, 42 out.
+
+## 608 · Reverse packet 250
+
+Functional (provisional) unchanged. 4.5 s, 7,890 in, 48 out.
+
+## 609 · Reverse packet 270
+
+Functional (provisional) unchanged. 3.6 s, 9,217 in, 42 out.
+
+## 610 · Reverse packet 315
+
+Functional (provisional) unchanged. 3.6 s, 10,855 in, 48 out.
+
+## 611 · Reverse packet 324
+
+Functional (provisional) unchanged. 4.8 s, 10,191 in, 48 out.
+
+## 612 · Reverse packet 390
+
+Terminal (provisional) unchanged. 3.9 s, 11,759 in, 57 out.
+
+## 613 · Reverse packet 458
+
+Functional (provisional) unchanged. 3.3 s, 8,115 in, 42 out.
+
+## 614 · Reverse packet 459
+
+Degrading (provisional) unchanged. 3.3 s, 10,713 in, 59 out.
+
+## 615 · Reverse packet 585
+
+Degrading (provisional) unchanged. 4.2 s, 9,561 in, 57 out.
+
+## 616 · Reverse packet 586
+
+Terminal (provisional) unchanged. 3.3 s, 11,602 in, 67 out.
+
+## 617 · Reverse packet 590
+
+Functional (provisional) unchanged. 3.6 s, 9,431 in, 43 out.
+
+## 618 · Reverse packet 591
+
+Functional (provisional) unchanged. 3.3 s, 10,285 in, 46 out.
+
+## 619 · Shuffle packet 232
+
+Functional (provisional) unchanged. 3.9 s, 8,671 in, 42 out.
+
+## 620 · Shuffle packet 244
+
+Functional (provisional) unchanged. 3.6 s, 8,693 in, 44 out.
+
+## 621 · Shuffle packet 250
+
+Functional (provisional) unchanged. 3.3 s, 7,901 in, 49 out.
+
+## 622 · Shuffle packet 270
+
+Functional (provisional) unchanged. 3.9 s, 9,214 in, 42 out.
+
+## 623 · Shuffle packet 315
+
+Functional (provisional) unchanged. 5.8 s, 10,855 in, 52 out.
+
+## 624 · Shuffle packet 324
+
+Functional (provisional) unchanged. 5.4 s, 10,197 in, 46 out.
+
+## 625 · Shuffle packet 390
+
+Terminal (provisional) unchanged. 3.3 s, 11,764 in, 56 out.
+
+## 626 · Shuffle packet 458
+
+Functional (provisional) unchanged. 3.6 s, 8,128 in, 43 out.
+
+## 627 · Shuffle packet 459
+
+Degrading (provisional) unchanged. 4.2 s, 10,713 in, 55 out.
+
+## 628 · Shuffle packet 585
+
+Degrading (provisional) unchanged. 15.7 s, 9,568 in, 57 out.
+
+## 629 · Shuffle packet 586
+
+Terminal (provisional) unchanged. 5.4 s, 11,612 in, 64 out.
+
+## 630 · Shuffle packet 590
+
+Functional (provisional) unchanged. 4.5 s, 9,435 in, 43 out.
+
+## 631 · Shuffle packet 591
+
+Functional (provisional) unchanged. 3.3 s, 10,274 in, 46 out.
