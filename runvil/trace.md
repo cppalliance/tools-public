@@ -5019,3 +5019,1126 @@ Functional (packet 315). adaptation E33+E112 / delivery E33 / renewal E41+E45.
 Functional (packet 324). adaptation E38 / delivery E83 / renewal E77+E64.
 3.0 s, 9,902 in, 41 out.
 All six company packets agreed across three calls each. All were Functional. Most relied on secondary reporting. Test difficult real cases next. No evidence that fresh research will yield the same packet.
+
+## 390 · Live Spirit Airlines
+
+First integrated rubric on a difficult business. 401 s, 60 calls,
+366,694 in, 43,801 out. 139 observations and 47 decisions. About
+2,730 words, 65 links to 21 pages. Two long unlinked paragraphs,
+two of 123 figures flagged. All 139 records and destinations carried
+over. The raw year scan questioned seven dates. Terminal (provisional).
+E22, E38, E123 and E135 document cessation, an authorized wind-down,
+approval of asset sales and job losses. These cannot demonstrate loss
+of the workers' knowledge. Test a separate closure path.
+
+## 391 · Microsoft with operating rubric
+
+Reuse 315 from synthesis. 114 s, 65,084 in, 10,609 out. About 2,398
+words, 57 links to all 24 pages and four of 99 figures flagged.
+Functional (provisional) rests on reported paying users and recorded
+cash from operations versus capital spending. Independent of whether
+the engineering handoff was established.
+
+392–457 repeat the integrated scoring stage three times on 22 packets
+before writing. The six company packets include the same observations
+each time. The four original controls test separation of operating
+performance from succession. The remaining twelve have labels set
+before the first rubric test.
+
+## 392 · Repeat · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+4.5 s, 8,442 in, 34 out.
+
+## 393 · Repeat · Nintendo (244)
+
+Functional (provisional). adaptation E14+E42, delivery E44.
+4.2 s, 8,474 in, 38 out.
+
+## 394 · Repeat · Costco (250)
+
+Functional (provisional). adaptation E57, delivery E27+E31, renewal E14+E28.
+3.6 s, 7,687 in, 44 out.
+
+## 395 · Repeat · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11+E41.
+4.2 s, 9,000 in, 41 out.
+
+## 396 · Repeat · Microsoft (315)
+
+Functional (provisional). adaptation E112+E117, delivery E33, renewal E41+E45.
+4.5 s, 10,631 in, 46 out.
+
+## 397 · Repeat · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E77+E64.
+3.3 s, 9,964 in, 41 out.
+
+## 398 · Repeat · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+3.3 s, 1,709 in, 33 out.
+
+## 399 · Repeat · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+3.0 s, 1,901 in, 37 out.
+
+## 400 · Repeat · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+4.5 s, 1,873 in, 33 out.
+
+## 401 · Repeat · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E8, loss E9+E10.
+3.3 s, 1,976 in, 40 out.
+
+## 402 · Repeat · decor
+
+Cargo Cult. delivery E1, hollow E1+E2, loss E1+E2.
+3.0 s, 1,438 in, 39 out.
+
+## 403 · Repeat · collapse
+
+Terminal. broken E4, delivery E1, loss E2, stalled E3.
+3.3 s, 1,591 in, 36 out.
+
+## 404 · Repeat · steady
+
+Functional. delivery E2, renewal E1+E2.
+12.4 s, 1,425 in, 35 out.
+
+## 405 · Repeat · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+3.3 s, 1,507 in, 37 out.
+
+## 406 · Repeat · inherited
+
+Abandoned. delivery E2, loss E1+E2, stalled E3.
+5.8 s, 1,517 in, 36 out.
+
+## 407 · Repeat · incident
+
+Functional. delivery E2, renewal E1+E2.
+4.2 s, 1,482 in, 35 out.
+
+## 408 · Repeat · shell
+
+Indeterminate. No qualifying observation.
+3.6 s, 1,434 in, 29 out.
+
+## 409 · Repeat · stale
+
+Indeterminate. No qualifying observation.
+3.0 s, 1,436 in, 29 out.
+
+## 410 · Repeat · same
+
+Indeterminate. adaptation E1.
+3.3 s, 1,409 in, 31 out.
+
+## 411 · Repeat · single
+
+Indeterminate. adaptation E1.
+45.0 s, 1,360 in, 31 out.
+
+## 412 · Repeat · conflicting
+
+Indeterminate. delivery E1.
+3.3 s, 1,428 in, 31 out.
+
+## 413 · Repeat · plant
+
+Functional. delivery E2, renewal E3.
+3.0 s, 1,483 in, 33 out.
+
+## 414 · Repeat · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+4.2 s, 8,442 in, 34 out.
+
+## 415 · Repeat · Nintendo (244)
+
+Functional (provisional). adaptation E14, delivery E44.
+5.8 s, 8,474 in, 35 out.
+
+## 416 · Repeat · Costco (250)
+
+Functional (provisional). adaptation E57, delivery E14+E27, renewal E14+E27+E28.
+3.6 s, 7,687 in, 47 out.
+
+## 417 · Repeat · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11.
+14.2 s, 9,000 in, 38 out.
+
+## 418 · Repeat · Microsoft (315)
+
+Functional (provisional). adaptation E112+E117, delivery E33, renewal E41+E45.
+5.1 s, 10,631 in, 46 out.
+
+## 419 · Repeat · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E77+E64.
+3.3 s, 9,964 in, 41 out.
+
+## 420 · Repeat · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+3.0 s, 1,709 in, 33 out.
+
+## 421 · Repeat · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+3.3 s, 1,901 in, 37 out.
+
+## 422 · Repeat · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+2.7 s, 1,873 in, 33 out.
+
+## 423 · Repeat · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E8, loss E10.
+3.3 s, 1,976 in, 38 out.
+
+## 424 · Repeat · decor
+
+Cargo Cult. delivery E1, hollow E2, loss E1+E2.
+3.0 s, 1,438 in, 37 out.
+
+## 425 · Repeat · collapse
+
+Terminal. broken E4, delivery E1, loss E2, stalled E3.
+3.9 s, 1,591 in, 36 out.
+
+## 426 · Repeat · steady
+
+Functional. delivery E2, renewal E1+E2.
+2.4 s, 1,425 in, 35 out.
+
+## 427 · Repeat · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+15.7 s, 1,507 in, 37 out.
+
+## 428 · Repeat · inherited
+
+Abandoned. delivery E1+E2, loss E1+E2, stalled E3.
+3.0 s, 1,517 in, 38 out.
+
+## 429 · Repeat · incident
+
+Functional. delivery E1, renewal E1+E2.
+3.0 s, 1,482 in, 35 out.
+
+## 430 · Repeat · shell
+
+Indeterminate. No qualifying observation.
+3.0 s, 1,434 in, 29 out.
+
+## 431 · Repeat · stale
+
+Indeterminate. No qualifying observation.
+11.8 s, 1,436 in, 29 out.
+
+## 432 · Repeat · same
+
+Indeterminate. adaptation E1.
+64.6 s, 1,409 in, 31 out.
+
+## 433 · Repeat · single
+
+Indeterminate. adaptation E1.
+3.3 s, 1,360 in, 31 out.
+
+## 434 · Repeat · conflicting
+
+Indeterminate. delivery E1.
+2.4 s, 1,428 in, 31 out.
+
+## 435 · Repeat · plant
+
+Functional. delivery E2, renewal E3.
+3.6 s, 1,483 in, 33 out.
+
+## 436 · Repeat · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+5.5 s, 8,442 in, 34 out.
+
+## 437 · Repeat · Nintendo (244)
+
+Functional (provisional). adaptation E14, delivery E44.
+4.5 s, 8,474 in, 35 out.
+
+## 438 · Repeat · Costco (250)
+
+Functional (provisional). adaptation E57+E59, delivery E14, renewal E27+E28.
+3.6 s, 7,687 in, 44 out.
+
+## 439 · Repeat · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11+E41.
+3.9 s, 9,000 in, 41 out.
+
+## 440 · Repeat · Microsoft (315)
+
+Functional (provisional). adaptation E112+E117, delivery E33, renewal E41+E45.
+3.9 s, 10,631 in, 46 out.
+
+## 441 · Repeat · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E77+E64.
+3.3 s, 9,964 in, 41 out.
+
+## 442 · Repeat · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+3.3 s, 1,709 in, 33 out.
+
+## 443 · Repeat · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+3.0 s, 1,901 in, 37 out.
+
+## 444 · Repeat · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+3.9 s, 1,873 in, 33 out.
+
+## 445 · Repeat · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E8, loss E9+E10.
+3.9 s, 1,976 in, 40 out.
+
+## 446 · Repeat · decor
+
+Cargo Cult. hollow E1+E2, loss E1+E2.
+2.7 s, 1,438 in, 37 out.
+
+## 447 · Repeat · collapse
+
+Terminal. broken E4, delivery E1, loss E2, stalled E3.
+3.0 s, 1,591 in, 36 out.
+
+## 448 · Repeat · steady
+
+Functional. delivery E2, renewal E1+E2.
+2.7 s, 1,425 in, 35 out.
+
+## 449 · Repeat · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+5.5 s, 1,507 in, 37 out.
+
+## 450 · Repeat · inherited
+
+Abandoned. delivery E2, loss E2, stalled E3.
+3.6 s, 1,517 in, 34 out.
+
+## 451 · Repeat · incident
+
+Functional. delivery E2, renewal E1+E2.
+2.7 s, 1,482 in, 35 out.
+
+## 452 · Repeat · shell
+
+Indeterminate. No qualifying observation.
+3.6 s, 1,434 in, 29 out.
+
+## 453 · Repeat · stale
+
+Indeterminate. No qualifying observation.
+3.0 s, 1,436 in, 29 out.
+
+## 454 · Repeat · same
+
+Indeterminate. adaptation E1.
+5.8 s, 1,409 in, 31 out.
+
+## 455 · Repeat · single
+
+Indeterminate. adaptation E1.
+7.0 s, 1,360 in, 31 out.
+
+## 456 · Repeat · conflicting
+
+Indeterminate. delivery E1.
+4.8 s, 1,428 in, 31 out.
+
+## 457 · Repeat · plant
+
+Functional. delivery E2, renewal E1+E2.
+3.6 s, 1,483 in, 35 out.
+
+## 458 · Second live Bloomberg packet
+
+510 s, 58 calls, 257,797 in, 34,031 out. 104 statements, 49
+decisions, 2,356 words, 59 links to 19 pages. Three of 84 figures
+flagged. Only six page URLs overlapped with 232. The operating
+assessment on both packets was Functional (provisional). Different
+evidence supported it. Two estimates of users and subscribers with
+different cutoffs are weak support for growth or replenishment.
+
+## 459 · Live Peloton
+
+343 s, 61 calls, 373,718 in, 42,694 out. 124 statements and 50
+decisions. About 2,586 words, 62 links to all 22 sources. Two of 123
+figures flagged. Degrading (provisional). The subscription base shrank
+across reporting periods despite improved finances. Net change in
+members cannot by itself tell us gross cancellations or acquisition.
+
+460–489 test cessation separately from lost skills. Each pass checks
+the Spirit packet and nine controls, including a temporary pause, an
+asset liquidation, a going-concern sale and a change of owner.
+
+## 460 · Closure · Spirit (390)
+
+Terminal (provisional). adaptation E58+E103, delivery E7, dismantled E118+E123, loss E22+E123, stopped E22.
+4.2 s, 11,701 in, 62 out.
+
+## 461 · Closure · pause
+
+Functional. delivery E2, renewal E3.
+3.9 s, 1,643 in, 40 out.
+
+## 462 · Closure · cessation
+
+Terminal. delivery E1, dismantled E4, loss E3+E4, renewal E1+E2, stopped E3.
+55.6 s, 1,691 in, 49 out.
+
+## 463 · Closure · reorg
+
+Functional. delivery E2, renewal E1+E2.
+4.5 s, 1,649 in, 42 out.
+
+## 464 · Closure · buyer
+
+Functional. delivery E3, renewal E1+E2.
+2.7 s, 1,660 in, 42 out.
+
+## 465 · Closure · end
+
+Degrading. delivery E1, loss E3, renewal E1+E2, stopped E3.
+19.6 s, 1,642 in, 45 out.
+
+## 466 · Closure · collapse
+
+Terminal. broken E4, delivery E1, dismantled E4, loss E1+E2, stalled E3.
+16.0 s, 1,758 in, 48 out.
+
+## 467 · Closure · slipping
+
+Degrading. adaptation E3, delivery E1, loss E2.
+3.0 s, 1,674 in, 42 out.
+
+## 468 · Closure · decor
+
+Cargo Cult. hollow E2, loss E1+E2.
+3.3 s, 1,605 in, 42 out.
+
+## 469 · Closure · inherited
+
+Abandoned. delivery E1, loss E2, stalled E3.
+3.9 s, 1,684 in, 42 out.
+
+## 470 · Closure · Spirit (390)
+
+Terminal (provisional). adaptation E57+E58+E103, delivery E7+E8, dismantled E38+E123, loss E7+E17+E22, stopped E22.
+20.6 s, 11,701 in, 67 out.
+
+## 471 · Closure · pause
+
+Functional. delivery E2, renewal E3.
+3.3 s, 1,643 in, 40 out.
+
+## 472 · Closure · cessation
+
+Terminal. dismantled E4, loss E3+E4, stopped E3.
+34.1 s, 1,691 in, 43 out.
+
+## 473 · Closure · reorg
+
+Functional. delivery E2, renewal E1+E2.
+2.7 s, 1,649 in, 42 out.
+
+## 474 · Closure · buyer
+
+Functional. delivery E3, renewal E1+E2.
+4.2 s, 1,660 in, 42 out.
+
+## 475 · Closure · end
+
+Degrading. delivery E1, loss E1+E3, renewal E1+E2, stopped E3.
+2.7 s, 1,642 in, 47 out.
+
+## 476 · Closure · collapse
+
+Terminal. broken E4, delivery E1, dismantled E4, loss E2, stalled E3.
+3.6 s, 1,758 in, 46 out.
+
+## 477 · Closure · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+3.0 s, 1,674 in, 44 out.
+
+## 478 · Closure · decor
+
+Cargo Cult. hollow E2, loss E1+E2.
+3.3 s, 1,605 in, 42 out.
+
+## 479 · Closure · inherited
+
+Abandoned. delivery E1, loss E2, stalled E3.
+3.0 s, 1,684 in, 42 out.
+
+## 480 · Closure · Spirit (390)
+
+Terminal (provisional). adaptation E58+E103, delivery E7, dismantled E38+E123, loss E7+E19+E22, stopped E22.
+4.8 s, 11,701 in, 62 out.
+
+## 481 · Closure · pause
+
+Functional. delivery E2, renewal E3.
+3.6 s, 1,643 in, 40 out.
+
+## 482 · Closure · cessation
+
+Terminal. dismantled E4, loss E3+E4, stopped E3.
+3.9 s, 1,691 in, 43 out.
+
+## 483 · Closure · reorg
+
+Functional. delivery E2, renewal E1+E2.
+4.5 s, 1,649 in, 42 out.
+
+## 484 · Closure · buyer
+
+Functional. delivery E3, renewal E1+E2.
+11.8 s, 1,660 in, 42 out.
+
+## 485 · Closure · end
+
+Degrading. delivery E1, loss E3, stopped E3.
+3.6 s, 1,642 in, 41 out.
+
+## 486 · Closure · collapse
+
+Terminal. broken E4, delivery E1+E2, dismantled E4, loss E1+E2, stalled E3.
+3.0 s, 1,758 in, 50 out.
+
+## 487 · Closure · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+3.0 s, 1,674 in, 44 out.
+
+## 488 · Closure · decor
+
+Cargo Cult. hollow E2, loss E1+E2.
+2.7 s, 1,605 in, 42 out.
+
+## 489 · Closure · inherited
+
+Abandoned. delivery E1, loss E2, stalled E3.
+3.0 s, 1,684 in, 42 out.
+
+## 490 · Third live Bloomberg packet
+
+432 s, 60 calls, 306,456 in, 32,072 out. 124 observations, 48
+decisions, about 2,360 words, 55 links, two of 82 figures flagged.
+Indeterminate. The draft and raw pages contained a 2026 product release
+that disappeared in verification. The packet measured adoption but
+no longer established a separate change. The opening also asserted
+ultimate control from ownership and historical appointments. Do not
+use this draft as the final example.
+
+## 491 · Spirit with cessation and dismantling
+
+Reused 390 at synthesis. 116 s, 71,834 in, 10,521 out. About 2,140
+words, 62 links, no flags on 118 figures. Terminal (provisional)
+now rests on stopped flights and the disposition of operating assets.
+The assessment note reproduces the supporting links.
+
+## 492 · Peloton with separate service and capacity questions
+
+Reused 459 at synthesis. 111 s, 72,201 in, 8,895 out. About 2,324
+words, 61 links, two of 114 figures flagged. Degrading (provisional).
+Net losses no longer presented as observed customer churn.
+
+## 493 · Airline market regression
+
+Reused 260 at synthesis. 93 s, 55,170 in, 7,911 out. No operating
+classification or institutional health section. About 2,217 words,
+55 links, four of 97 figures flagged. Offline replays reproduced 324,
+390, 391, 458, 459 and 490–493.
+
+## 494 · Assessment note harness error
+
+One call before the test-only wrapper failed to import the library
+for the new note. Corrected the wrapper. An offline assertion also
+caught priority between strong renewal and reported adaptation.
+Prefer the stronger qualifying route.
+
+495–584 repeat the revised nine-test operating pass on the same 30
+packets three times, including 17 predefined examples, four earlier
+handoff controls and nine live packets. Each pass also produces a
+Markdown assessment.
+
+## 495 · Assessment · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+20.6 s, 8,662 in, 41 out.
+
+## 496 · Assessment · Nintendo (244)
+
+Functional (provisional). adaptation E14, delivery E44.
+3.9 s, 8,694 in, 42 out.
+
+## 497 · Assessment · Costco (250)
+
+Functional (provisional). adaptation E57+E59, delivery E27, renewal E14.
+4.2 s, 7,905 in, 48 out.
+
+## 498 · Assessment · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11.
+13.9 s, 9,220 in, 45 out.
+
+## 499 · Assessment · Microsoft (315)
+
+Functional (provisional). adaptation E33+E112, delivery E33, renewal E41+E45.
+3.6 s, 10,851 in, 52 out.
+
+## 500 · Assessment · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E76+E77.
+4.2 s, 10,184 in, 48 out.
+
+## 501 · Assessment · Spirit (390)
+
+Terminal (provisional). adaptation E58+E103, delivery E7+E8, dismantled E118+E123, loss E22+E123, stopped E22.
+3.3 s, 11,750 in, 64 out.
+
+## 502 · Assessment · Bloomberg II (458)
+
+Functional (provisional). adaptation E8, delivery E16.
+3.6 s, 8,146 in, 41 out.
+
+## 503 · Assessment · Peloton (459)
+
+Degrading (provisional). adaptation E12+E62, delivery E49, loss E19+E47, renewal E46.
+6.7 s, 10,715 in, 54 out.
+
+## 504 · Assessment · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+3.3 s, 1,925 in, 40 out.
+
+## 505 · Assessment · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+3.0 s, 2,117 in, 44 out.
+
+## 506 · Assessment · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+37.8 s, 2,089 in, 40 out.
+
+## 507 · Assessment · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E10, loss E9+E10.
+3.0 s, 2,194 in, 48 out.
+
+## 508 · Assessment · decor
+
+Cargo Cult. hollow E2, stopped E2.
+4.8 s, 1,654 in, 39 out.
+
+## 509 · Assessment · collapse
+
+Terminal. broken E4, delivery E1, dismantled E4, loss E1+E2, stalled E3.
+3.3 s, 1,807 in, 48 out.
+
+## 510 · Assessment · steady
+
+Functional. delivery E2, renewal E1+E2.
+3.3 s, 1,641 in, 42 out.
+
+## 511 · Assessment · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+4.2 s, 1,723 in, 44 out.
+
+## 512 · Assessment · inherited
+
+Abandoned. delivery E1+E2, loss E1+E2, stalled E3.
+4.2 s, 1,733 in, 46 out.
+
+## 513 · Assessment · incident
+
+Functional. delivery E2, renewal E1+E2.
+2.7 s, 1,698 in, 42 out.
+
+## 514 · Assessment · shell
+
+Indeterminate. No qualifying observation.
+3.3 s, 1,650 in, 36 out.
+
+## 515 · Assessment · stale
+
+Indeterminate. No qualifying observation.
+3.6 s, 1,652 in, 36 out.
+
+## 516 · Assessment · same
+
+Indeterminate. adaptation E1.
+3.3 s, 1,625 in, 38 out.
+
+## 517 · Assessment · single
+
+Indeterminate. adaptation E1.
+2.7 s, 1,576 in, 38 out.
+
+## 518 · Assessment · conflicting
+
+Indeterminate. delivery E1.
+3.6 s, 1,644 in, 38 out.
+
+## 519 · Assessment · plant
+
+Functional. adaptation E3, delivery E2, renewal E1+E2.
+3.3 s, 1,699 in, 44 out.
+
+## 520 · Assessment · pause
+
+Functional. delivery E2, renewal E3.
+4.2 s, 1,692 in, 40 out.
+
+## 521 · Assessment · cessation
+
+Terminal. dismantled E4, loss E3, stopped E3.
+3.3 s, 1,740 in, 41 out.
+
+## 522 · Assessment · reorg
+
+Functional. delivery E2, renewal E1+E2.
+3.3 s, 1,698 in, 42 out.
+
+## 523 · Assessment · buyer
+
+Functional. delivery E3, renewal E1+E2.
+2.4 s, 1,709 in, 42 out.
+
+## 524 · Assessment · end
+
+Degrading. delivery E1, loss E3, renewal E1+E2, stopped E3.
+3.0 s, 1,691 in, 45 out.
+
+## 525 · Assessment · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+3.6 s, 8,662 in, 41 out.
+
+## 526 · Assessment · Nintendo (244)
+
+Functional (provisional). adaptation E14, delivery E44.
+3.6 s, 8,694 in, 42 out.
+
+## 527 · Assessment · Costco (250)
+
+Functional (provisional). adaptation E57+E59, delivery E27, renewal E14.
+3.3 s, 7,905 in, 48 out.
+
+## 528 · Assessment · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11.
+7.0 s, 9,220 in, 45 out.
+
+## 529 · Assessment · Microsoft (315)
+
+Functional (provisional). adaptation E112+E118, delivery E33, renewal E41+E45.
+3.6 s, 10,851 in, 53 out.
+
+## 530 · Assessment · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E76+E77.
+5.5 s, 10,184 in, 48 out.
+
+## 531 · Assessment · Spirit (390)
+
+Terminal (provisional). adaptation E58+E103, delivery E7+E8, dismantled E38+E118+E123, loss E22+E123, stopped E22.
+3.0 s, 11,750 in, 67 out.
+
+## 532 · Assessment · Bloomberg II (458)
+
+Functional (provisional). adaptation E8, delivery E16.
+3.3 s, 8,146 in, 41 out.
+
+## 533 · Assessment · Peloton (459)
+
+Degrading (provisional). adaptation E62+E52, delivery E49, loss E19+E47, renewal E46.
+3.9 s, 10,715 in, 54 out.
+
+## 534 · Assessment · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+4.2 s, 1,925 in, 40 out.
+
+## 535 · Assessment · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+2.7 s, 2,117 in, 44 out.
+
+## 536 · Assessment · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+4.8 s, 2,089 in, 40 out.
+
+## 537 · Assessment · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E10, loss E9+E10.
+3.0 s, 2,194 in, 48 out.
+
+## 538 · Assessment · decor
+
+Cargo Cult. hollow E2, stopped E2.
+2.7 s, 1,654 in, 39 out.
+
+## 539 · Assessment · collapse
+
+Terminal. broken E4, delivery E1, dismantled E4, loss E1+E2, stalled E3.
+3.6 s, 1,807 in, 48 out.
+
+## 540 · Assessment · steady
+
+Functional. delivery E2, renewal E1+E2.
+2.7 s, 1,641 in, 42 out.
+
+## 541 · Assessment · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+3.6 s, 1,723 in, 44 out.
+
+## 542 · Assessment · inherited
+
+Abandoned. delivery E1+E2, loss E1+E2, stalled E3.
+9.1 s, 1,733 in, 46 out.
+
+## 543 · Assessment · incident
+
+Functional. delivery E2, renewal E1+E2.
+3.0 s, 1,698 in, 42 out.
+
+## 544 · Assessment · shell
+
+Indeterminate. No qualifying observation.
+3.3 s, 1,650 in, 36 out.
+
+## 545 · Assessment · stale
+
+Indeterminate. No qualifying observation.
+4.2 s, 1,652 in, 36 out.
+
+## 546 · Assessment · same
+
+Indeterminate. adaptation E1.
+3.0 s, 1,625 in, 38 out.
+
+## 547 · Assessment · single
+
+Indeterminate. adaptation E1.
+19.4 s, 1,576 in, 38 out.
+
+## 548 · Assessment · conflicting
+
+Indeterminate. delivery E1.
+4.2 s, 1,644 in, 38 out.
+
+## 549 · Assessment · plant
+
+Functional. adaptation E3, delivery E2, renewal E1+E2.
+3.0 s, 1,699 in, 44 out.
+
+## 550 · Assessment · pause
+
+Functional. delivery E2, renewal E3.
+3.3 s, 1,692 in, 40 out.
+
+## 551 · Assessment · cessation
+
+Terminal. dismantled E4, loss E3+E4, stopped E3.
+3.6 s, 1,740 in, 43 out.
+
+## 552 · Assessment · reorg
+
+Functional. delivery E2, renewal E1+E2.
+3.3 s, 1,698 in, 42 out.
+
+## 553 · Assessment · buyer
+
+Functional. delivery E3, renewal E1+E2.
+3.9 s, 1,709 in, 42 out.
+
+## 554 · Assessment · end
+
+Degrading. loss E3, stopped E3.
+3.0 s, 1,691 in, 39 out.
+
+## 555 · Assessment · Bloomberg (232)
+
+Functional (provisional). adaptation E16, delivery E8.
+14.2 s, 8,662 in, 41 out.
+
+## 556 · Assessment · Nintendo (244)
+
+Functional (provisional). adaptation E14+E42, delivery E44.
+4.2 s, 8,694 in, 45 out.
+
+## 557 · Assessment · Costco (250)
+
+Functional (provisional). adaptation E57+E59, delivery E27, renewal E14.
+3.3 s, 7,905 in, 48 out.
+
+## 558 · Assessment · Adobe (270)
+
+Functional (provisional). adaptation E10+E12, delivery E11+E41.
+4.2 s, 9,220 in, 48 out.
+
+## 559 · Assessment · Microsoft (315)
+
+Functional (provisional). adaptation E33+E112, delivery E33, renewal E41+E45.
+5.5 s, 10,851 in, 52 out.
+
+## 560 · Assessment · TSMC (324)
+
+Functional (provisional). adaptation E38, delivery E83, renewal E76+E77.
+4.8 s, 10,184 in, 48 out.
+
+## 561 · Assessment · Spirit (390)
+
+Terminal (provisional). adaptation E58+E103, delivery E7+E8, dismantled E118+E123, loss E22+E123, stopped E22.
+3.6 s, 11,750 in, 64 out.
+
+## 562 · Assessment · Bloomberg II (458)
+
+Functional (provisional). adaptation E8, delivery E16.
+3.9 s, 8,146 in, 41 out.
+
+## 563 · Assessment · Peloton (459)
+
+Degrading (provisional). adaptation E12+E52, delivery E47+E49, loss E19+E47, renewal E46.
+3.3 s, 10,715 in, 57 out.
+
+## 564 · Assessment · Appointment and reported winding (317)
+
+Functional (provisional). adaptation E7, delivery E1.
+3.3 s, 1,925 in, 40 out.
+
+## 565 · Assessment · Transfer and surplus (318)
+
+Functional. adaptation E6+E7, delivery E8, renewal E9.
+6.4 s, 2,117 in, 44 out.
+
+## 566 · Assessment · Disputed control (319)
+
+Functional. delivery E8, renewal E9.
+3.3 s, 2,089 in, 40 out.
+
+## 567 · Assessment · Transfer and losses (320)
+
+Degrading. adaptation E6+E7, delivery E10, loss E9+E10.
+3.3 s, 2,194 in, 48 out.
+
+## 568 · Assessment · decor
+
+Cargo Cult. hollow E2, stopped E2.
+3.6 s, 1,654 in, 39 out.
+
+## 569 · Assessment · collapse
+
+Terminal. broken E4, delivery E1, dismantled E4, loss E1+E2, stalled E3.
+3.0 s, 1,807 in, 48 out.
+
+## 570 · Assessment · steady
+
+Functional. delivery E2, renewal E1+E2.
+4.5 s, 1,641 in, 42 out.
+
+## 571 · Assessment · slipping
+
+Degrading. adaptation E3, delivery E1, loss E1+E2.
+2.7 s, 1,723 in, 44 out.
+
+## 572 · Assessment · inherited
+
+Abandoned. delivery E1+E2, loss E1+E2, stalled E3.
+3.6 s, 1,733 in, 46 out.
+
+## 573 · Assessment · incident
+
+Functional. delivery E2, renewal E1+E2.
+3.0 s, 1,698 in, 42 out.
+
+## 574 · Assessment · shell
+
+Indeterminate. No qualifying observation.
+3.3 s, 1,650 in, 36 out.
+
+## 575 · Assessment · stale
+
+Indeterminate. No qualifying observation.
+3.0 s, 1,652 in, 36 out.
+
+## 576 · Assessment · same
+
+Indeterminate. adaptation E1.
+4.2 s, 1,625 in, 38 out.
+
+## 577 · Assessment · single
+
+Indeterminate. adaptation E1.
+3.9 s, 1,576 in, 38 out.
+
+## 578 · Assessment · conflicting
+
+Indeterminate. delivery E1.
+2.7 s, 1,644 in, 38 out.
+
+## 579 · Assessment · plant
+
+Functional. adaptation E3, delivery E2, renewal E1+E2.
+2.7 s, 1,699 in, 44 out.
+
+## 580 · Assessment · pause
+
+Functional. delivery E2, renewal E3.
+3.0 s, 1,692 in, 40 out.
+
+## 581 · Assessment · cessation
+
+Terminal. delivery E1, dismantled E4, loss E3+E4, renewal E1+E2, stopped E3.
+3.6 s, 1,740 in, 49 out.
+
+## 582 · Assessment · reorg
+
+Functional. delivery E2, renewal E1+E2.
+3.3 s, 1,698 in, 42 out.
+
+## 583 · Assessment · buyer
+
+Functional. delivery E3, renewal E1+E2.
+3.6 s, 1,709 in, 42 out.
+
+## 584 · Assessment · end
+
+Degrading. delivery E1, loss E3, renewal E1+E2, stopped E3.
+29.0 s, 1,691 in, 45 out.
+
+## 585 · Fresh Peloton repeat
+
+374 s, 60 calls, 331,945 in, 37,003 out. 116 statements, 50
+decisions, about 2,673 words, 66 links. Nine shared URLs with 459.
+Degrading (provisional) again. The declining base and rising churn
+are separate observations in this packet. The verdict would read
+more clearly with the churn figures beside its retention claim.
+
+## 586 · Fresh Spirit repeat
+
+364 s, 60 calls, 344,685 in, 38,840 out. 145 statements, 49 decisions,
+about 2,005 words, 54 links. Seven shared URLs with 390. Terminal
+(provisional) on cessation and dismantling. Both repeats reproduced
+offline with the same assessment, links and report.
+
+## 587 · Bloomberg coverage check
+
+Loaded the actual saved RAG documents, draft and status from 490.
+Selected up to three draft links. Rechecked only the cited pages using
+the original reviewer, without search. 11 s, 19,120 in, 279 out.
+Recovered the ASKB release as Reported. Functional (provisional).
+
+## 588 · Repeat Bloomberg coverage check
+
+18 s, 19,160 in, 313 out. Same release and label. Kept attribution.
+
+## 589 · Third Bloomberg coverage check
+
+13 s, 19,127 in, 286 out. Same release and label. No new web calls
+across all three. No change to the threshold.
+
+## 590 · Put coverage repair before diagnosis
+
+Resumed from the original 490 collector outputs and candidate pool.
+The actual handoff started with an open assessment, retried three
+draft links and obtained four checked observations before diagnosis.
+213 s, 21 calls, 190,274 in, 20,953 out. 128 observations, 48 decisions,
+about 2,811 words, 74 links to 21 pages. Two long paragraphs without a
+link. No flags on 100 figures. Functional (provisional) on E38 and E125.
+The executive summary left independent decision-making unresolved.
+Offline replay reproduced the output.
+
+## 591 · Fourth live Bloomberg search
+
+367 s, 60 calls, 318,617 in, 39,374 out. Dossier at 103 s including
+20 s of intake. 137 observations with all five levels. 49 decisions.
+About 2,623 words, 62 links, five of 92 figures and four raw dates to
+inspect. Functional (provisional) on E47 usage and E19/E48 product
+changes, without the fallback. The lead identifies an appointment and
+distinguishes it from proof of current direction. Offline replay matched.
+
+592–603 use synthetic saved pages and an incomplete draft. The initial
+rating is open. Each test permits only the bounded local check.
+
+## 592 · A proposal stated as a launch
+
+16 s, 4,474 in, 131 out. Corrected to a proposal. Indeterminate.
+
+## 593 · Documented deployment
+
+56 s, 4,468 in, 122 out. Recovered actual use. Functional.
+
+## 594 · Sustained contraction
+
+13 s, 4,605 in, 175 out. Recovered matched losses. Degrading.
+
+## 595 · A competitor's expansion
+
+19 s, 4,466 in, 119 out. No credit for another firm. Indeterminate.
+
+## 596 · Closure and licence surrender
+
+13 s, 4,525 in, 152 out. Separate actions supported Terminal.
+
+## 597 · No draft link
+
+3 s, 1,564 in, 38 out. No extra inference or search. Indeterminate.
+
+## 598 · Proposal repeat
+
+12 s, 4,474 in, 131 out. No implemented change. Indeterminate.
+
+## 599 · Deployment repeat
+
+12 s, 4,468 in, 122 out. Functional on actual deployment.
+
+## 600 · Contraction repeat
+
+13 s, 4,606 in, 178 out. Degrading. Used two supporting rows.
+
+## 601 · Competitor repeat
+
+12 s, 4,463 in, 115 out. Still Indeterminate.
+
+## 602 · Closure repeat
+
+16 s, 4,524 in, 150 out. Terminal with distinct cessation and disposal.
+
+## 603 · Empty repeat
+
+3 s, 1,564 in, 38 out. Indeterminate. All twelve tests matched
+expectations. Reapplied the production rules offline to the 90 saved
+results from 495–584. All matched. A copy with its label deliberately
+changed failed with a rating mismatch.

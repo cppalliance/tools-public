@@ -88,7 +88,7 @@ end
 -- The model selects evidence IDs. The same observations must always
 -- produce the same rating, regardless of the writer or diagnostics.
 local function score(changes)
-  local t={delivery={},adaptation={},renewal={},loss={},stalled={},hollow={},broken={}}
+  local t={delivery={},adaptation={},renewal={},loss={},stalled={},hollow={},stopped={},dismantled={},broken={}}
   for k,v in pairs(changes) do t[k]=v end
   return lib.assess(t,var.levels)
 end
@@ -107,6 +107,19 @@ assert(score({loss={2},stalled={1}}).prognosis=="Abandoned")
 assert(score({stalled={1},broken={2}}).prognosis=="Indeterminate")
 assert(score({hollow={2},loss={1},stalled={3}}).prognosis=="Cargo Cult")
 assert(score({hollow={1},loss={1},broken={2}}).prognosis=="Terminal")
+assert(score({stopped={1},delivery={2},renewal={3}}).prognosis=="Degrading")
+assert(score({dismantled={1}}).prognosis=="Indeterminate")
+assert(score({stopped={1},dismantled={1}}).prognosis=="Degrading")
+assert(score({stopped={1},dismantled={2}}).prognosis=="Terminal")
+var.entity=var.identity.canonical_name
+var.assessment=limited
+local note=lib.assessment_note(var,store.read("status.md"))
+assert(note:find("Functional (provisional)",1,true))
+assert(note:find("E1 · **Established**",1,true))
+assert(note:find("E3 · **Reported**",1,true))
+assert(note:find("[$31.2 million]("..a..")",1,true))
+assert(not note:find("E4 ·",1,true))
+
 var.rating=limited
 
 local theory=require("/Great Founder Theory")
@@ -211,4 +224,87 @@ foreach ($mode in $modes) {
     if ($LASTEXITCODE -ne 0) { throw "Briefer check failed for $mode" }
     "$fixture`n`n$library`n`n$guides`n`n$theory" | & $Runvil - --offline --no-keyring --input $mode
     if ($LASTEXITCODE -ne 0) { throw "Evidence checks failed for $mode" }
+}
+
+# Replace only the model boundaries and run the actual Collect section.
+$handoff = @'
+---
+name: briefer-collection-boundary
+description: Run the real handoff with fixed research and no provider calls
+runvil: 0
+---
+
+# Handoff
+
+## Begin
+
+```lua
+var.as_of=sys.when
+var.entity="Delta"
+var.identity={canonical_name=var.entity,is_institution=args.text~="market"}
+var.plan={}
+```
+
+@@COLLECT@@
+
+## Research
+
+```lua
+local draft="## Service\n\nDelta [delivered 24 orders](https://example.org/orders)."
+store.write("draft.md",draft)
+store.write("status.md",(draft:gsub("Delta","**Established** Delta")))
+return "# Delta\n\n"..draft
+```
+
+## Theoretical Foundation
+
+```lua
+return "[]"
+```
+
+## Operating Evidence
+
+```lua
+assert(args.text~="market")
+local lib=require("/Analysis Tools")
+local t={delivery={1},adaptation={},renewal={},loss={},broken={},hollow={},stalled={},stopped={},dismantled={}}
+if args.text=="supported" then t.loss={1} end
+if #var.levels==2 then t.adaptation={2} end
+return json.encode((lib.assess(t,var.levels)))
+```
+
+## Coverage Check
+
+```lua
+assert(args.text=="repair" and #var.levels==1)
+local article="## Change\n\nDelta [installed a new press](https://example.org/press)."
+return json.encode({article=article,status=article:gsub("Delta","**Reported** Delta")})
+```
+
+## Analyze
+
+```lua
+local p=json.decode(store.read("evidence.json")).packet
+assert(p.id==var.packet_id)
+assert(not store.read("evidence-draft.md"):find("new press"))
+if args.text=="market" then
+  assert(not var.assessment)
+else
+  local a=json.decode(store.read("assessment.json"))
+  assert(a.packet_id==p.id and a.as_of==p.as_of)
+  if args.text=="repair" then
+    assert(#p.facts==2 and p.facts[2].status=="Reported")
+    assert(a.prognosis=="Functional" and a.reported and var.links.E2==p.facts[2].urls[1])
+    for _,file in ipairs({"status.md","dossier.md","assessment.md","evidence.md"}) do
+      assert(store.read(file):find("new press",1,true))
+    end
+  else assert(#p.facts==1 and a.prognosis=="Degrading") end
+end
+return "Collection boundary passed for "..args.text
+```
+'@
+$handoff = $handoff.Replace('@@COLLECT@@',(Get-BrieferSpan '## Collect' '## Evidence Levels'))
+foreach ($case in @('market','supported','repair')) {
+    "$handoff`n`n$library" | & $Runvil - --offline --no-keyring --input $case
+    if ($LASTEXITCODE -ne 0) { throw "Collection boundary failed for $case" }
 }

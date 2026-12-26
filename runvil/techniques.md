@@ -1603,3 +1603,54 @@ each. The actual E numbers sometimes differed. All were Functional.
 Use adverse and borderline controls as well. On a fixed rubric, an
 eligible operating record plus a disputed handoff can coexist. A
 missing second observation can still hide a real operating result.
+
+## Report stability and evidence stability separately
+
+On fixed input, 392–457 returned identical grades and provisional
+flags in all three passes for 22 of 22 packets. Fourteen also had
+identical support lists. Eight varied in at least one E selection.
+All 36 decisions on the twelve predefined fixtures matched the
+expected labels. Median elapsed 3.6 s for the isolated assessment.
+Do not infer from this that a fresh search returns identical facts.
+
+In 390 distinguish an institution that cannot restore its service
+from workers who lost their skills. Cessation plus dismantling can
+establish an operating end without inventing a loss of knowledge.
+
+## Test whether the service ended separately from why
+
+All three passes in 460–489 distinguished a completed shutdown with
+dismantling from cessation alone. A proposed sale, change of owners
+or a recovered interruption left functioning operations intact in
+the fixtures. Avoid inferring lost skills from a liquidation. Likewise
+a change in subscriptions measures net output. It does not identify
+gross customer departures, additions or the cause of a decline.
+
+## Distinguish a stable rubric from a stable search
+
+495–584 had unanimous labels and provisional flags within all 30
+fixed packets and identical supporting ID lists in 23. The 51 calls
+on 17 predefined examples matched expected labels. Median 3.6 s,
+369,252 input and 3,941 output tokens across 90 calls. The third
+fresh Bloomberg run still changed its rating. The crucial observation
+was already in the stored text. Inspect draft links lost during review
+before considering a new web search or weakening the standard.
+
+## Recover observations without a new search
+
+A long section check can miss a dated result buried in a cited page.
+When the operating evidence is insufficient, select at most three
+existing draft links for a fresh, URL-specific read. Accept only a
+newly checked claim through the same evidence levels and publication
+rules. Look for losses as well as positive changes. Do this once
+before diagnosis and refresh the packet ID so the rating, evidence
+and downstream interpretation all describe the same version.
+
+## Make uncertain outcomes testable
+
+The single local repair can move a case in either direction. In
+592–603 it admitted a supported deployment, sustained losses and a
+completed closure. It did not credit a proposal, a competitor or an
+empty draft. Keep the original level and linked observation in the
+inspection note. When two routes support the same outcome, prefer
+one that can stand without Reported inputs.
