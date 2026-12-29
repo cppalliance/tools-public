@@ -8,7 +8,7 @@ alwaysApply: true
 Write for a capable colleague on their first day with this part of the project. Start with their task: "I have ___, I want ___, and I came here to find out ___." Judge economy by the reader's total effort, including searches, experiments and mistakes.
 
 - **Start where readers arrive.** Assume ordinary professional skills. Supply the project knowledge missing from the reader's view, especially in a tooltip or search result.
-- **Lead with the answer.** Make the first sentence useful on its own. On a type, explain what one instance represents and why you'd want it. On a method, explain what calling it accomplishes and when to choose it over similar operations.
+- **Lead with the answer.** Make the first sentence useful on its own. On a type, explain what one instance represents and why you'd want it. On a method, explain what calling it accomplishes and when to choose it over similar operations. On a module, tool, or feature, state what problem it solves, when to reach for it, and when to pick something else.
 - **Explain consequences in everyday language.** Distinguish what readers must do from what happens automatically.
 - **Show the ordinary path first.** Say where unfamiliar inputs come from, how to recognize success and what to do with the result. Warn before a costly action. On failure, explain what may have changed and when retrying is safe.
 - **Stop when the reader can proceed.** Keep the fact that decides the next action here. Link to the fuller explanation where the concept belongs. Add a small, realistic example when it resolves a question faster than prose.
