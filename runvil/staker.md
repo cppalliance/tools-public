@@ -70,7 +70,7 @@ Do not add facts or instructions absent from the request.
 
 ```lua
 -- Load Stakeholder Battery, then record raw organization name and any caller guidance.
-messages:system(prose)
+context:system(prose)
 local lib = require("/Lib")
 local battery = require("/Stakeholder Battery")
 var.clusters = battery.clusters
@@ -87,7 +87,7 @@ lib.offer_stop("set_intake", "Record parsed guidance and organization name", {
   return "recorded"
 end)
 
-messages:user(args.text)
+context:user(args.text)
 models.loop(models.get("fast"))
 ```
 
@@ -107,7 +107,7 @@ Run 1 or 2 `web_search` queries to identify the exact organization:
   - `summary`: one neutral paragraph of 120 to 200 words using current figures as of {{sys.when}}. Cover founding year, founders, headquarters or parent body, legal or governance form, stated mission and primary output, and approximate scale (revenue, staff, membership, or user base). Use plain ASCII dashes ( - ) with spaces, zero evaluative adjectives, and no line breaks.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Today's date: {{sys.when}}\
@@ -146,7 +146,7 @@ lib.offer_stop("report_ambiguity", "Stop when multiple distinct organizations ma
     .. "\n\n" .. a.reason .. "\n\n" .. a.candidates
 end)
 
-messages:user(prose)
+context:user(prose)
 local out = models.loop(models.get("fast"))
 if type(out) == "string" then return out end
 ```
@@ -180,7 +180,7 @@ if var.guidance == "" then
   }
   jump("../Survey")
 end
-messages:system(prose)
+context:system(prose)
 local tlist = {}
 for i, item in ipairs(prompt.section("/Survey/Tracks", "list").items) do
   tlist[i] = string.format("%d. %s", i, item)
@@ -229,7 +229,7 @@ lib.offer_stop("set_plan", "Record sanitized survey, diagnostic, and writing pla
   return "planned"
 end)
 
-messages:user(prose)
+context:user(prose)
 models.loop()
 ```
 
@@ -338,7 +338,7 @@ Rules:
 - Cite only public HTTPS URLs seen in your tool results, then call `finish`.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Provisional Summary (from initial disambiguation - corroborate figures against primary sources):
@@ -388,7 +388,7 @@ lib.offer_stop("finish", "Complete this track once search floor and fact recordi
   end
 )
 
-messages:user(prose)
+context:user(prose)
 return models.loop()
 ```
 
@@ -476,7 +476,7 @@ Rules:
 Call `record_evidence` for each consolidated bullet in this category, then call `finish`.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Provisional Summary (from initial disambiguation - corroborate figures against primary sources):
@@ -518,7 +518,7 @@ lib.offer_stop("finish", "Finalize consolidated bullets for this category", nil,
   return json.encode({ bullets = bullets, urls = raw_urls })
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop()
 ```
 
@@ -546,7 +546,7 @@ Governance Forms:
 {{governance_guide}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Organization: **{{var.entity}}** ({{var.identity.domain}}) as of {{sys.when}}
@@ -567,7 +567,7 @@ lib.offer_stop("set_classification", "Record Blau-Scott type, governance form, a
   return json.encode(lib.clean_fields(a))
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -674,7 +674,7 @@ Rules:
 4. Apply **Mitchell, Agle and Wood** salience strictly in `record_stakeholder`: set `legitimacy` to `false` for external competitors and unseated pressure actors lacking formal standing within **{{var.entity}}**, and set `urgency` to `true` only when the actor's **own** claim is both time-sensitive and critical (generic sector pressure is not urgency). Ground `rationale` in `[E#]` bullets, then call `finish`.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 {{evidence_md}}
@@ -740,7 +740,7 @@ lib.offer_stop("finish", "Finalize stakeholder register once key actors are reco
   end
 )
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -784,7 +784,7 @@ Rules:
 4. Cite 1 to 5 observed public HTTPS URLs in `urls`, then call `record_profile` once to finish.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Stakeholder to profile and assess:
@@ -836,7 +836,7 @@ lib.offer_stop("record_profile", "Record verified profile and 6-dimension assess
   return json.encode({ profile = a, urls = checked })
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop()
 ```
 
@@ -951,7 +951,7 @@ Find **8 to 12** net-new domain-specific stakeholder rules via `propose_candidat
 - **Distinct & falsifiable:** Name the closest baked-in test in `nearest_core_id` and state the concrete evidentiary difference in `delta`. Phrase `gap` as `does not evaluate <whether|what|which|how ...>` naming an adjacent blind spot this rule leaves unmeasured (never restating what the rule itself tests) so another test's finding could fill it.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Organization Profile (header only - pre-Evidence firewall):
@@ -994,7 +994,7 @@ lib.offer_stop("finish_discovery", "Pass candidate pool to Gate", nil, function(
   return "done"
 end)
 
-messages:user(prose)
+context:user(prose)
 models.loop(models.get("strong"))
 
 local admitted = json.decode(call("Gate", { candidates = candidates }))
@@ -1053,7 +1053,7 @@ Apply these six filters to every candidate (drop any candidate that fails any fi
 Call `admit_diagnostic` once per winner (strongest first, up to **7**), then call `finish`.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Organization: {{var.entity}} ({{var.identity.domain}})
@@ -1087,7 +1087,7 @@ lib.offer_stop("finish", "Finalize admitted domain rules (0 to 7 winners)", nil,
   return json.encode(admitted)
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -1136,7 +1136,7 @@ Evaluate the single diagnostic test in the user message against the full dossier
 {{stakeholders_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 **{{item.name}}** on **{{var.entity}}** ({{item.cluster}}):
@@ -1176,7 +1176,7 @@ lib.offer_stop("flag_finding", "Flag structural finding backed by dossier IDs", 
   return true
 end)
 
-messages:user(prose)
+context:user(prose)
 local out = models.loop()
 if type(out) == "string" then return out end
 ```
@@ -1217,7 +1217,7 @@ Confidence Tiers:
 {{stakeholders_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Candidate Finding on **{{var.entity}}**:
@@ -1284,7 +1284,7 @@ lib.offer_stop("keep_finding", "Confirm surviving finding with benign_weight, co
   })
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -1429,7 +1429,7 @@ Rules:
 4. Once all material edges are recorded, call `finish_map` with concise, evidence-grounded prose paragraphs analyzing `coalitions`, `brokers`, `structural_holes`, and `fault_lines` (plain ASCII dashes, no URLs or internal IDs).
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Surviving Findings:
@@ -1493,7 +1493,7 @@ lib.offer_stop("finish_map", "Finalize prose topology map and edge index", {
   return json.encode(a)
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -1560,7 +1560,7 @@ Determine whether the structural dynamic in the user message is `improving` (gov
 {{evidence_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Measure trajectory on **{{var.entity}}** ({{var.identity.domain}}):
@@ -1597,7 +1597,7 @@ lib.offer_stop("set_direction", "Record observed trajectory (or unknown)", {
   })
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("fast"))
 ```
 
@@ -1646,7 +1646,7 @@ Rules:
 3. Call `finish_leads` once done.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Surviving Findings on **{{var.entity}}**:
@@ -1690,7 +1690,7 @@ lib.offer_stop("finish_leads", "Proceed to dark actor search and verification", 
   function() return "done" end
 )
 
-messages:user(prose)
+context:user(prose)
 models.loop(models.get("strong"))
 
 local reg_set = {}
@@ -1766,7 +1766,7 @@ Rules:
 - Cite 1 to 3 observed public HTTPS URLs per candidate, then call `finish`.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Incentive Lead:
@@ -1810,7 +1810,7 @@ lib.offer_stop("finish", "Finalize candidates for this incentive lead (0 is vali
   end
 )
 
-messages:user(prose)
+context:user(prose)
 return models.loop()
 ```
 
@@ -1855,7 +1855,7 @@ Existing Stakeholder Register:
 {{evidence_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Candidate Dark Stakeholder:
@@ -1923,7 +1923,7 @@ lib.offer_stop("keep_dark_actor", "Confirm surviving named dark stakeholder with
   })
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -1994,7 +1994,7 @@ Known Stakeholder Compound Archetypes (watch for these when supported):
 {{archetypes_guide}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Surviving Findings on **{{var.entity}}** (grouped by cluster):
@@ -2038,7 +2038,7 @@ lib.offer_stop("finish", "Pass proposed compounds to Challenge Compounds", nil,
   function() return "done" end
 )
 
-messages:user(prose)
+context:user(prose)
 models.loop(models.get("strong"))
 
 local survivors = #proposals > 0
@@ -2149,7 +2149,7 @@ Surviving Findings:
 {{findings_ref}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 {{overlap_block}}Proposed Compounds on **{{var.entity}}**:
@@ -2193,7 +2193,7 @@ lib.offer_stop("finish", "Finalize surviving compounds (0 kept is valid)", nil, 
   return json.encode(kept)
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 
@@ -2250,7 +2250,7 @@ Confidence Tiers:
 {{confidence_guide}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Organization: **{{var.entity}}** ({{var.identity.domain}})\
@@ -2341,7 +2341,7 @@ lib.offer_stop("set_synthesis", "Record the global stakeholder synthesis", {
   })
 end)
 
-messages:user(prose)
+context:user(prose)
 var.synthesis = json.decode(models.loop(models.get("strong")))
 ```
 
@@ -2398,7 +2398,7 @@ Relationship Edges:
 {{evidence_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Write the body sections of the stakeholder assessment on **{{var.entity}}** in exact order using these level-2 headings:
@@ -2408,9 +2408,8 @@ Write the body sections of the stakeholder assessment on **{{var.entity}}** in e
 ```lua
 -- Generate all body sections in one creative pass and assemble assessment.md.
 local lib = require("/Lib")
-messages:user(prose)
-models.loop(models.get("creative"))
-local drafted = (messages[#messages].content:match("^%s*(.-)%s*$"))
+context:user(prose)
+local drafted = (models.loop(models.get("creative")):match("^%s*(.-)%s*$"))
 
 local parts = {
   table.concat({
@@ -2495,7 +2494,7 @@ Two-Phase Workflow:
 {{evidence_dossier}}
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Current `assessment.md` (with line numbers):
@@ -2525,7 +2524,7 @@ lib.offer_stop("finish", "Complete review once all defects and lint checks pass"
   return cur
 end)
 
-messages:user(prose)
+context:user(prose)
 return models.loop(models.get("strong"))
 ```
 

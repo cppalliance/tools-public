@@ -56,8 +56,8 @@ Identify any requested action or scope. Preserve the subject’s name exactly as
 including any verbs that belong to the name.
 
 ```lua
-messages:system(prose)
-messages:user(args.text)
+context:system(prose)
+context:user(args.text)
 ```
 ````
 
@@ -400,7 +400,7 @@ when the value is empty.
 {{ args.text }}
 
 ```lua
-messages:user(prose)
+context:user(prose)
 ```
 ````
 

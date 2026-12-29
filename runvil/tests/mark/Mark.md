@@ -38,10 +38,10 @@ For unsupported, explain the gap. Keep going until the tool reports
 that nothing remains. Then end your turn. Do not rewrite the paragraph.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 local input={"Draft",args.draft,"Excerpts"}
 for i,s in ipairs(args.sources) do input[#input+1]=i.."\n"..s end
-messages:user(table.concat(input,"\n\n"))
+context:user(table.concat(input,"\n\n"))
 models.use(models.current(),{effort="low"})
 local marks=require("/Ledger").new(args.draft,args.sources)
 local function offer(name,description,quote,reason)

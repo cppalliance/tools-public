@@ -22,10 +22,10 @@ $theoryStages = @('Evaluate','Challenge','Synthesis','Verdict','Brief','Review')
 $levelStages = $theoryStages + @('Classify','Operating Evidence','Direction','Compounds','Challenge Compounds','Dark Influence','Verify Actors')
 foreach ($stage in $levelStages) {
     $section = [regex]::Match($prompt, "(?ms)^#{2,3} $stage\n.+?(?=^##)").Value
-    if (!$section.Contains('messages:system(prompt.section("/Evidence Levels"))')) {
+    if (!$section.Contains('context:system(prompt.section("/Evidence Levels"))')) {
         throw "Missing evidence levels in $stage"
     }
-    if ($stage -in $theoryStages -and !$section.Contains('messages:system(prompt.section("/Founder Lens"))')) {
+    if ($stage -in $theoryStages -and !$section.Contains('context:system(prompt.section("/Founder Lens"))')) {
         throw "Missing founder lens in $stage"
     }
 }

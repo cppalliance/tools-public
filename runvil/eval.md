@@ -145,7 +145,7 @@ Identify the two editions the caller means. If more than one pair
 fits, ask which revision to use.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 **Request**
@@ -153,7 +153,7 @@ messages:system(prose)
 {{ args.text }}
 
 ```lua
-messages:user(prose)
+context:user(prose)
 ```
 ````
 

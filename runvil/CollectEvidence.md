@@ -47,7 +47,7 @@ name is enough to proceed.
    resolve ambiguity, or supply missing information.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 **Subject** {{ args.subject }}
@@ -61,7 +61,7 @@ if args.guidance == "" then
   var.entity, var.guidance = args.subject, ""
   jump("../Disambiguate")
 end
-messages:user(prose)
+context:user(prose)
 local lib = require("/Lib")
 lib.offer_stop("set_indeterminate", "Ask the caller to identify the subject", nil,
   function() return "Which subject should I analyze?" end)
@@ -109,7 +109,7 @@ Ask for the detail that would settle it. If verification is unavailable,
 say so. Mention only verified candidates.
 
 ```lua
-messages:system(prose)
+context:system(prose)
 ```
 
 Subject: {{ var.entity }}
@@ -137,7 +137,7 @@ lib.offer_stop("report_ambiguity", "Explain why the subject could not be verifie
   message = "string",
 }, function(a) return a.message end)
 
-messages:user(prose)
+context:user(prose)
 local out = models.loop()
 if type(out) == "string" then return out end
 ```
@@ -166,7 +166,7 @@ if var.guidance == "" then
     writing_notes=empty}
   jump("../Research")
 end
-messages:system(prose)
+context:system(prose)
 tracks = prompt.section("/Research/Tracks", "list").items
 ```
 
@@ -201,7 +201,7 @@ lib.offer_stop("set_plan", "Route the caller's guidance", {
   end
   return true
 end)
-messages:user(prose)
+context:user(prose)
 models.loop()
 ```
 
