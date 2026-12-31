@@ -4,7 +4,7 @@ description: Organize, build and test a portable TypeScript single-page app serv
 
 # Rulebook: Serving a TypeScript SPA from Rust
 
-Start with [one user action](api-design-rulebook.md). From a tablet, a user opens a project on their desktop and clicks Save. The desktop checks permission and replaces the file. The tablet shows “Saved” for the revision the desktop confirmed. If the reply is lost, the user keeps editing while the client checks what happened.
+Start with [one user action](api-design-rulebook.md). From a tablet, a user opens a project on their desktop and clicks Save. The desktop checks permission and replaces the file. The tablet shows "Saved" for the revision the desktop confirmed. If the reply is lost, the user keeps editing while the client checks what happened.
 
 ## Non-negotiable rules
 
@@ -19,7 +19,7 @@ Start with [one user action](api-design-rulebook.md). From a tablet, a user open
 Keep `ui/` at the repository root. Start with one Rust crate in `src/`. When a feature needs an independently testable dependency boundary, use a [flat Cargo workspace](rust-crate-rulebook.md) with `members = ["crates/*"]` and a directory named for each package. Keep these roles whether they are modules or crates:
 
 - **Vocabulary** defines wire messages, identifiers and public errors. Keep it free of I/O.
-- **Services** implement capabilities such as storage. **Features** own operations and lasting state. Dependencies point toward services and vocabulary.
+- **Services** implement capabilities such as storage. **Features** own operations and lasting state. Dependencies flow strictly downward across tiers, and remain acyclic within a tier when peer edges are permitted.
 - **Server** builds `AppState` once, mounts routes, serves assets and manages sessions. Give each operation only the services it uses. A slow export must not lock out Save.
 - **Desktop shell**, when present, starts the window and supplies native capabilities. Its only application dependency is the server or its public facade. Keep native window and dialog libraries here.
 
@@ -29,7 +29,7 @@ HTTP and WebSocket handlers decode input and pass the authenticated identity, pr
 
 Use `ui/src/`, `ui/unit/` and `ui/test/`. If the UI has separate packages for reusable controls or framework code, put the app and those packages under one `ui/` npm workspace with one lockfile. The same layout then starts at `ui/app/`. Reusable packages never import the app.
 
-- Keep startup, document markup, the stylesheet entry and generated contracts at the source root. Put feature code in `src/<area>/`. A workspace's state, view and conflict dialog belong together. Keep state transitions independent of the DOM so tests can drive them directly.
+- Keep startup, document markup, the stylesheet entry and generated contracts at the source root (handwritten fixture-pinned contracts live in `src/transport/`). Put feature code in `src/<area>/`. A workspace's state, view and conflict dialog belong together. Keep state transitions independent of the DOM so tests can drive them directly.
 - `src/transport/` owns connections and wire decoding. Bind requests, caches and replay cursors to the selected server. Retire old subscriptions before switching. A late reply from one machine must never update another.
 - `src/shell/` owns device preferences, clipboard, notifications, local exports and all `@tauri-apps/*` imports. Check capability availability and handle refusal. Server operations must work without a display, native dialog or shared filesystem.
 - The server resolves project IDs and virtual paths. An attachment supplies an explicit snapshot from the client. Previewing a file, sharing it and granting a tool access are separate actions.
@@ -55,7 +55,7 @@ If the responsibility itself changes, update both sides of the boundary and thei
 
 ## 4. Make ownership discoverable and checkable
 
-- Put shared rules in the nearest common `AGENTS.md`. At the root of `crates/`, `ui/`, `src/`, `unit/` and `test/`, explain what belongs in a subdirectory, what stays at the root and where exceptions go.
+- Put shared rules in the nearest common `AGENTS.md`. At the root of each tree that splits into subdirectories (`crates/`, `ui/`, and the app's `src/`, `unit/` and `test/`), explain what belongs in a subdirectory, what stays at the root and where exceptions go; flat reusable UI packages carry one package-root `AGENTS.md`.
 - Give each crate and each source or test area an `AGENTS.md` with its name and one paragraph under 80 words: what it owns, what it leaves to others and the constraint a newcomer might miss. In each Rust crate root, document its role, allowed dependencies and guarantees under `//! ## Invariants`.
 - Mirror feature names across source and tests. Keep private fixtures with their tests. Put shared fixtures and genuinely cross-area scenarios at the relevant test root. Keep live diagnostics separate from automatic test discovery.
 - Assign parallel workers disjoint areas including their tests. Reserve each shared file for one writer, especially startup, HTML, CSS and test helpers. Assign wire changes, generated types and decoders together.
@@ -66,7 +66,7 @@ If the responsibility itself changes, update both sides of the boundary and thei
 - Generate TypeScript declarations from Rust or test both implementations against shared wire fixtures. Fail CI on drift. Validate incoming data at runtime before dispatch and handle message variants exhaustively.
 - Translate typed operation errors into stable public codes and HTTP statuses or socket events. Keep credentials, private paths and internal diagnostics out of replies. Redact logs too.
 - Build the SPA from `build.rs` when embedding it. Declare sources, workspace packages, manifests, lockfiles and build configuration with `cargo::rerun-if-changed`. Keep tests outside the watched sources. Gate the build if the server also ships without the UI.
-- Stamp asset names at build time. Serve `index.html` only for known UI routes. Missing scripts and unknown API paths return 404. Use `Cache-Control: no-store` for reused local filenames and `immutable` only for content-hashed assets.
+- Stamp asset names at build time. Serve `index.html` only for known UI routes. Missing scripts and unknown API paths return 404. Use `Cache-Control: no-store` for reused local filenames and **immutable** only for content-hashed assets.
 
 ## 6. Compose routes by policy
 
@@ -94,7 +94,7 @@ Router::new()
 - Decode URL parameters once. axum's `Path` already does this. Apply the same checks to socket input. Resolve virtual paths under an authorized root, rejecting absolute filesystem paths and parent traversal. Check containment by component, including the existing parent of a new file. If directories can change during access, use operations anchored to an open directory that prevent alias escapes. Apply the same policy to development assets.
 - Share one atomic replacement helper. Create a unique, owner-only temporary file beside the destination, write the contents, call `sync_data()` and atomically replace the destination. Clean up failed writes and only confirmed orphans. If promising survival across power loss, also meet the platform's directory durability requirements.
 - Check the expected revision and replace under one write authority. A rename alone cannot prevent two writers from accepting the same revision. A safe retry reuses the original precondition. On conflict, show both versions.
-- Distinguish “Queued”, “Saving” and “Saved”. After a lost reply, keep local edits and query the receipt or reopen a separate copy. Matching contents establish what is stored, not which request wrote it. Leave an uncertain outcome unconfirmed. Never mark later edits saved by an earlier reply.
+- Distinguish "Queued", "Saving" and "Saved". After a lost reply, keep local edits and query the receipt or reopen a separate copy. Matching contents establish what is stored, not which request wrote it. Leave an uncertain outcome unconfirmed. Never mark later edits saved by an earlier reply.
 
 ## 8. Decide what survives disconnect
 
