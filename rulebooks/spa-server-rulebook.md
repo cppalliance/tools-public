@@ -27,13 +27,13 @@ HTTP and WebSocket handlers decode input and pass the authenticated identity, pr
 
 ## 2. Group the client by feature
 
-Use `ui/src/`, `ui/unit/` and `ui/test/`. If the UI has separate packages for reusable controls or framework code, put the app and those packages under one `ui/` npm workspace with one lockfile. The same layout then starts at `ui/app/`. Reusable packages never import the app.
+Keep directory nesting shallow: use `ui/src/`, `ui/unit/` and `ui/test/`, with entry points `ui/src/index.html`, `ui/src/app.ts` and `ui/src/app.css` right at `ui/src/`. Even when the UI uses sibling reusable packages such as `ui/look/` or `ui/platform/`, make `ui/` itself the root workspace package (`workspaces: ["look", "platform"]`) with one lockfile so the application's own `src/`, `unit/` and `test/` stay directly under `ui/` rather than adding an extra `ui/app/` nesting level. Reusable packages never import the app.
 
-- Keep startup, document markup, the stylesheet entry and generated contracts at the source root (handwritten fixture-pinned contracts live in `src/transport/`). Put feature code in `src/<area>/`. A workspace's state, view and conflict dialog belong together. Keep state transitions independent of the DOM so tests can drive them directly.
+- Keep startup, document markup, the stylesheet entry and generated contracts at `ui/src/` (handwritten fixture-pinned contracts live in `src/transport/`). Put feature code in `src/<area>/`. A workspace's state, view and conflict dialog belong together. Keep state transitions independent of the DOM so tests can drive them directly.
 - `src/transport/` owns connections and wire decoding. Bind requests, caches and replay cursors to the selected server. Retire old subscriptions before switching. A late reply from one machine must never update another.
 - `src/shell/` owns device preferences, clipboard, notifications, local exports and all `@tauri-apps/*` imports. Check capability availability and handle refusal. Server operations must work without a display, native dialog or shared filesystem.
 - The server resolves project IDs and virtual paths. An attachment supplies an explicit snapshot from the client. Previewing a file, sharing it and granting a tool access are separate actions.
-- Prefer one `app.css` with an explicit layer order such as `@layer reset, theme, shell, chat;` and shared custom properties. If packages or lazy panels own styles, bundle them at build time and test that first use loads the right styles in the right order. Follow the [HTML and CSS rulebook](html-css-rulebook.md).
+- **Colocate styles by feature, bundle through `src/app.css`.** Place each area's or component's CSS file beside its owning TypeScript modules in `src/<area>/` (and reusable package sheets in their package). **TypeScript imports TypeScript; `src/app.css` imports CSS.** Never import CSS files from TypeScript; keeping styles out of the module graph avoids `css.d.ts` shims, JS-import-order cascade drift and dead code-split CSS chunks. Instead, `src/app.css` owns cascade order via explicit `@layer` declarations (such as `@layer reset, theme, shell, chat;` or `@layer vendor, components;` below unlayered feature sheets), defines or imports resets and tokens, and uses `@import` to load reusable sheets and each `src/<area>/*.css` file. Bundle `src/app.ts` and `src/app.css` as separate bundler entry points into a single served stylesheet, and verify in CI that every CSS file in the UI tree is imported by `src/app.css` so orphan stylesheets fail the build. Follow the [HTML and CSS rulebook](html-css-rulebook.md).
 
 ## 3. Decide what belongs in one file
 
@@ -55,7 +55,7 @@ If the responsibility itself changes, update both sides of the boundary and thei
 
 ## 4. Make ownership discoverable and checkable
 
-- Put shared rules in the nearest common `AGENTS.md`. At the root of each tree that splits into subdirectories (`crates/`, `ui/`, and the app's `src/`, `unit/` and `test/`), explain what belongs in a subdirectory, what stays at the root and where exceptions go; flat reusable UI packages carry one package-root `AGENTS.md`.
+- Put shared rules in the nearest common `AGENTS.md`, keeping every `AGENTS.md` stale-proof (no concrete filenames, symbol lists, counts or dependency inventories). At the root of each tree that splits into subdirectories (`crates/`, `ui/`, `ui/src/`, `ui/unit/` and `ui/test/`), open with `# <Family>` and one summary paragraph under 80 words explaining what belongs in a subdirectory, what stays at the root and where exceptions go; each flat reusable package such as `ui/look/` keeps one package-root `AGENTS.md`, while shared `fixtures/` and `helpers/` folders at a test root need none.
 - Give each crate and each source or test area an `AGENTS.md` with its name and one paragraph under 80 words: what it owns, what it leaves to others and the constraint a newcomer might miss. In each Rust crate root, document its role, allowed dependencies and guarantees under `//! ## Invariants`.
 - Mirror feature names across source and tests. Keep private fixtures with their tests. Put shared fixtures and genuinely cross-area scenarios at the relevant test root. Keep live diagnostics separate from automatic test discovery.
 - Assign parallel workers disjoint areas including their tests. Reserve each shared file for one writer, especially startup, HTML, CSS and test helpers. Assign wire changes, generated types and decoders together.
@@ -66,7 +66,7 @@ If the responsibility itself changes, update both sides of the boundary and thei
 - Generate TypeScript declarations from Rust or test both implementations against shared wire fixtures. Fail CI on drift. Validate incoming data at runtime before dispatch and handle message variants exhaustively.
 - Translate typed operation errors into stable public codes and HTTP statuses or socket events. Keep credentials, private paths and internal diagnostics out of replies. Redact logs too.
 - Build the SPA from `build.rs` when embedding it. Declare sources, workspace packages, manifests, lockfiles and build configuration with `cargo::rerun-if-changed`. Keep tests outside the watched sources. Gate the build if the server also ships without the UI.
-- Stamp asset names at build time. Serve `index.html` only for known UI routes. Missing scripts and unknown API paths return 404. Use `Cache-Control: no-store` for reused local filenames and **immutable** only for content-hashed assets.
+- Stamp hashed asset names at build time when serving content-hashed bundles or chunks. Serve `index.html` only for known UI routes. Missing scripts and unknown API paths return 404. Use `Cache-Control: no-store` or `Cache-Control: no-cache` for reused local filenames, and **immutable** only for content-hashed assets.
 
 ## 6. Compose routes by policy
 
