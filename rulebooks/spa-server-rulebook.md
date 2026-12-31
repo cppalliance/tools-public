@@ -1,37 +1,76 @@
 ---
-description: Organize, build and test one Rust crate that serves an embedded TypeScript SPA with axum.
+description: Organize, build and test a portable TypeScript single-page app served by Rust and axum, from one crate to a workspace.
 ---
 
-# Rulebook: Serving a Single-Page App from One Rust Crate
+# Rulebook: Serving a TypeScript SPA from Rust
 
-Start with [one browser action](api-design-rulebook.md). A user clicks Save. Whether the browser sends `PUT /api/workspace/{name}` or a WebSocket command, it should show “Saved” only after the new contents replace the old file.
+Start with [one user action](api-design-rulebook.md). From a tablet, a user opens a project on their desktop and clicks Save. The desktop checks permission and replaces the file. The tablet shows “Saved” for the revision the desktop confirmed. If the reply is lost, the user keeps editing while the client checks what happened.
 
-## 1. Organize the source by feature
+## Non-negotiable rules
 
-The workspace feature can start in `src/workspace.rs`. When HTTP and storage details obscure the operations, split the file while keeping entry points such as `workspace::save`. For example:
+- The server owns work and authority. The client owns interaction with the user's device. Keep that boundary even when both run in one process.
+- Give each decision one owner. Size files by responsibility, never by line count.
+- Validate input at every boundary. Authorize the operation wherever it can be called.
+- Distinguish sending, acceptance and completion. A disconnect proves only that delivery stopped.
+- Enforce structure in CI. Review whether the code actually keeps the promises its headers make.
 
-```text
-src/
-  main.rs            Load configuration and report startup errors.
-  app.rs             Build shared services and assemble the router.
-  serve.rs           Run the listener, background tasks and shutdown.
-  assets.rs          Serve the SPA and its assets.
-  protocol.rs        Define browser messages, error codes and conversions.
-  session.rs         Register stream routes and run the WebSocket loop.
-  workspace/
-    mod.rs           Authorize and run Save and Export.
-    routes.rs        Register workspace URLs and handle HTTP requests.
-    store.rs         Read and replace workspace files.
+## 1. Put the client beside the server
+
+Keep `ui/` at the repository root. Start with one Rust crate in `src/`. When a feature needs an independently testable dependency boundary, use a [flat Cargo workspace](rust-crate-rulebook.md) with `members = ["crates/*"]` and a directory named for each package. Keep these roles whether they are modules or crates:
+
+- **Vocabulary** defines wire messages, identifiers and public errors. Keep it free of I/O.
+- **Services** implement capabilities such as storage. **Features** own operations and lasting state. Dependencies point toward services and vocabulary.
+- **Server** builds `AppState` once, mounts routes, serves assets and manages sessions. Give each operation only the services it uses. A slow export must not lock out Save.
+- **Desktop shell**, when present, starts the window and supplies native capabilities. Its only application dependency is the server or its public facade. Keep native window and dialog libraries here.
+
+HTTP and WebSocket handlers decode input and pass the authenticated identity, project, expected revision and contents to the same `workspace::save`. That operation checks permission, calls the store and publishes the committed change once. Keep axum types and response formatting outside it.
+
+## 2. Group the client by feature
+
+Use `ui/src/`, `ui/unit/` and `ui/test/`. If the UI has separate packages for reusable controls or framework code, put the app and those packages under one `ui/` npm workspace with one lockfile. The same layout then starts at `ui/app/`. Reusable packages never import the app.
+
+- Keep startup, document markup, the stylesheet entry and generated contracts at the source root. Put feature code in `src/<area>/`. A workspace's state, view and conflict dialog belong together. Keep state transitions independent of the DOM so tests can drive them directly.
+- `src/transport/` owns connections and wire decoding. Bind requests, caches and replay cursors to the selected server. Retire old subscriptions before switching. A late reply from one machine must never update another.
+- `src/shell/` owns device preferences, clipboard, notifications, local exports and all `@tauri-apps/*` imports. Check capability availability and handle refusal. Server operations must work without a display, native dialog or shared filesystem.
+- The server resolves project IDs and virtual paths. An attachment supplies an explicit snapshot from the client. Previewing a file, sharing it and granting a tool access are separate actions.
+- Prefer one `app.css` with an explicit layer order such as `@layer reset, theme, shell, chat;` and shared custom properties. If packages or lazy panels own styles, bundle them at build time and test that first use loads the right styles in the right order. Follow the [HTML and CSS rulebook](html-css-rulebook.md).
+
+## 3. Decide what belongs in one file
+
+Every handwritten [TypeScript](typescript-rulebook.md) file starts with two lines. Name the decision the file owns and the neighbor that owns the nearest tempting addition.
+
+```ts
+// Scope: Track submitted and confirmed revisions for one open document.
+// Excludes: The conflict dialog owns focus and keyboard handling. Transport owns reconnects.
 ```
 
-- Build `AppState` once in `app.rs`. Give each operation the services it uses. Keep independent services off the same lock so a slow export can't block chat.
-- Have the HTTP handler and socket loop decode and validate the name and contents. Both pass them to `workspace::save` with the user identity from the authenticated request or session, then translate the result into a reply.
-- Check permission inside `workspace::save` before calling the store. Keep axum and WebSocket types out of the operation so every caller gets the same checks, including tests that call it directly.
-- Keep lasting state with the feature. For example, if users can edit earlier chat turns, store each turn's `parent_id` and the active branch's last message in the chat store. Reconnecting can then restore the selected conversation.
+Read the header before editing. If the change crosses it, look for the existing owner first. Apply these tests:
 
-## 2. Compose routes by policy
+1. **Keep one state machine together.** If two files must write the same private fields in a particular order, put those transitions under one owner. Give callers operations and snapshots.
+2. **Split on a second responsibility.** A dialog with its own focus cycle or a request with its own cancellation and recovery rules earns a file, even with one caller.
+3. **Keep wiring separate from policy.** Coordinators construct children and route events. Children decide how to parse, render or act. A file picker should not start managing model selection just because both appear in the composer.
+4. **Keep private helpers private.** Extract a shared primitive when real callers need the same behavior to change together. Place it with the concept it serves. Avoid catch-all utility directories and re-export barrels.
 
-Each feature registers its own paths and handlers. In `src/workspace/routes.rs`, have `ordinary()` register `put(save)` at `/workspace/{name}` and `slow()` register `get(export)` at `/workspace/{name}/export`. Each group returns a `Router<AppState>` that still needs its state. In `app.rs`, combine the routers, mount the API once and supply the state:
+If the responsibility itself changes, update both sides of the boundary and their tests. Never widen a header to excuse unrelated code, split a coherent file to meet a quota or pack statements onto one line.
+
+## 4. Make ownership discoverable and checkable
+
+- Put shared rules in the nearest common `AGENTS.md`. At the root of `crates/`, `ui/`, `src/`, `unit/` and `test/`, explain what belongs in a subdirectory, what stays at the root and where exceptions go.
+- Give each crate and each source or test area an `AGENTS.md` with its name and one paragraph under 80 words: what it owns, what it leaves to others and the constraint a newcomer might miss. In each Rust crate root, document its role, allowed dependencies and guarantees under `//! ## Invariants`.
+- Mirror feature names across source and tests. Keep private fixtures with their tests. Put shared fixtures and genuinely cross-area scenarios at the relevant test root. Keep live diagnostics separate from automatic test discovery.
+- Assign parallel workers disjoint areas including their tests. Reserve each shared file for one writer, especially startup, HTML, CSS and test helpers. Assign wire changes, generated types and decoders together.
+- Check crate dependencies, including build, test and target-specific edges, with a structural test such as `cargo test -p build-xtask`. Check native imports, including dynamic imports, scope headers and local guidance in CI. Demonstrate that a forbidden edge fails. Review actual state writes and callers against the declarations.
+
+## 5. Ship the protocol and assets together
+
+- Generate TypeScript declarations from Rust or test both implementations against shared wire fixtures. Fail CI on drift. Validate incoming data at runtime before dispatch and handle message variants exhaustively.
+- Translate typed operation errors into stable public codes and HTTP statuses or socket events. Keep credentials, private paths and internal diagnostics out of replies. Redact logs too.
+- Build the SPA from `build.rs` when embedding it. Declare sources, workspace packages, manifests, lockfiles and build configuration with `cargo::rerun-if-changed`. Keep tests outside the watched sources. Gate the build if the server also ships without the UI.
+- Stamp asset names at build time. Serve `index.html` only for known UI routes. Missing scripts and unknown API paths return 404. Use `Cache-Control: no-store` for reused local filenames and `immutable` only for content-hashed assets.
+
+## 6. Compose routes by policy
+
+In axum, a layer applies to routes already registered. Give Save and Export separate deadlines before merging their routers. Apply browser checks after merging so they also cover the socket upgrade.
 
 ```rust
 let api = workspace::routes::ordinary()
@@ -46,76 +85,44 @@ Router::new()
     .with_state(state)
 ```
 
-- axum applies a layer to routes already registered. Apply each group's `TimeoutLayer` before merging, for example 30 seconds for Save and five minutes for Export. Give WebSocket upgrades and the first server-sent event (SSE) their own deadlines so the streams can stay open.
-- If callers can request a timeout through a header or `timeout_ms`, use one extractor to cap it at the route's limit.
-- Apply `browser_checks` after merging so every API route is covered. Other browser tabs can reach localhost. Check the requested host against the configured hosts and reject `Sec-Fetch-Site: cross-site`.
-- Require `application/json` on methods that accept JSON bodies. Before every browser WebSocket upgrade, require an explicitly allowed `Origin` even when the browser omits fetch metadata.
-- Use the authentication library's password verifier. Comparing password strings directly can reveal information through timing.
+- Bind local apps to loopback. Other browser tabs can still reach them. Check `Host` against configured authorities, reject `Sec-Fetch-Site: cross-site` and require an allowed `Origin` on every browser WebSocket upgrade, even when fetch metadata is missing.
+- Require `application/json` for JSON bodies. Bound body and frame sizes before decoding. Authenticate the caller before exposing state or accepting commands. Browser checks do not establish identity. Use the authentication library's password verifier.
+- Cap caller-supplied timeouts at the route limit. Give the handshake and first stream event their own deadlines so a short request timeout cannot cut off a healthy stream.
 
-## 3. Protect user files and make failed saves recoverable
+## 7. Make Save recoverable
 
-- Decode URL parameters once. axum's `Path` already does this. Apply the same name checks to the decoded value and to names supplied directly over the socket.
-- Reject absolute paths and `..` components. Canonicalize the root and target and check containment by path component. For a new file, check its existing parent. Apply the same restrictions to assets served from disk in development.
-- Share one atomic replacement helper across workspace and settings saves. Create a unique, owner-only temporary file beside the destination, write all the contents, call `sync_data()`, then rename it over the destination. A crash during the write leaves the original intact.
-- On failure before replacement, remove the temporary file. The user can reopen the previous version and retry after correcting the cause. At startup, remove only confirmed orphans from this helper.
-- After a lost reply, keep the user's edits and reopen a separate copy. If it matches the submitted contents, mark that version saved. Otherwise leave the result unconfirmed. The first write may still be running or someone else may have edited the file.
-- For automatic retries, send the same expected revision with both attempts. Check the revision and replace the file in one atomic operation so only one attempt can advance the revision. On a conflict, show the user both versions to reconcile.
+- Decode URL parameters once. axum's `Path` already does this. Apply the same checks to socket input. Resolve virtual paths under an authorized root, rejecting absolute filesystem paths and parent traversal. Check containment by component, including the existing parent of a new file. If directories can change during access, use operations anchored to an open directory that prevent alias escapes. Apply the same policy to development assets.
+- Share one atomic replacement helper. Create a unique, owner-only temporary file beside the destination, write the contents, call `sync_data()` and atomically replace the destination. Clean up failed writes and only confirmed orphans. If promising survival across power loss, also meet the platform's directory durability requirements.
+- Check the expected revision and replace under one write authority. A rename alone cannot prevent two writers from accepting the same revision. A safe retry reuses the original precondition. On conflict, show both versions.
+- Distinguish “Queued”, “Saving” and “Saved”. After a lost reply, keep local edits and query the receipt or reopen a separate copy. Matching contents establish what is stored, not which request wrote it. Leave an uncertain outcome unconfirmed. Never mark later edits saved by an earlier reply.
 
-## 4. Ship the protocol and SPA together
+## 8. Decide what survives disconnect
 
-- Return typed errors from operations. Map them to stable public codes and HTTP statuses or socket replies in the transport layer. Log internal details on the server and redact 5xx responses. Send notifications from the operation so formatting a reply twice can't send them twice.
-- Generate TypeScript messages, error tables and any translation templates from the Rust protocol types. Run a `generate-types` binary in CI and fail on a diff so a Rust change can't silently leave the UI behind.
-- Run the frontend build from `build.rs`. Declare source files, manifests, lockfiles and build configuration with `cargo:rerun-if-changed`. Gate the build with a Cargo feature if the crate also ships without the UI.
-- Make asset substitutions at build time and embed the result with `rust-embed`. Share one `index.html` handler across explicit UI routes. A missing script or unknown API path should return 404 instead of HTML.
-- For a local windowed SPA that reuses filenames across builds, send `Cache-Control: no-store`. Otherwise an old script can talk to a newly installed server.
+Give each operation an ID and an owner at admission. A socket can serve both kinds of work:
 
-## 5. Bound background work, reconnects and shutdown
+- **Connection-owned:** A folder search serves the current picker. Cancel it on dismissal or disconnect. Propagate cancellation through every pending wait, including upstream reads. A late result cannot populate a new picker.
+- **Server-owned:** An admitted export or chat turn belongs to the server. Disconnect drops the subscription. Reattach by job ID and replay from the last committed cursor. Stop targets that exact job, subject to authorization. Stopping cannot undo effects already performed.
 
-- Set explicit deadlines on outbound gateway calls. Bound each readiness probe to finish before its caller times out. Keep liveness checks local so an upstream outage doesn't make a healthy process look dead.
-- Model connection states with one enum. Reject duplicate connections and update UI totals in the same transition function so counts stay in sync.
-- Reconnect with jittered exponential backoff. Cap each delay and stop when the total delay budget runs out. Reset only on useful work, such as a delivered token or successful completion. A gateway can accept connections and immediately drop them.
-- If inference or downloads delay requests, isolate them on bounded workers. For model downloads, verify a pinned digest before reusing or caching the file by digest.
-- Signal all background tasks with a shared `CancellationToken`. Drain pending work and wait for tasks to finish up to a shutdown deadline. If batching writes per profile, distinguish “Queued” from “Saved” until replacement succeeds.
-- If the UI can stop the server, require an explicit configuration switch and authorize the operation. Use the same shutdown path as a process signal.
+Keep provisional previews and progress out of durable cursors. Restore subscriptions before replay and catch up before accepting a decision. Match it to the exact outstanding request and consume it once. Reconnecting must never resubmit work, repeat a decision or restore an expired grant.
 
-## 6. Publish updates without waiting for slow clients
+For server-sent events (SSE), wait for the first upstream event before returning success. An initial failure gets an HTTP error. Forward the first event, then report later failures as typed events. Use axum's SSE encoder. Record one terminal outcome per stream, separate from the job's outcome.
 
-- Give each subscriber a bounded queue. Send to the network outside the broadcast loop and release shared locks before waiting. When pruning closed subscriptions, remove just those registrations so concurrent signups survive.
-- Handle `RecvError::Lagged` on every receiver. Fetch a fresh snapshot for replaceable state. For an ordered stream, report the gap and stop rather than silently losing tokens.
-- When menu or catalog snapshots are expensive to push, send a change notice and let the browser fetch the latest snapshot. If batching bursts, cap both the wait and the buffer per subscriber.
-- Have producers increment atomic progress counters. Use one fixed-rate sampler to publish updates so the message rate stays predictable even during a fast download.
-- Stop preparing UI events and UI-only heartbeats when the last listener leaves. Keep operational checks running independently.
+Leave provider parsing to the provider adapter. If implementing an OpenAI-compatible adapter, assemble complete SSE events before parsing JSON. Reads can split UTF-8 or contain several events. Accept both `reasoning_content` and `reasoning`. Ignore empty deltas. End reasoning on the first nonempty answer or tool call. Assemble calls by choice and call index, retain IDs, join name fragments without duplicating repeated full names, and accumulate arguments separately. Flush pending calls on `[DONE]`.
 
-## 7. Own each stream from the first event to disconnect
+## 9. Bound waits, queues and shutdown
 
-- Track requests by a unique ID on each WebSocket. Use a sequence or UUID because timestamps can collide. A cancel frame stops only the named request. A disconnect stops every request on that socket.
-- Use a drop guard to cancel upstream work. At every pipeline stage, wait for relay closure alongside the work so a dropped consumer stops a pending request promptly. If using heartbeats, count missed replies and end the session when the reader, writer or heartbeat task fails.
-- Wait for the first upstream event before sending an SSE success response. Return an HTTP error for an initial failure. On success, forward that first event. Report later failures as typed error events so the browser can distinguish them from generated text.
-- Use axum's SSE encoder for framing. When protocols share a relay loop, implement it once as a Rust `Stream` with callbacks for session-specific work. Move through `Running`, `SendingDone` and `Done` so the completion marker goes out once before close.
-- Record one terminal outcome per stream: `Completed`, `Error` or `ClientDisconnected`. Record a disconnect in `Drop` only for an unfinished response. Measure time to first token and gaps between tokens using token events only.
+- Set deadlines on outbound calls and readiness probes. Keep liveness checks local. Isolate blocking work on bounded workers so Stop remains responsive.
+- Give each subscriber a bounded queue. Release locks before network writes. On lag, replace stale state with a snapshot. For ordered events, replay the gap or report it and stop delivery. A slow window must not stall another.
+- Sample progress at a fixed rate. For expensive catalogs, send a change notice and fetch the latest snapshot on demand. Stop UI-only work when the last subscriber leaves.
+- Reconnect with jittered exponential backoff, a maximum delay and a total budget. Reset on useful progress, not a handshake or repeated replay. After exhaustion, offer explicit reconnect.
+- On shutdown, stop admission, signal cancellation and drain tasks and pending writes to a deadline. Report unconfirmed saves. If clients can request shutdown, require explicit configuration and authorization and use the same path as process shutdown.
 
-## 8. Decode OpenAI-compatible chat streams
+## 10. Verify the promises where they can fail
 
-- Assemble complete SSE events before parsing JSON. A network read can split a UTF-8 character or contain several events.
-- Accept `delta.reasoning_content` and `delta.reasoning`. Ignore empty text fragments before changing state. A role announcement with `content: ""` can arrive during reasoning.
-- Close an open reasoning block on the first nonempty content fragment or the first tool call. A model can call a tool without producing any intervening text.
-- Track each call by index within its choice and retain its ID across fragments. Append function name fragments, but keep one copy when a provider repeats the full name.
-- Accumulate arguments separately for each call. Use `"{}"` for an empty argument string and flush pending calls on `[DONE]`.
+- **Operation tests:** Deny Save, fail replacement and drop a successful reply separately. Reopen the file each time. Race two saves from the same revision and assert one replacement.
+- **Listener tests:** Start the real router on port 0 with temporary roots. Exercise HTTP and a typed socket client. Check browser policy, path containment, media types, deadlines and missing assets. Run the same asset cases against disk and embedded builds in CI.
+- **Client tests:** In `unit/<area>/`, drive state, decoders and retry clocks in memory without building Rust. In `test/<area>/`, exercise the built app. Use a real webview for focus, layout and native behavior. Serialize runs that compete for OS focus. Keep fixtures and test switches out of production.
+- **Recovery tests:** Disconnect during a search and a server-owned job. Check cancellation of the first and reattachment to the second without duplicate effects. Cancel one of two jobs, stall one subscriber and simulate a connection that never delivers useful work.
+- **Stream tests:** Feed identical bytes whole and split inside UTF-8, event boundaries and tool arguments. Check initial failure, midstream failure, completion and disconnect. Assert identical decoded events across splits and one terminal outcome per stream.
 
-## 9. Test operations and the running server
-
-- Test operations in the crate with mocked services. Deny permission and force a replacement failure in separate tests. Reopen the file after each and verify the old contents survive. Drop a successful reply and verify the new contents survive. If Save retries automatically, race two attempts from one revision and assert one replacement.
-- Share a `TestApp::spawn()` fixture that starts the real router on port 0 with temporary roots and controllable services. Save through HTTP and a typed WebSocket client. Let Export run past Save's deadline while the progress feed stays open.
-- Exercise cross-site rejection, JSON media types, WebSocket origins and path containment through the router. In CI, run the same asset cases against disk and embedded files. The `debug-embed` feature of `rust-embed` lets a debug test exercise embedded assets.
-- Feed the decoder the same input whole and split at random byte offsets, including inside UTF-8 characters. Assert identical events for both reasoning fields, empty deltas, direct tool calls, fragmented and repeated names, empty arguments and a trailing call.
-- Exercise initial and midstream errors, completion and disconnect. Check the HTTP status or typed event and exactly one terminal outcome. Cancel one chat on a shared socket and verify its upstream work stops while the other chat continues.
-- Simulate a gateway that connects but delivers nothing. Check that delays grow until the budget runs out and useful work resets them. Force one subscriber to lag and verify the others keep receiving updates.
-
-## 10. Keep the crate maintainable as it grows
-
-- Enforce a size limit for handwritten source files in CI. Cap each oversized file at its current size and lower that exception as you split it. Apply the limit to new files too, so extracting handlers can't just move the problem into `application.rs`.
-- Share a mechanism when its copies must change together. If status, menu and catalog subscriptions repeat the same logic, extract a typed publisher. Give periodic jobs a common scheduler when they repeat the same timing and shutdown loop.
-- Return configuration errors to `main.rs` with the setting that failed. If startup is slow, time each initialization phase separately.
-- Express valid states in types and match them exhaustively. If one module relies on another to rule out a state, test that contract. An `unreachable!` in the caller turns a broken assumption into a runtime panic.
-- Keep demo data and test switches out of the production path. Supply fixtures and a controllable clock from the test harness so tests exercise the real reconnect logic.
-- On an existing server, [fix the independent risks first](../exhibits/what-to-steal/compare-spa-crate-server-idioms.md#recommended-execution-order): browser checks, file safety, deadlines, decoding and retries. Move protocol generation and relay tests with the code they cover so each part moves once.
+On an existing app, [fix independent risks first](../exhibits/what-to-steal/compare-spa-crate-server-idioms.md#recommended-execution-order). Move code, its tests and its boundary checks together. A reviewer should be able to answer three questions: Who owns this decision? What survives failure? Which test proves it?
